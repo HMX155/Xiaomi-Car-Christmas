@@ -1,7 +1,7 @@
 /**
  * Build a genuinely self-contained YU7 Christmas page.
  *
- * The regular Vite build ships /assets, /fonts and /model as separate files.
+ * The regular Vite build ships models, fonts and scripts as separate files.
  * This build bundles JS + CSS, inlines the fonts / favicon, and embeds the
  * showroom model (metadata, textures, geometry) into the HTML itself. The
  * resulting yu7-christmas.html can be opened from disk or hosted alone.
@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { build, createLogger } from 'vite';
 import sharp from 'sharp';
 import { VEHICLES } from '../src/palette.js';
-import { packGeometry } from './optimize-geometry.mjs';
+import { packExterior } from './build-model.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tempDir = path.join(root, '.single-build');
@@ -39,28 +39,6 @@ function imageMime(file) {
   throw new Error(`Unsupported model texture type: ${file}`);
 }
 
-// The stage always hides YU7's interior. Omit those triangles and their private
-// textures from file:// builds while retaining every exterior mesh at full detail.
-function exteriorOnly(model) {
-  const meshes = model.meshes.filter(mesh => !mesh.name.startsWith('内饰'));
-  const materials = [], textures = [], images = [];
-  const remap = (list, item) => list.includes(item) ? list.indexOf(item) : list.push(item) - 1;
-  for (const mesh of meshes) mesh.material = remap(materials, model.materials[mesh.material]);
-  for (const mat of materials) {
-    for (const [slot, index] of Object.entries(mat.maps)) mat.maps[slot] = remap(textures, model.textures[index]);
-  }
-  textures.forEach((t, id) => {
-    t.id = id;
-    t.image = remap(images, model.images[t.image]);
-  });
-  const stats = {
-    ...model.stats, buckets: meshes.length, materials: materials.length, images: images.length, textureRefs: textures.length,
-    triangleCount: meshes.reduce((n, m) => n + m.triangleCount, 0),
-    vertexCount: meshes.reduce((n, m) => n + m.vertexCount, 0),
-  };
-  return { ...model, meta: { ...model.meta, visibleMeshes: meshes.length }, meshes, materials, textures, images, stats };
-}
-
 async function buildHtml() {
   await rm(tempDir, { recursive: true, force: true });
   const logger = createLogger('warn');
@@ -81,6 +59,7 @@ async function buildHtml() {
     root,
     base: './',
     publicDir: false,
+    define: { 'import.meta.env.EMBEDDED_MODELS': 'true' },
     logLevel: 'warn',
     customLogger: logger,
     plugins: [{
@@ -149,14 +128,7 @@ async function buildHtml() {
   html = html.replace(/[ \t]*<link\b[^>]*\brel="preload"[^>]*>\r?\n?/g, '');
 
   /* ── model payload: quantized metadata + textures as data URLs, gzip geometry ── */
-  const metaPath = path.join(modelDir, 'yu7-model.json');
-  const binPath = path.join(modelDir, 'yu7-geometry.bin');
-  const meta = JSON.parse(await readFile(metaPath, 'utf8'));
-  const geometry = await readFile(binPath);
-  if (geometry.length !== meta.bufferBytes) {
-    throw new Error(`Model geometry is ${geometry.length} bytes, metadata expects ${meta.bufferBytes}`);
-  }
-  const bundles = [packGeometry(exteriorOnly(meta), geometry)];
+  const bundles = [await packExterior(modelDir)];
   for (const id of Object.keys(VEHICLES).filter(id => id !== 'yu7')) {
     const model = JSON.parse(await readFile(path.join(modelDir, `${id}-model.json`), 'utf8'));
     if (model.modelId !== id) throw new Error(`Wrong model for ${id}`);
@@ -173,25 +145,27 @@ async function buildHtml() {
     payloads.push(
       `<script id="${id}-model-meta" type="application/json">${metaJson}</script>`,
       `<script id="${id}-model-geometry" type="application/octet-stream" data-encoding="gzip-base64" data-bytes="${model.bufferBytes}">${gzip.toString('base64')}</script>`,
+      `<span id="${id}-model-end" hidden></span>`,
     );
   }
   const payload = payloads.join('\n    ');
 
   // Keep the brand link useful when the HTML is opened directly from disk.
   html = html.replace(/(<a class="brand" href=")\/(?=")/, `$1${path.basename(outputFile)}`);
-  // Use a function replacer: the bundled JS contains `$&` / `$'` sequences,
-  // which are magic substitution patterns in String.replace's string form.
-  html = html.replace(
-    moduleScript[0],
-    () => `${payload}\n    <script type="module">${appJs}</script>`,
-  );
+  // Put the UI and async entry before the large non-executable payloads. The
+  // lobby can boot while the browser is still receiving the rest of the file.
+  html = html.replace(moduleScript[0], '').replace('</body>', () =>
+    `<script type="module" async>${appJs}</script>\n    ${payload}\n  </body>`);
+
+  // Trim blank lines and trailing padding in the inlined shader source.
+  html = html.replace(/[ \t]+\n/g, '\n');
 
   /* ── Final audit: nothing in the output may ask for a sibling file. ── */
   const markupOnly = html
     .replace(/<script id="[a-z0-9]+-model-(?:meta|geometry)"[\s\S]*?<\/script>/g, '')
     // Attribution links are only followed by explicit user navigation.
     .replace(/<a href="https:\/\/(?:sketchfab\.com|creativecommons\.org)\/[^"]+" target="_blank"/g, '<a')
-    .replace(/<script type="module">[\s\S]*?<\/script>/, '')
+    .replace(/<script type="module" async>[\s\S]*?<\/script>/, '')
     .replace(/<style>[\s\S]*?<\/style>/, '');
   const attributeUrls = [...markupOnly.matchAll(/\b(?:src|href)="([^"]+)"/g)].map((m) => m[1]);
   const selfName = path.basename(outputFile);

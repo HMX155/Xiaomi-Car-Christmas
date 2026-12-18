@@ -4,6 +4,23 @@
    champagne light on deep pine, and one saturated Christmas red.
    ═══════════════════════════════════════════════════════════════════ */
 
+/* The invitation only uses a few Chinese glyphs. Load the full Christmas
+   fonts with the journey so the first screen keeps its original lettering. */
+@font-face {
+  font-family: "Ma Shan Zheng Lobby";
+  src: url("/fonts/mashanzheng-lobby.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Noto Serif SC Lobby";
+  src: url("/fonts/noto-serif-sc-lobby.woff2") format("woff2");
+  font-weight: 500 700; font-style: normal; font-display: swap;
+}
+.lobby, .date-picker {
+  --font-cn: "Noto Serif SC Lobby", "Songti SC", "STSong", serif;
+  --font-brush: "Ma Shan Zheng Lobby", var(--font-cn);
+}
+
 @font-face {
   font-family: "Italiana";
   src: url("/fonts/italiana-400.woff2") format("woff2");
@@ -264,7 +281,7 @@ img, svg { display: block; }
     linear-gradient(155deg, rgba(23, 52, 38, 0.88) 0%, rgba(9, 26, 19, 0.93) 54%, rgba(5, 18, 13, 0.96) 100%);
   box-shadow: var(--shadow-deep), inset 0 1px 0 rgba(255, 250, 232, 0.1), inset 0 0 0 1px rgba(0, 0, 0, 0.24);
   backdrop-filter: blur(24px) saturate(120%); -webkit-backdrop-filter: blur(24px) saturate(120%);
-  animation: passIn 1.05s var(--ease-out) 0.2s both;
+  animation: passIn 0.45s var(--ease-out) both;
 }
 .pass::before {
   content: ""; position: absolute; top: 0; left: 10%; right: 10%; height: 1px; z-index: 2;
@@ -541,10 +558,8 @@ body.date-picker-open { overflow: hidden; }
   margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(232, 206, 153, 0.16);
   color: #7b8d81; font-size: 9px; letter-spacing: 0.08em; line-height: 1.4;
 }
-.preload-status { display: inline-flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; }
-.preload-status i { width: 5px; height: 5px; flex: none; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 9px rgba(108, 211, 164, 0.8); animation: livePulse 2.2s ease-in-out infinite; }
-.preload-status.is-ready i { background: var(--gold-bright); box-shadow: 0 0 9px rgba(255, 229, 181, 0.8); animation: none; }
-.preload-status.is-error i { background: #ff8e80; box-shadow: none; animation: none; }
+.pass-status { display: inline-flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; }
+.pass-status i { width: 5px; height: 5px; flex: none; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 9px rgba(108, 211, 164, 0.8); animation: livePulse 2.2s ease-in-out infinite; }
 .pass-edition { flex: none; color: #74877b; font-size: 8.5px; letter-spacing: 0.17em; }
 
 .seal {
@@ -953,7 +968,7 @@ body.date-picker-open { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
-  .lobby-aurora, .seal, .pass-stamp, .launch-btn::before, .preload-status i { animation: none !important; }
+  .lobby-aurora, .seal, .pass-stamp, .launch-btn::before, .pass-status i { animation: none !important; }
   .reveal-1, .reveal-2, .reveal-3, .reveal-4, .reveal-5, .pass { opacity: 1 !important; transform: none !important; }
   .journey-copy { opacity: 1 !important; transform: none !important; }
   .hint-pill { opacity: 1 !important; }
@@ -1054,7 +1069,7 @@ body.date-picker-open { overflow: hidden; }
   color: #809387; font-size: 9.5px; letter-spacing: 0.04em;
 }
 .pass-foot-note { flex: none; color: #74877b; font-size: 9.5px; letter-spacing: 0.03em; white-space: nowrap; }
-.preload-status { color: #8ea095; }
+.pass-status { color: #8ea095; }
 .panel--returning .wb-kicker { margin: 0 0 10px; color: #dab978; font-size: 9px; font-weight: 600; letter-spacing: 0.2em; }
 .panel--returning .pass-title { margin-bottom: 12px; font-size: clamp(27px, 2.2vw, 32px); line-height: 1.35; }
 .wb-summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 8px; margin: 0 0 6px; color: #a4b4a9; font-size: 12px; line-height: 1.75; }
@@ -1373,6 +1388,7 @@ body.date-picker-open { overflow: hidden; }
   transition: opacity 0.9s ease 1.6s;
 }
 .rite.is-active .rite-hint { opacity: 0.82; }
+.rite.is-active .rite-hint.is-waiting { color: var(--gold-bright); opacity: 1; transition: opacity 0.2s ease; }
 .rite.is-leaving .rite-hint { opacity: 0; transition: opacity 0.3s ease; }
 .rite-hint i { display: block; width: 1px; height: 10px; background: rgba(255, 255, 255, 0.18); }
 

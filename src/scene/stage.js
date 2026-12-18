@@ -856,7 +856,6 @@ export class ChristmasStage {
    */
   async warmUp(paint = null) {
     if (this._warmed) return;
-    this._warmed = true;
     if (paint) this.setPaint(paint, true);
     const prevVisible = this.carRig.visible;
     const prevX = this.carRig.position.x;
@@ -898,6 +897,7 @@ export class ChristmasStage {
       // the loader sits above a translucent scrim, so the car would flash.
       this.renderer.clear();
     }
+    this._warmed = true;
   }
 
   _applyAccent() {

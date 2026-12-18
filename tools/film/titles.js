@@ -1,3 +1,5 @@
+import { SCORE_START, TITLE_AT } from './timeline.js';
+
 const clamp = (x) => Math.min(1, Math.max(0, x)),
   sm = (x) => clamp(x) ** 2 * (3 - 2 * clamp(x)),
   e = (x, a, b) => sm((x - a) / (b - a));
@@ -27,7 +29,7 @@ function shade(c, x, y, rx, ry, k) {
   c.fillRect(-1, -1, 2, 2);
   c.restore();
 }
-function star(c, x, y, R, k = 1) {
+export function star(c, x, y, R, k = 1) {
   c.save();
   c.translate(x, y);
   c.scale(R * 0.77, R);
@@ -115,15 +117,17 @@ export function portraitTitles(c) {
   star(c, 1440, 281, 13);
   c.restore();
 }
-export function titles(c, t) {
+export function titles(c, t, cover = false) {
+  const age = cover ? t : t - (TITLE_AT - SCORE_START);
+  if (age < 0) return;
   c.save();
   if (t < 5) {
     const gone = e(t, 4.09, 4.84);
-    c.globalAlpha = 1 - gone;
+    c.globalAlpha = (1 - gone) * e(age, 0, 0.28);
     shade(c, 960, 133, 838, 282, 0.63);
-    c.translate(0, -gone * 17 + 7 * (1 - e(t, 0, 0.66)));
+    c.translate(0, -gone * 17 + 7 * (1 - e(age, 0, 0.66)));
     c.save();
-    c.globalAlpha *= 0.42 + 0.58 * e(t, 0, 0.45);
+    c.globalAlpha *= 0.42 + 0.58 * e(age, 0, 0.45);
     // Three-character names retain the original framing. Expand the name area
     // symmetrically for longer names, keeping the model clear on the right.
     c.save();
@@ -149,17 +153,17 @@ export function titles(c, t) {
     c.restore();
     brush(
       c,
-      t,
+      age,
       user.title,
       220,
       Math.min(108, 972 / user.title.length),
       Math.min(116, 1044 / user.title.length),
       0.045,
     );
-    star(c, 399, 217, 13 + 4 * Math.cos(t * 3), e(t, 0.71, 1.14));
-    star(c, 1521, 210, 15 + 4 * Math.sin(t * 2), e(t, 0.9, 1.36));
-    star(c, 1542, 189, 6, e(t, 1.06, 1.58));
-    star(c, 381, 239, 6, e(t, 0.92, 1.34));
+    star(c, 399, 217, 13 + 4 * Math.cos(t * 3), e(age, 0.71, 1.14));
+    star(c, 1521, 210, 15 + 4 * Math.sin(t * 2), e(age, 0.9, 1.36));
+    star(c, 1542, 189, 6, e(age, 1.06, 1.58));
+    star(c, 381, 239, 6, e(age, 0.92, 1.34));
   }
   if (t >= 8 && t < 11.7) {
     const op = e(t, 8.01, 8.51) * (1 - e(t, 10.68, 11.34));
@@ -168,8 +172,12 @@ export function titles(c, t) {
     shade(c, 404, 378, 570, 372, 0.89);
     c.save();
     c.translate(0, 12 * (1 - op));
-    type(c, user.date, '111px Garamond', 166, 322, '#fff2cd', 2.8, 'left');
-    type(c, '提车', '55px Brush', 533, 333, '#fff2cd', 7, 'left');
+    c.font = '100px Garamond';
+    c.letterSpacing = '2px';
+    const size = Math.min(111, 41800 / c.measureText(user.date).width);
+    const width = c.measureText(user.date).width * size / 100;
+    type(c, user.date, `${size}px Garamond`, 342, 326, '#fff2cd', size / 50);
+    type(c, '提车', '55px Brush', 342 + width / 2 + 98, 328, '#fff2cd', 7);
     c.restore();
     const ln = e(t, 8.12, 8.76);
     flank(c, 451, 416, 263 * ln);

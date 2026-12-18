@@ -14,9 +14,7 @@
     <meta property="og:type" content="website" />
     <title>小米汽车 · 圣诞星愿夜｜圣诞夜，我来接你</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/fonts/noto-serif-sc-subset.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/mashanzheng-subset.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/italiana-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/mashanzheng-lobby.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
@@ -143,7 +141,7 @@
           <div class="lobby-stage" id="lobbyStage">
             <aside class="pass" id="passCard" aria-label="圣诞夜入场券">
               <div class="pass-scene">
-                <img id="carPreview" alt="" decoding="async" />
+                <img id="carPreview" alt="" fetchpriority="high" decoding="async" />
                 <div class="scene-caption">
                   <p><svg aria-hidden="true"><use href="#i-star4"/></svg> A CHRISTMAS LETTER</p>
                   <h2>圣诞夜，我来接你</h2>
@@ -262,7 +260,7 @@
                 </div>
 
                 <div class="pass-footer">
-                  <span class="preload-status" id="preloadStatus"><i aria-hidden="true"></i><span id="preloadText">3D 雪夜舞台布置中</span></span>
+                  <span class="pass-status"><i aria-hidden="true"></i>圣诞夜，等你出发</span>
                   <span class="pass-foot-note">仅保存在此机</span>
                 </div>
               </div>
@@ -427,7 +425,7 @@
           <p class="popover-note">点击即可换色 · 夜景色彩为效果示意</p>
         </div>
 
-        <div class="journey-loader" id="journeyLoader" role="status" aria-live="polite">
+        <div class="journey-loader is-hidden" id="journeyLoader" aria-hidden="true" role="status" aria-live="polite">
           <div class="loader-inner">
             <div class="loader-orbit" aria-hidden="true">
               <span class="loader-ring-outer"></span>

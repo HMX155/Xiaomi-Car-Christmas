@@ -36,45 +36,27 @@ try {
   await page.locator('#monthSelect').selectOption('11');
   await page.locator('#launchBtn').click();
 
-  // Regression: the shader warm-up render must never be left visible behind
-  // the loader (it used to show the car through a translucent scrim).
-  const loaderState = await page.evaluate(() => new Promise((resolve) => {
-    const started = performance.now();
-    const look = () => {
-      const s = window.__yu7?.state; const st = window.__yu7?.getStage?.();
-      if (s?.stagePrepared && st) {
-        const loader = document.querySelector('#journeyLoader');
-        const style = getComputedStyle(loader);
-        let maxPixel = -1;
-        try {
-          const gl = st.renderer.getContext();
-          const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight;
-          const px = new Uint8Array(4); let max = 0;
-          const sx = Math.max(8, w >> 6), sy = Math.max(8, h >> 6);
-          for (let y = 0; y < h; y += sy) for (let x = 0; x < w; x += sx) {
-            gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
-            max = Math.max(max, px[0] + px[1] + px[2]);
-          }
-          maxPixel = max;
-        } catch { /* readPixels may be unavailable on some GL backends */ }
-        resolve({
-          carVisible: st.carRig.visible,
-          loaderHidden: loader.classList.contains('is-hidden'),
-          bg: style.backgroundImage,
-          maxPixel,
-        });
-        return;
+  // Shader warm-up runs behind the greeting, and its temporary car frame must
+  // have been cleared by the time we hand off to the 3D drive.
+  await waitFor(page, () => window.__yu7.state.stagePrepared, 15000, 20);
+  const warm = await page.evaluate(() => {
+    const st = window.__yu7.getStage();
+    const gl = st.renderer.getContext();
+    const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight;
+    const px = new Uint8Array(4);
+    let maxPixel = 0;
+    for (let y = 0; y < h; y += Math.max(8, h >> 6)) {
+      for (let x = 0; x < w; x += Math.max(8, w >> 6)) {
+        gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+        maxPixel = Math.max(maxPixel, px[0] + px[1] + px[2]);
       }
-      if (s?.riteActive || performance.now() - started > 20000) { resolve(null); return; }
-      setTimeout(look, 10);
-    };
-    look();
-  }));
-  assert.ok(loaderState, 'stage gets prepared before the loader ends');
-  assert.equal(loaderState.loaderHidden, false, 'loader is still on screen while inspected');
-  assert.equal(loaderState.carVisible, false, 'warm-up car is hidden before the loader leaves');
-  assert.ok(!/rgba\([^)]*0\.\d+\s*\)/.test(loaderState.bg), 'loader backdrop is fully opaque');
-  assert.ok(loaderState.maxPixel < 60, 'warm-up frame was cleared from the canvas (no car flash)');
+    }
+    return { maxPixel, carVisible: st.carRig.visible, entering: st.entering };
+  });
+  assert.equal(await page.locator('#journeyLoader').isHidden(), true);
+  assert.equal(warm.entering, false, 'car waits for handoff');
+  assert.equal(warm.carVisible, false, 'warm-up car is hidden during the ceremony');
+  assert.ok(warm.maxPixel < 60, 'warm-up frame was cleared from the canvas (no car flash)');
 
   await waitFor(page, () => window.__yu7.getDebug().rite?.active === true, 12000, 80);
   assert.equal(await page.locator('#rite').isVisible(), true, 'rite layer is visible');

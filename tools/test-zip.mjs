@@ -111,6 +111,57 @@ async function skipRite(page) {
   assert.equal(await page.evaluate(() => window.__yu7.skipRite()), true, 'rite skip accepted');
 }
 
+// Hold the real ZIP mesh response to exercise both normal handoff and recovery
+// without relying on network speed or a fixed duration for the greeting.
+async function testSlowJourney(browser, baseUrl) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const errors = [], requests = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('request', request => requests.push(new URL(request.url()).pathname));
+  await page.addInitScript(() => { window.__YU7_DISABLE_AUTO = true; });
+  await page.goto(baseUrl);
+  for (const id of ['su7', 'n70', 'yu7', 'n90']) {
+    await page.check(`input[value="${id}"]`);
+    await page.locator('#carPreview').evaluate(img => img.decode());
+  }
+  await page.click('#paintGrid [data-paint="wine"]');
+  await page.locator('#carPreview').evaluate(img => img.decode());
+  const models = () => requests.filter(url => url.includes('/model/'));
+  assert.deepEqual(models(), [], 'choosing cars and paints only loads their previews');
+  let releaseMesh;
+  const gate = new Promise(resolve => { releaseMesh = resolve; });
+  await page.route('**/n90-geometry.binz', async route => { await gate; await route.continue(); }, { times: 1 });
+  await page.click('#launchBtn');
+  await skipRite(page);
+  await waitFor(page, () => window.__yu7.state.ritePhase === 'waiting', 5000);
+  await page.keyboard.press('Enter');
+  assert.match(await page.innerText('#riteHint'), /N90 Max.*圣诞夜[\s\S]+%/);
+  assert.equal(await page.locator('#rite').isVisible(), true);
+  assert.equal(await page.evaluate(() => window.__yu7.state.stagePrepared), false);
+  assert.equal(requests.some(url => url.endsWith('.mp3')), false, 'samples wait for the mesh');
+  releaseMesh();
+  await waitFor(page, () => window.__yu7.getStage()?.entering && window.__yu7.state.riteDone);
+  const meta = JSON.parse(await readFile(path.join(extractDir, 'assets/model/n90-model.json'), 'utf8'));
+  const expected = ['n90-model.json', meta.geometryFile, ...meta.images.map(image => image.file)];
+  assert.deepEqual(models().sort(), expected.map(file => `${PREFIX}assets/model/${file}`).sort(),
+    'only the selected N90 Max metadata, geometry and textures are requested once');
+
+  // Simulate a failed download on a return visit. Retry the saved configuration.
+  await page.goto(baseUrl);
+  await page.route('**/n90-geometry.binz', route => route.abort(), { times: 1 });
+  await page.click('#resumeBtn');
+  await page.waitForSelector('#loaderRetry');
+  assert.equal(await page.evaluate(() => window.__yu7.state.modelState), 'error');
+  const greeting = await page.getAttribute('#journeyTitle', 'aria-label');
+  await page.click('#loaderRetry');
+  await waitFor(page, () => window.__yu7.getStage()?.arrived);
+  assert.equal(await page.getAttribute('#journeyTitle', 'aria-label'), greeting);
+  assert.equal(await page.locator('#journeyLoader').isHidden(), true);
+  assert.deepEqual(await page.evaluate(() => [window.__yu7.state.model.modelId, window.__yu7.state.selectedPaintId]), ['n90', 'wine']);
+  assert.deepEqual(errors, []);
+  await page.close();
+}
+
 await rm(extractDir, { recursive: true, force: true });
 await mkdir(extractDir, { recursive: true });
 await execFileAsync('unzip', ['-q', zipFile, '-d', extractDir]);
@@ -130,7 +181,7 @@ try {
   assert.equal(await exists(path.join(extractDir, 'assets', 'model', 'yu7-geometry.bin')), false, 'float geometry was replaced');
   assert.equal(await exists(path.join(extractDir, 'assets', 'fonts', 'noto-serif-sc-subset.woff2')), true);
   assert.equal(await exists(path.join(extractDir, 'assets', 'favicon.svg')), true);
-  assert.equal((await readdir(path.join(extractDir, 'assets', 'model', 'textures'))).length, 14, 'only referenced textures ship');
+  assert.equal((await readdir(path.join(extractDir, 'assets', 'model', 'textures'))).length, 3, 'only referenced exterior textures ship');
   const html = await readFile(indexPath, 'utf8');
   assert.ok(Buffer.byteLength(html) < 16 * 1024 * 1024, 'entry HTML itself is far under 16 MiB');
   const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
@@ -161,32 +212,9 @@ try {
   const page = desktop.page;
   await page.goto(`${serverInfo.baseUrl}?reset=1`, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await waitFor(page, () => Boolean(window.__yu7), 20000);
-  await waitFor(page, () => window.__yu7.state.modelState === 'ready', 60000);
-  await sleep(page, 500);
-
-  const loadedModel = await page.evaluate(() => {
-    const model = window.__yu7.state.model;
-    return {
-      encoding: model.meta.geometryEncoding,
-      geometryFile: model.meta.geometryFile,
-      meshes: model.meshes.length,
-      images: model.baseImages.length,
-      geometries: model.geometries.length,
-      posType: model.meshes[0].geometry.attributes.position.array.constructor.name,
-      indexType: model.meshes[0].geometry.index.array.constructor.name,
-      indexMax: Math.max(...[...model.meshes[0].geometry.index.array]),
-    };
-  });
-  assert.equal(loadedModel.encoding, 'quantized-gzip-v2');
-  assert.equal(loadedModel.geometryFile, 'yu7-geometry.binz');
-  assert.equal(loadedModel.meshes, 61);
-  assert.equal(loadedModel.images, 14);
-  assert.equal(loadedModel.geometries, 61);
-  assert.equal(loadedModel.posType, 'Float32Array', 'positions are expanded back for the renderer');
-  assert.equal(loadedModel.indexType, 'Uint16Array');
-  assert.ok(loadedModel.indexMax > 0);
-  assert.ok(serverInfo.requests.some((url) => url.endsWith('/model/yu7-geometry.binz')), 'the compressed geometry was requested');
-  assert.equal(serverInfo.requests.some((url) => url.endsWith('/model/yu7-geometry.bin')), false, 'the float geometry is not shipped');
+  await page.locator('#carPreview').evaluate(img => img.decode());
+  assert.equal(await page.evaluate(() => window.__yu7.state.modelState), 'idle');
+  await sleep(500);
 
   assert.equal(await page.locator('#onboardingPanel').isVisible(), true);
   assert.equal(await page.locator('#ctaSlot').isVisible(), true);
@@ -196,11 +224,40 @@ try {
   await page.locator('#monthSelect').selectOption('11');
   await page.locator('#paintGrid .paint-option[data-paint="emerald"]').click();
   assert.equal(await page.locator('#ctaSlot').isVisible(), true);
+  assert.equal(serverInfo.requests.some(url => /\/model\/|\/(three\.module|stage|model-mesh)-|\.mp3$|-subset\.woff2$/.test(url)), false,
+    'no models, 3D code, sound effects or large journey fonts before launch');
   await page.locator('#launchBtn').click();
+  await waitFor(page, () => window.__yu7.state.modelState === 'ready', 60000);
+  const loadedModel = await page.evaluate(() => {
+    const model = window.__yu7.state.model;
+    return {
+      encoding: model.meta.geometryEncoding,
+      geometryFile: model.meta.geometryFile,
+      meshes: model.meshes.length,
+      images: model.baseImages.length,
+      geometries: model.geometries.length,
+      triangles: model.meshes.reduce((count, m) => count + m.geometry.index.count / 3, 0),
+      posType: model.meshes[0].geometry.attributes.position.array.constructor.name,
+      indexType: model.meshes[0].geometry.index.array.constructor.name,
+      indexMax: Math.max(...[...model.meshes[0].geometry.index.array]),
+    };
+  });
+  assert.equal(loadedModel.encoding, 'quantized-gzip-v2');
+  assert.equal(loadedModel.geometryFile, 'yu7-geometry.binz');
+  assert.equal(loadedModel.triangles, 400625, 'all YU7 exterior triangles retained');
+  assert.equal(loadedModel.meshes, 46);
+  assert.equal(loadedModel.images, 3);
+  assert.equal(loadedModel.geometries, 46);
+  assert.equal(loadedModel.posType, 'Float32Array', 'positions are expanded back for the renderer');
+  assert.equal(loadedModel.indexType, 'Uint16Array');
+  assert.ok(loadedModel.indexMax > 0);
+  assert.ok(serverInfo.requests.some((url) => url.endsWith('/model/yu7-geometry.binz')), 'the compressed geometry was requested');
+  assert.equal(serverInfo.requests.some((url) => url.endsWith('/model/yu7-geometry.bin')), false, 'the float geometry is not shipped');
+
   await skipRite(page);
   await waitFor(page, () => window.__yu7.getStage()?.arrived === true, 30000);
   await waitFor(page, () => window.__yu7.getStage()?.allGrown === true, 30000);
-  await sleep(page, 600);
+  await sleep(600);
 
   const journey = await page.evaluate(() => {
     const stage = window.__yu7.getStage();
@@ -227,7 +284,7 @@ try {
 
   const fireworksBefore = await page.evaluate(() => window.__yu7.getStage().userFireworks);
   await page.mouse.click(520, 230); // empty sky, away from the car hit volume
-  await sleep(page, 350);
+  await sleep(350);
   assert.ok(await page.evaluate(() => window.__yu7.getStage().userFireworks) > fireworksBefore, 'sky click launches a firework');
   assert.equal(await page.evaluate(() => window.__yu7.getStage().morphState), 'car', 'sky click did not start the morph');
 
@@ -245,17 +302,17 @@ try {
   // Regression for the newly added car → Christmas tree → car interaction.
   await page.locator('#morphToggle').click();
   await waitFor(page, () => window.__yu7.getStage().morphState === 'text', 12000);
-  await sleep(page, 250);
+  await sleep(250);
   assert.equal(await page.locator('#morphBtnLabel').innerText(), '变成车');
   assert.equal(await page.locator('#morphToggle').isEnabled(), true);
   await page.locator('#morphToggle').click();
   await waitFor(page, () => window.__yu7.getStage().morphState === 'car', 8000);
-  await sleep(page, 300);
+  await sleep(300);
   assert.equal(await page.locator('#morphBtnLabel').innerText(), '变成树');
   assert.equal(await page.evaluate(() => window.__yu7.getStage().carRig.visible), true, 'car returns after morph toggle');
 
   await page.reload({ waitUntil: 'domcontentloaded' });
-  await sleep(page, 800);
+  await sleep(800);
   assert.equal(await page.locator('#welcomeBack').isVisible(), true);
   assert.equal(await page.locator('#wbName').innerText(), '小满');
   assert.equal(desktop.state.pageErrors.length, 0, 'no desktop page error');
@@ -264,18 +321,21 @@ try {
   assert.equal(serverInfo.failures.length, 0, 'static server served every requested file');
   assert.ok(serverInfo.requests.every((url) => url.startsWith(PREFIX)), 'every desktop request stays under the deploy prefix');
   assert.equal(new Set(serverInfo.requests.filter((url) => /index(?:-[\w-]+)?\.html/.test(url))).size, 0, 'no root-relative HTML navigation leaked');
-  // Verify the second geometry and its independent texture directory under the same prefix.
+  // A new visit, even with a saved car, must not pull in the 3D payload.
   await page.click('#clearProfileBtn');
-  await page.check('input[value="su7"]');
-  await waitFor(page, () => window.__yu7.state.model?.modelId === 'su7');
-  assert.ok(serverInfo.requests.some(url => url.endsWith('/assets/model/su7-geometry.binz')));
-  assert.equal(await page.evaluate(() => window.__yu7.state.model.baseImages.length), 8);
-  for (const id of ['n70', 'n90']) {
+  for (const id of ['su7', 'n70', 'n90']) {
+    if (id !== 'su7') await page.goto(`${serverInfo.baseUrl}?edit=1`);
+    const before = serverInfo.requests.length;
     await page.check(`input[value="${id}"]`);
-    await page.waitForFunction(id => window.__yu7.state.model?.modelId === id, id);
-    assert.ok(serverInfo.requests.some(url => url.endsWith(`/assets/model/${id}-geometry.binz`)));
-    assert.ok(serverInfo.requests.some(url => url.endsWith(`/assets/model/skynomad/${id}-lamps.webp`)));
     await page.locator('#carPreview').evaluate(img => img.decode());
+    assert.equal(await page.evaluate(() => window.__yu7.state.modelState), 'idle');
+    assert.ok(!serverInfo.requests.slice(before).some(url => url.includes('/model/')));
+    await page.click('#launchBtn');
+    await page.waitForFunction(id => window.__yu7.state.stagePrepared && window.__yu7.state.model?.modelId === id, id);
+    const files = serverInfo.requests.slice(before);
+    assert.deepEqual(files.filter(url => url.endsWith('.binz')), [`${PREFIX}assets/model/${id}-geometry.binz`]);
+    if (id === 'su7') assert.equal(await page.evaluate(() => window.__yu7.state.model.baseImages.length), 8);
+    else assert.ok(files.some(url => url.endsWith(`/assets/model/skynomad/${id}-lamps.webp`)));
   }
   assert.deepEqual(serverInfo.failures, []);
   await desktopContext.close();
@@ -295,13 +355,14 @@ try {
   const mobile = await openPage(mobileContext);
   const mp = mobile.page;
   await mp.goto(serverInfo.baseUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await waitFor(mp, () => window.__yu7?.state.modelState === 'ready', 60000);
-  await sleep(mp, 500);
+  await mp.locator('#carPreview').evaluate(img => img.decode());
+  assert.equal(await mp.evaluate(() => window.__yu7.state.modelState), 'idle');
+  await sleep(500);
   assert.equal(await mp.locator('#welcomeBack').isVisible(), true);
   await mp.locator('#resumeBtn').tap();
   await skipRite(mp);
   await waitFor(mp, () => window.__yu7.getStage()?.allGrown === true, 35000);
-  await sleep(mp, 600);
+  await sleep(600);
   const mobileResult = await mp.evaluate(() => {
     const stage = window.__yu7.getStage();
     const debug = stage.getDebugState();
@@ -330,7 +391,9 @@ try {
   await mobileContext.close();
   mobileContext = null;
 
-  console.log('✓ ZIP deploy test passed: block-safe HTML, sub-path relative URLs, gzip-quantized model, desktop + mobile + morph');
+  await testSlowJourney(browser, serverInfo.baseUrl);
+  assert.deepEqual(serverInfo.failures, []);
+  console.log('✓ ZIP deploy test passed: sub-path URLs, on-demand 3D, slow network, skip, retry, desktop + mobile + morph');
 } finally {
   if (robustClose) await robustClose();
 }

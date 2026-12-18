@@ -20,14 +20,18 @@ export function order(fields, now = new Date()) {
   );
   if (!paint)
     throw Error(`${vehicle.name} 没有「${color}」，可选 ${vehicle.paints.map((p) => p.name).join('、')}`);
-  const match = compact(date).match(/^(\d{4})[./年-](\d{1,2})月?$/);
+  const match = compact(date).match(/^(\d{4})[./年-](\d{1,2})(?:[./月-](\d{1,2})日?|月)?$/);
   if (!match || +match[2] < 1 || +match[2] > 12)
-    throw Error(`提车时间「${date}」无效，请用 2026.10 这样的年月`);
+    throw Error(`提车时间「${date}」无效，请填写年月或年月日`);
   const year = +match[1],
-    month = +match[2];
+    month = +match[2],
+    day = match[3] === undefined ? null : +match[3];
+  if (day !== null && (day < 1 || day > new Date(year, month, 0).getDate()))
+    throw Error(`提车日期「${date}」不存在`);
   if (year * 12 + month < vehicle.year * 12 + vehicle.month)
     throw Error(`${vehicle.name} 的提车时间从 ${vehicle.year} 年 ${vehicle.month} 月起`);
   if (year * 12 + month > now.getFullYear() * 12 + now.getMonth() + 1) throw Error('提车时间晚于当前月份');
+  if (day !== null && new Date(year, month - 1, day) > now) throw Error('提车时间晚于今天');
   if (/[\x00-\x1f\x7f]/u.test(nickname)) throw Error('昵称含有控制字符');
   const count = christmasCount(year, now);
   const ordinal = '零一二三四五六七八九十'[count] ?? String(count);
@@ -40,7 +44,8 @@ export function order(fields, now = new Date()) {
     nickname,
     year,
     month,
-    date: purchaseLabel(year, month, 'dot'),
+    date: purchaseLabel(year, month, 'dot') + (day === null ? '' : '.' + String(day).padStart(2, '0')),
+    christmasYear: now.getFullYear(),
     count,
     title,
   };

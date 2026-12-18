@@ -60,7 +60,8 @@ try {
     assert.equal(await p.locator('#monthSelect option').nth(1).getAttribute('value'), '9');
     await p.selectOption('#monthSelect', '9');
     await p.click('#personalize summary');
-    await p.waitForFunction(id => window.__yu7.state.model?.modelId === id, id);
+    await p.locator('#carPreview').evaluate(img => img.decode());
+    assert.equal(await p.evaluate(() => window.__yu7.state.modelState), 'idle');
     if (process.env.SKY_SHOTS) await p.screenshot({ path: `${process.env.SKY_SHOTS}/${id}-lobby.jpg` });
     await p.click('#launchBtn');
     await p.waitForFunction(() => window.__yu7.state.riteActive);

@@ -7,9 +7,10 @@ import {
 import { nextWish, letterFor } from './wishes.js';
 import { photoFor, drawLetter } from './postcard.js';
 import { LobbySnow } from './lobby-snow.js';
+import { loadCarModel } from './model.js';
 import { Soundtrack } from './audio.js';
 import { RitualCeremony } from './ritual.js';
-import { clamp, easeInOutCubic } from './utils.js';
+import { clamp } from './utils.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -25,7 +26,6 @@ const state = {
   modelId: 'yu7',
   selectedPaintId: DEFAULT_PAINT.id,
   paintChoices: new Map(),
-  preloadController: null,
   editMode: false,
   returning: false,
   reducedMotion,
@@ -33,16 +33,10 @@ const state = {
   inJourney: false,
   stage: null,
   model: null,
-  modelPromise: null,
   modelState: 'idle', // idle | loading | ready | error
   modelProgress: 0,
   modelError: null,
-  preloadAttempt: 0,
   firstFrame: false,
-  loaderShownAt: 0,
-  loaderRaf: 0,
-  loaderDone: false,
-  loaderEnterScheduled: false,
   stagePrepared: false,
   riteActive: false,
   riteDone: false,
@@ -53,14 +47,13 @@ const state = {
   numberTimer: 0,
   lastLaunchProfile: null,
   userFired: false,
-  preloadStarted: false,
 };
 
 const sound = new Soundtrack();
 let lobbySnow = null;
 let rite = null;
+let modelRequest = null;
 let countdownTimer = 0;
-let preloadWatchdog = 0;
 let dateWheelDraft = { year: null, month: null };
 const dateWheelTimers = { year: 0, month: 0 };
 let datePickerReturnFocus = null;
@@ -73,7 +66,7 @@ function cacheElements() {
     'app', 'lobby', 'lobbySnow', 'countdownText', 'lobbyCopy', 'lobbyMain', 'lobbyStage', 'passCard',
     'onboardingPanel', 'welcomeBack', 'onboardingForm', 'nickname', 'paintGrid',
     'vehiclePicker', 'vehicleDetail', 'purchaseRange', 'paintCaptionName', 'paintNote', 'yearSelect', 'monthSelect',
-    'dateHint', 'ctaSlot', 'launchBtn', 'formError', 'preloadStatus', 'preloadText',
+    'dateHint', 'ctaSlot', 'launchBtn', 'formError', 'riteHint',
     'wbName', 'wbPaint', 'wbPurchase', 'wbCount', 'resumeBtn', 'editVehicleBtn', 'clearProfileBtn',
     'journey', 'stageCanvas', 'journeyUI', 'greeting', 'greetingYear', 'journeyTitle', 'greetName',
     'visitNumber', 'paintBtn', 'paintBtnDot', 'paintBtnName', 'morphToggle', 'morphBtnLabel', 'fullscreenToggle', 'soundToggle', 'resetViewBtn', 'editBtn',
@@ -131,10 +124,6 @@ function init() {
     history.replaceState({}, '', location.pathname);
   }
 
-  // Preload the showroom 3D bundle after the first paint. The onboarding UI is
-  // completely usable while the selected mesh downloads and decodes.
-  window.requestAnimationFrame(() => window.setTimeout(beginPreload, 220));
-
   window.__yu7 = {
     state, sound,
     getStage: () => state.stage,
@@ -163,7 +152,6 @@ function paintOptionMarkup(p) {
 
 function selectVehicle(id, paintId) {
   const vehicle = getVehicle(id);
-  const changed = state.modelId !== vehicle.id;
   const year = el.yearSelect.value;
   const month = el.monthSelect.value;
   state.modelId = vehicle.id;
@@ -185,13 +173,6 @@ function selectVehicle(id, paintId) {
   clearFormError();
   syncOptionalDate();
   setMorphUi('car');
-  if (changed && state.preloadStarted) {
-    state.preloadController?.abort();
-    state.model?.dispose();
-    state.model = null;
-    state.modelPromise = null;
-    beginPreload();
-  }
 }
 
 function bindPaintGrids() {
@@ -600,7 +581,6 @@ function buildLobbyState() {
     el.onboardingPanel.hidden = true;
     el.welcomeBack.hidden = false;
     applyProfileToWelcome(state.profile);
-    // Footer preload indicator still needs to start; it is shared by both panels.
     return;
   }
   el.welcomeBack.hidden = true;
@@ -614,30 +594,23 @@ function buildLobbyState() {
   }
 }
 
-/* ───────────────────────────── Countdown & preload UI ───────────────────────────── */
+/* ───────────────────────────── Countdown & launch progress ───────────────────────────── */
 
 function updateCountdown() {
   state.now = new Date();
   el.countdownText.textContent = countdownLabel(state.now);
 }
 
-function setPreloadUI(kind, p) {
-  el.preloadStatus.classList.toggle('is-ready', kind === 'ready');
-  el.preloadStatus.classList.toggle('is-error', kind === 'error');
-  const pct = Math.round(clamp(p, 0, 1) * 100);
-  if (kind === 'ready') el.preloadText.textContent = '雪夜舞台已就绪';
-  else if (kind === 'error') el.preloadText.textContent = '舞台加载失败 · 点此重试';
-  else el.preloadText.textContent = `3D 雪夜舞台布置中 ${pct}%`;
-}
-
-function handleModelProgress(p, label) {
+function handleModelProgress(p) {
   state.modelProgress = clamp(p, 0, 1);
-  if (state.modelState !== 'ready') setPreloadUI('loading', p);
+  // Reserve the last part for stage construction and WebGL warm-up.
+  if (state.modelState === 'loading') setLoaderProgress(0.86 * state.modelProgress);
 }
 
 function setLoaderProgress(p) {
-  const ratio = clamp(p, 0, 1);
-  const pct = Math.round(ratio * 100);
+  const pct = Math.round(clamp(p, 0, 1) * 100);
+  if (el.loaderPercent.textContent === `${pct}%` && pct !== 0) return;
+  if (state.ritePhase === 'waiting') el.riteHint.lastElementChild.textContent = `${pct}%`;
   el.loaderFill.style.width = `${pct}%`;
   el.loaderPercent.textContent = `${pct}%`;
   el.loaderBar.setAttribute('aria-valuenow', String(pct));
@@ -652,46 +625,13 @@ function setLoaderProgress(p) {
   });
 }
 
-function startLoaderSequence() {
-  window.clearTimeout(preloadWatchdog); preloadWatchdog = 0;
-  window.cancelAnimationFrame(state.loaderRaf); state.loaderRaf = 0;
-  state.loaderDone = false; state.loaderEnterScheduled = false; state.stagePrepared = false; state.firstFrame = false;
+function showLoader() {
   el.journeyLoader.classList.remove('is-hidden', 'has-error');
   el.journeyLoader.removeAttribute('aria-hidden');
   el.loaderTitle.textContent = '点亮你的圣诞夜';
   el.loaderBar.hidden = false; el.loaderPercent.hidden = false; el.loaderStage.hidden = false;
   el.loaderRetry.hidden = true; el.loaderRetry.disabled = false;
-  state.loaderShownAt = performance.now();
-  setLoaderProgress(0);
-  state.loaderRaf = requestAnimationFrame(tickLoader);
-}
-
-function tickLoader(now) {
-  if (state.loaderDone) return;
-  const minDur = reducedMotion ? 360 : 2200;
-  const elapsed = Math.max(0, (now || performance.now()) - state.loaderShownAt);
-  const timeProgress = easeInOutCubic(clamp(elapsed / minDur, 0, 1));
-  let cap;
-  if (state.stagePrepared) cap = 1;
-  else if (state.modelState === 'ready') cap = 0.86;
-  else cap = Math.min(0.86, 0.1 + 0.72 * clamp(state.modelProgress, 0, 1));
-  const display = Math.min(timeProgress, cap);
-  setLoaderProgress(display);
-  if (display >= 0.999 && state.stagePrepared) {
-    state.loaderDone = true; state.loaderRaf = 0;
-    window.setTimeout(finishLoaderAndEnter, 260);
-    return;
-  }
-  state.loaderRaf = requestAnimationFrame(tickLoader);
-}
-
-function finishLoaderAndEnter() {
-  if (state.loaderEnterScheduled || !state.inJourney || !state.lastLaunchProfile) return;
-  if (!state.stage) { showLoaderError('3D 舞台没能点亮，请再试一次。'); return; }
-  state.loaderEnterScheduled = true;
-  state.loaderDone = true;
-  hideLoader();
-  startRite();
+  setLoaderProgress(state.modelProgress * 0.86);
 }
 
 function setRiteChrome(inert) {
@@ -702,22 +642,19 @@ function setRiteChrome(inert) {
 }
 
 function startRite() {
-  if (!state.stage || !state.lastLaunchProfile) return;
-  const paint = getPaint(state.lastLaunchProfile.paintId, state.lastLaunchProfile.modelId);
-  if (reducedMotion) {
-    // Reduced motion: no typewriter, no fly-away — go straight to the drive.
-    state.riteActive = false; state.riteDone = true; state.ritePlayed = false; state.ritePhase = 'skipped';
-    el.journey.classList.remove('is-rite');
-    state.stage.enter({ paint });
-    return;
-  }
   state.riteActive = true; state.riteDone = false; state.ritePlayed = true; state.ritePhase = 'writing';
   el.journey.classList.add('is-rite');
-  setRiteChrome(true);
   rite.play();
 }
 
 function handleRiteBeat(kind, meta = {}) {
+  if (kind === 'waiting') {
+    state.ritePhase = 'waiting';
+    el.riteHint.classList.add('is-waiting');
+    el.riteHint.firstElementChild.textContent = `正在为 ${getVehicle(state.modelId).name} 点亮圣诞夜`;
+    el.riteHint.lastElementChild.textContent = el.loaderPercent.textContent;
+    return;
+  }
   if (kind === 'complete' || kind === 'skip') state.ritePhase = 'hold';
   if (!sound.supported || !sound.ctx) return;
   if (kind === 'open') sound.chime();
@@ -733,6 +670,7 @@ function handleRiteBeat(kind, meta = {}) {
 function handleRiteHandoff(durationMs) {
   if (!state.stage || !state.lastLaunchProfile) return;
   state.ritePhase = 'leaving';
+  el.riteHint.classList.remove('is-waiting');
   const paint = getPaint(state.lastLaunchProfile.paintId, state.lastLaunchProfile.modelId);
   // The stage starts rendering its snowy opening while the letters are still
   // folding into the corner; the car pulls away the moment they land.
@@ -747,50 +685,32 @@ function handleRiteDone() {
   el.stageCanvas.focus({ preventScroll: true });
 }
 
-function beginPreload() {
-  if (state.modelPromise && state.modelState !== 'error') return state.modelPromise;
-  const modelId = state.modelId;
-  state.preloadController = new AbortController();
-  const { signal } = state.preloadController;
+function loadSelectedModel(modelId) {
+  // A stage import can fail independently. Keep any pending or completed car
+  // request for retry, and ignore late texture callbacks from failed attempts.
+  if (modelRequest) return modelRequest;
+  const controller = new AbortController();
+  const { signal } = controller;
   state.modelProgress = 0;
-  state.preloadStarted = true;
   state.modelState = 'loading';
   state.modelError = null;
-  state.preloadAttempt += 1;
-  setPreloadUI('loading', state.modelProgress || 0);
-  el.preloadStatus.setAttribute('role', 'status');
-  el.preloadStatus.removeAttribute('tabindex');
-
-  state.modelPromise = (async () => {
-    const { loadCarModel } = await import('./model.js');
-    // Resolve against the page so the same build also works when the whole
-    // site is uploaded into a sub-directory (or wrapped in a deploy ZIP).
-    const modelBase = new URL('model/', document.baseURI).href;
-    if (signal.aborted) return;
-    const model = await loadCarModel({
-      modelId, signal, baseUrl: modelBase,
-      onProgress: p => { if (!signal.aborted) handleModelProgress(p); },
-    });
-    // Embedded model decoding and texture reads can finish after a switch.
-    if (signal.aborted) { model.dispose(); return; }
+  const baseUrl = new URL(import.meta.env.PROD ? 'assets/model/' : 'model/', document.baseURI).href;
+  modelRequest = loadCarModel({
+    modelId, baseUrl, signal,
+    onProgress(p) { if (!signal.aborted) handleModelProgress(p); },
+  }).then(model => {
     state.model = model;
     state.modelState = 'ready';
-    setPreloadUI('ready', 1);
+    if (!sound.muted) sound.preloadFireworkSamples();
     return model;
-  })().catch((error) => {
-    if (signal.aborted) return;
+  }).catch(error => {
+    controller.abort();
+    modelRequest = null;
     state.modelState = 'error';
     state.modelError = error;
-    state.model = null;
-    setPreloadUI('error', 0);
-    el.preloadStatus.setAttribute('role', 'button');
-    el.preloadStatus.setAttribute('tabindex', '0');
-    console.error('[Christmas] 3D showroom preload failed:', error);
     throw error;
   });
-  // Store a handled rejection so unhandled-rejection warnings do not fire before launch.
-  state.modelPromise.catch(() => {});
-  return state.modelPromise;
+  return modelRequest;
 }
 
 /* ───────────────────────────── Events ───────────────────────────── */
@@ -859,18 +779,6 @@ function bindEvents() {
     el.onboardingPanel.hidden = false;
     $('.pass-title', el.onboardingPanel).textContent = '选择你的座驾';
     resetForm();
-  });
-
-  el.preloadStatus.addEventListener('click', () => {
-    if (state.modelState === 'error') {
-      clearTimeout(preloadWatchdog);
-      beginPreload().catch(() => {});
-    }
-  });
-  el.preloadStatus.addEventListener('keydown', (event) => {
-    if ((event.key === 'Enter' || event.key === ' ') && state.modelState === 'error') {
-      event.preventDefault(); el.preloadStatus.click();
-    }
   });
 
   el.letterBtn.addEventListener('click', () => {
@@ -956,7 +864,6 @@ function bindEvents() {
 
   window.addEventListener('pagehide', () => {
     clearInterval(countdownTimer);
-    clearTimeout(preloadWatchdog);
   }, { once: true });
 }
 
@@ -1206,12 +1113,6 @@ async function launchJourney(profile, event = null) {
   state.wish = nextWish();
   state.userFired = false;
 
-  // Warm the audio graph inside the user gesture (iOS/Safari policy friendly).
-  if (sound.supported) {
-    sound.ensure();
-    sound.startMusic();
-  }
-
   prepareJourneyContent(profile);
 
   const point = event && Number.isFinite(event.clientX) && Number.isFinite(event.clientY)
@@ -1222,6 +1123,18 @@ async function launchJourney(profile, event = null) {
   el.launchWipe.classList.remove('is-fading');
   el.launchWipe.classList.add('is-active');
 
+  // Start the chosen vehicle and scene downloads in the same turn as the tap.
+  const journey = prepareJourney(profile, revealJourney());
+  // Warm the audio graph inside the user gesture (iOS/Safari policy friendly).
+  if (sound.supported) {
+    sound.ensure();
+    sound.startMusic();
+  }
+
+  await journey;
+}
+
+async function revealJourney() {
   await wait(reducedMotion ? 90 : 380);
   enterJourneyScreen();
   el.launchWipe.classList.remove('is-active');
@@ -1229,7 +1142,11 @@ async function launchJourney(profile, event = null) {
   window.setTimeout(() => el.launchWipe.classList.remove('is-fading'), 900);
 
   state.launching = false;
-  await prepareJourney(profile);
+  // The 2D Christmas greeting can run while the 3D stage is still downloading.
+  setRiteChrome(true);
+  if (reducedMotion) showLoader();
+  else startRite();
+  await nextFrame();
 }
 
 function prepareJourneyContent(profile) {
@@ -1279,7 +1196,6 @@ function enterJourneyScreen() {
   history.replaceState({}, '', location.pathname);
   el.journey.classList.remove('is-active');
   requestAnimationFrame(() => el.journey.classList.add('is-active'));
-  startLoaderSequence();
   window.scrollTo(0, 0);
 }
 
@@ -1293,8 +1209,12 @@ function hideLoader() {
 }
 
 function showLoaderError(message) {
-  state.loaderDone = true; state.loaderEnterScheduled = false;
-  window.cancelAnimationFrame(state.loaderRaf); state.loaderRaf = 0;
+  if (state.riteActive) {
+    rite.cancel();
+    state.riteActive = false;
+    state.ritePhase = 'idle';
+    el.journey.classList.remove('is-rite');
+  }
   el.journeyLoader.classList.remove('is-hidden');
   el.journeyLoader.classList.add('has-error');
   el.journeyLoader.removeAttribute('aria-hidden');
@@ -1303,47 +1223,55 @@ function showLoaderError(message) {
   el.loaderBar.hidden = true; el.loaderPercent.hidden = true; el.loaderStage.hidden = true;
   el.loaderSteps.forEach((step) => { step.classList.remove('is-active'); step.classList.remove('is-done'); });
   el.loaderRetry.hidden = false; el.loaderRetry.disabled = false;
+  el.loaderRetry.focus({ preventScroll: true });
 }
 
-async function prepareJourney(profile) {
+async function prepareJourney(profile, screenReady) {
+  // A retry reuses an already decoded car. The canvas needs visible layout and
+  // the particle greeting needs the same fonts as the Christmas letter.
   try {
-    await beginPreload();
-    if (state.model?.modelId !== profile.modelId) throw new Error('车模尚未准备就绪');
-    await prepareStage(profile);
+    const [model, { ChristmasStage }] = await Promise.all([
+      loadSelectedModel(profile.modelId),
+      import('./scene/stage.js'),
+      screenReady,
+      Promise.allSettled([
+        document.fonts.load('400 32px "Ma Shan Zheng"', '圣诞快乐'),
+        document.fonts.load('600 32px "Noto Serif SC"', '圣诞快乐'),
+      ]),
+    ]);
+    if (model.modelId !== profile.modelId) throw new Error('车模与入场券不符');
+    if (!state.stage) {
+      const stage = new ChristmasStage({ canvas: el.stageCanvas, reducedMotion, callbacks: makeStageCallbacks() });
+      stage.setModel(model);
+      stage.setDedication(profile.nickname);
+      state.stage = stage;
+    }
+    setLoaderProgress(0.94);
+    const paint = getPaint(profile.paintId, profile.modelId);
+    await state.stage.warmUp(paint);
+    state.stagePrepared = true;
+    setLoaderProgress(1);
+    if (state.riteActive) {
+      rite.setStageReady();
+    } else {
+      // Reduced motion and retries go straight to the drive.
+      state.riteDone = true;
+      state.ritePhase = 'skipped';
+      state.stage.enter({ paint });
+      setRiteChrome(false);
+      hideLoader();
+    }
   } catch (error) {
+    await screenReady;
     console.error('[Christmas] enter stage failed:', error);
     showLoaderError('3D 舞台没能点亮。请检查网络后再试一次，或换一个支持 WebGL 的浏览器。');
   }
-}
-
-async function prepareStage(profile) {
-  if (!state.model) throw new Error('model missing');
-  if (!state.stage) {
-    // Two frames let layout settle so the canvas gets its final aspect ratio.
-    await nextFrame(); await nextFrame();
-    if (!el.stageCanvas) throw new Error('canvas missing');
-    const { ChristmasStage } = await import('./scene/stage.js');
-    state.stage = new ChristmasStage({
-      canvas: el.stageCanvas,
-      reducedMotion,
-      callbacks: makeStageCallbacks(),
-    });
-    state.stage.setModel(state.model);
-    state.stage.setDedication(profile.nickname);
-    // Compile shaders + upload PBR textures while the loader still covers the
-    // stage. Otherwise the first render freezes the rite's FLIP for seconds.
-    await state.stage.warmUp(getPaint(profile.paintId, profile.modelId));
-  }
-  state.stagePrepared = true;
-  // If the loading ring was waiting at its cap, give it a fresh frame.
-  if (!state.loaderDone && !state.loaderRaf) state.loaderRaf = requestAnimationFrame(tickLoader);
 }
 
 function makeStageCallbacks() {
   return {
     onFirstFrame: () => {
       state.firstFrame = true;
-      window.clearTimeout(preloadWatchdog); preloadWatchdog = 0;
     },
     onArrive: () => {
       el.greeting.classList.add('is-revealed');
@@ -1403,19 +1331,13 @@ function makeStageCallbacks() {
 async function retryFromLoader() {
   if (!state.lastLaunchProfile) return;
   el.loaderRetry.disabled = true;
-  if (!state.model) {
-    state.modelPromise = null;
-    state.modelState = 'idle';
-    beginPreload().catch(() => {});
-  }
-  startLoaderSequence();
+  if (!modelRequest) state.modelProgress = 0;
+  showLoader();
   await prepareJourney(state.lastLaunchProfile);
 }
 
 /* ───────────────────────────── Start ───────────────────────────── */
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', init, { once: true });
-} else {
-  init();
-}
+// The normal module is deferred. The standalone async module follows the UI
+// markup, so it can start before the embedded model scripts finish parsing.
+init();

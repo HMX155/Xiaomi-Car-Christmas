@@ -1,3 +1,5 @@
+import { FRAMES, samples, frameAt } from './timeline.js';
+
 // A fixed time step and an isolated render surface keep the entire shot repeatable.
 const api = '/film-' + location.hash.slice(1) + '/';
 async function send(key, data) {
@@ -52,20 +54,21 @@ async function main() {
     if (plate.map !== nativeMap || plate.emissiveMap) throw new Error('默认车型车牌被修改');
     s.renderer.render(s.scene, s.camera);
   };
-  const { setup } = await import('./scene.js');
+  const { setup, restoreTrees } = await import('./scene.js');
   const frame = await setup();
   if (mode === 'cover') {
     const { cover } = await import('./cover.js');
-    frame(198);
+    frame(frameAt(11.3));
+    restoreTrees();
     // Use the same middle selection of the three original poster angles.
     cover(0.66);
     await jpeg('poster', cover(0.805));
     await jpeg('portrait', cover(0.805, true));
   } else if (mode === 'preview') {
-    for (const n of [110, 330, 426, 594, 957, 1188, 1526]) await jpeg(`sample-${n}`, frame(n));
+    for (const [n] of samples) await jpeg(`sample-${n}`, frame(n));
   } else {
     let pending = Promise.resolve();
-    for (let n = 0; n < 1680; n++) {
+    for (let n = 0; n < FRAMES; n++) {
       const pixels = frame(n).getContext('2d').getImageData(0, 0, 1920, 1080).data;
       await pending;
       pending = send(`frame-${n}`, pixels.buffer);

@@ -31,14 +31,18 @@ await page.locator('#monthSelect').selectOption('11');
 await sleep(page, 650);
 await page.screenshot({ path: 'docs/screenshots/02-boarding-pass.png' });
 
-// Trigger with DOM click so Playwright actionability doesn't consume the loader time.
-await page.evaluate(() => document.querySelector('#launchBtn').click());
-await waitFor(page, () => window.__yu7.state.stagePrepared === true, 10000);
-// Pause the staged ring mid-flight for a crisp loader screenshot, then let it finish.
-await page.evaluate(() => { __yu7.state.stagePrepared = false; __yu7.state.loaderShownAt = performance.now() - 1180; });
-await sleep(page, 140);
-await page.screenshot({ path: 'docs/screenshots/08-loader.png' });
-await page.evaluate(() => { __yu7.state.stagePrepared = true; __yu7.state.loaderShownAt = performance.now() - 3200; });
+// The ring now appears only in reduced-motion mode. Hold its geometry request
+// on a separate page so the normal greeting needs no timing overrides.
+const reduced = await ctx.newPage();
+await reduced.emulateMedia({ reducedMotion: 'reduce' });
+await reduced.route('**/yu7-geometry.bin', () => {});
+await reduced.goto('http://127.0.0.1:5180/');
+await reduced.click('#launchBtn');
+await reduced.waitForSelector('#journeyLoader:not(.is-hidden)');
+await sleep(reduced, 650);
+await reduced.screenshot({ path: 'docs/screenshots/08-loader.png' });
+await reduced.close();
+await page.click('#launchBtn');
 
 // V4 ritual: the ink reveal, the finished letter, and the fold into the corner.
 await waitFor(page, () => window.__yu7.state.riteActive === true, 20000, 80);

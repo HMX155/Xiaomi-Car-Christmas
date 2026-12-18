@@ -99,7 +99,7 @@ export function cover(az, portrait = false) {
     c.translate(947, 195);
     c.scale(1.125, 1.125);
     c.translate(-960, -169);
-    titles(c, 2.1);
+    titles(c, 2.1, true);
     c.restore();
   }
   return poster;

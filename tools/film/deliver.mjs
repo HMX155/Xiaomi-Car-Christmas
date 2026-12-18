@@ -3,9 +3,11 @@ import { promisify } from 'node:util';
 import { readFile, writeFile, mkdir, rename, copyFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DURATION, FPS, FRAMES, samples, SCORE_START } from './timeline.js';
 import { safeName } from './order.mjs';
 const run = promisify(execFile);
 const audio = fileURLToPath(new URL('./score.m4a', import.meta.url));
+const prelude = fileURLToPath(new URL('./prelude.m4a', import.meta.url));
 const modelCredits = fileURLToPath(new URL('../../public/model/su7-model.json', import.meta.url));
 const ffmpeg = (args) =>
   run('ffmpeg', ['-y', '-nostdin', '-hide_banner', '-loglevel', 'error', '-xerror', ...args]);
@@ -48,15 +50,7 @@ export async function deliver(p, dir, output, preview = false) {
     if (image.width !== width || image.height !== height) throw Error(`${label}尺寸异常`);
   }
   if (preview) {
-    for (const [n, shot] of [
-      [110, '片头'],
-      [330, '后车牌'],
-      [426, '前车牌'],
-      [594, '提车信息'],
-      [957, '圣诞树'],
-      [1188, '祝福'],
-      [1526, '片尾'],
-    ]) {
+    for (const [n, shot] of samples) {
       await copyFile(join(dir, `sample-${n}.jpg`), join(pack, `${n}_${shot}.jpg`));
     }
   } else {
@@ -66,12 +60,15 @@ export async function deliver(p, dir, output, preview = false) {
       join(dir, 'picture.mp4'),
       '-i',
       audio,
-      '-map',
-      '0:v:0',
-      '-map',
-      '1:a:0',
-      '-c',
-      'copy',
+      '-i',
+      prelude,
+      '-filter_complex',
+      `[1:a]adelay=${SCORE_START * 1000}:all=1[score];` +
+        `[score][2:a]amix=inputs=2:duration=first:normalize=0,atrim=duration=${DURATION}[mix]`,
+      '-map', '0:v:0',
+      '-map', '[mix]',
+      '-c:v', 'copy',
+      '-c:a', 'aac', '-b:a', '288k', '-ar', '48000',
       '-map_metadata',
       '-1',
       '-metadata',
@@ -90,12 +87,12 @@ export async function deliver(p, dir, output, preview = false) {
       v.width !== 1920 ||
       v.height !== 1080 ||
       v.display_aspect_ratio !== '16:9' ||
-      v.avg_frame_rate !== '60/1' ||
-      Number(v.nb_frames) !== 1680 ||
-      Number(v.duration) !== 28 ||
+      v.avg_frame_rate !== `${FPS}/1` ||
+      Number(v.nb_frames) !== FRAMES ||
+      Number(v.duration) !== DURATION ||
       a?.codec_name !== 'aac' ||
       a.channels !== 2 ||
-      Number(a.duration) !== 28 ||
+      Number(a.duration) !== DURATION ||
       +a.start_time !== 0 ||
       +v.start_time !== 0
     )

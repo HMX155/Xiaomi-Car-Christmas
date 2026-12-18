@@ -70,7 +70,6 @@ export class Soundtrack {
       this.sfxBus.connect(this.master); this.sfxBus.connect(this.reverb);
 
       this.noiseBuffer = this.addNoiseBuffer(ctx, 0.25);
-      this.preloadFireworkSamples();
       return true;
     } catch {
       this.ctx = null;

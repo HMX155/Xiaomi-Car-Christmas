@@ -29,7 +29,7 @@ export class RitualCeremony {
 
     this.timers = new Set();
     this.active = false;
-    this.phase = 'idle'; // idle | writing | hold | leaving | done
+    this.phase = 'idle'; // idle | writing | hold | waiting | leaving | done
     this.tokens = [];
     this.k = 1;
     this.anim = null;
@@ -80,6 +80,7 @@ export class RitualCeremony {
     if (this.active || !this.copy) return;
     this._clearTimers();
     this.active = true;
+    this.stageReady = false;
     this.phase = 'writing';
     this.skipped = false;
 
@@ -174,7 +175,7 @@ export class RitualCeremony {
   }
 
   skip() {
-    if (!this.active || this.phase === 'leaving' || this.phase === 'done') return;
+    if (!this.active || this.phase === 'waiting' || this.phase === 'leaving') return;
     if (this.skipped) return;
     this.skipped = true;
     this._clearTimers();
@@ -188,8 +189,20 @@ export class RitualCeremony {
     this._later(120, () => this._leave());
   }
 
+  setStageReady() {
+    this.stageReady = true;
+    if (this.phase === 'waiting') this._leave();
+  }
+
   _leave() {
     if (!this.active || this.phase === 'leaving') return;
+    // A skip or a slow connection can finish the letter before WebGL is ready.
+    // Keep the completed letter and snow visible until the drive can start.
+    if (!this.stageReady) {
+      this.phase = 'waiting';
+      this.onBeat('waiting');
+      return;
+    }
     this.phase = 'leaving';
     this._clearTimers();
     // Freeze the finished ink animation before we toggle is-rite for the FLIP

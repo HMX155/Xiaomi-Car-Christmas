@@ -33,7 +33,14 @@ try {
   await page.addInitScript(() => { window.__YU7_DISABLE_AUTO = true; });
   await page.goto(url);
   const choose = id => page.locator(`input[name="modelId"][value="${id}"]`).check();
-  await page.waitForFunction(() => window.__yu7?.state.preloadStarted);
+  async function expectPreview(modelId) {
+    await page.locator('#carPreview').evaluate(img => img.decode());
+    assert.deepEqual(await page.evaluate(() => {
+      const { modelId, modelState, model } = window.__yu7.state;
+      return [modelId, modelState, model];
+    }), [modelId, 'idle', null]);
+  }
+  await expectPreview('yu7');
   await choose('su7');
   assert.equal(await page.innerText('#paintCaptionName'), '海湾蓝');
   assert.deepEqual(await page.locator('#paintGrid .paint-option-name').allInnerTexts(), SU7_PAINTS.map(p => p.name));
@@ -57,7 +64,7 @@ try {
   await page.click('#datePickerConfirm');
   assert.equal(await page.inputValue('#yearSelect'), '2024');
   assert.equal(await page.inputValue('#monthSelect'), '3');
-  await page.waitForFunction(() => window.__yu7.state.model?.modelId === 'su7');
+  await expectPreview('su7');
   for (const [width, height] of [[320, 640], [390, 844], [1280, 720], [1440, 900]]) {
     await page.setViewportSize({ width, height });
     const metrics = await page.evaluate(() => {
@@ -136,7 +143,7 @@ try {
   await page.waitForSelector('#welcomeBack');
   assert.equal(await page.innerText('#wbPaint'), '海湾蓝');
   assert.equal(await page.innerText('#welcomeBack [data-model-name]'), 'SU7');
-  await page.waitForFunction(() => window.__yu7?.state.model?.modelId === 'su7');
+  await expectPreview('su7');
   await page.click('#editVehicleBtn');
   assert.equal(await page.inputValue('#yearSelect'), '2024');
   assert.equal(await page.isChecked('input[value="su7"]'), true);
@@ -144,7 +151,7 @@ try {
   await page.reload();
   await page.waitForSelector('#welcomeBack');
   await page.click('#clearProfileBtn');
-  await page.waitForFunction(() => window.__yu7.state.model?.modelId === 'yu7');
+  await expectPreview('yu7');
   assert.equal(await page.isChecked('input[value="yu7"]'), true);
   assert.deepEqual(errors, []);
   console.log('✓ SU7 and YU7 switching, date wheel, render, wheels, paint, morph and saved passes', offline ? 'offline' : 'HTTP');

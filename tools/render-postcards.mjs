@@ -22,12 +22,12 @@ try {
       Math.random = () => (seed = Math.imul(1664525, seed) + 1013904223 >>> 0) / 4294967296;
     }, id);
     await page.goto('http://127.0.0.1:5180/');
-    await page.waitForFunction(modelId => window.__yu7?.state.model?.modelId === modelId, id);
-    await page.evaluate(async () => {
+    await page.evaluate(async modelId => {
+      const { loadCarModel } = await import('/src/model.js');
       const { ChristmasStage } = await import('/src/scene/stage.js');
       const canvas = document.createElement('canvas');
       const s = new ChristmasStage({ canvas });
-      s.setModel(window.__yu7.state.model);
+      s.setModel(await loadCarModel({ modelId }));
       s.carRig.position.x = 0;
       s.carRig.visible = true;
       s.camera.fov = s.hero.fov = 30;
@@ -48,7 +48,7 @@ try {
       s.snow.material.uniforms.uOpacity.value = 0.45;
       for (const sp of s.headSprites) { sp.material.opacity = 0.7; sp.scale.setScalar(0.23); }
       window.postcard = s;
-    });
+    }, id);
     for (const paint of paints) {
       const bytes = await page.evaluate(paint => {
         const s = window.postcard;

@@ -1,4 +1,6 @@
 import { titles } from './titles.js';
+import { greeting } from './greeting.js';
+import { FPS, SCENE_START, DRIVE_START, PARK_AT, TITLE_AT, SCORE_START, FIRST_CUT, frameAt, driveX } from './timeline.js';
 import * as T from 'three';
 import { mulberry32 as rng } from '/src/utils.js';
 const { sin, cos, PI, min, exp } = Math,
@@ -6,8 +8,15 @@ const { sin, cos, PI, min, exp } = Math,
   r = (t, a, b) => cl((t - a) / (b - a)),
   sm = (x) => cl(x) ** 2 * (3 - 2 * cl(x)),
   ease = (t, a, b) => sm((t - a) / (b - a));
-const fps = 60,
-  dt = 1 / fps;
+const dt = 1 / FPS;
+// Keep the road clear in the wide shot. The main forest resumes at the first cut.
+const roadside = [
+  [-14, 4.4], [-7.2, 5.4], [-18.5, -4.6], [-14.3, -3.5], [-8.6, -3.35],
+  [-3.9, -5.6], [-1.48, -6.2], [0.8, -5.5], [3, -5.0],
+];
+export function restoreTrees() {
+  for (const tr of s.forest.trees) tr.group.position.set(tr.x, 0, tr.z);
+}
 const fireworks = [
   [9.48, 0.63, 0.5, 'mi', 1, 0.9],
   [10.5, 0.36, 0.54, 'peony', 0, 0.61],
@@ -82,7 +91,15 @@ function customize() {
   g.uniforms.uDeep.value.set('#081c23');
   g.uniforms.uCenter.value.set('#113138');
   g.uniforms.uFar.value.set('#0a1b20');
-  g.fragmentShader = g.fragmentShader
+  g.uniforms.uApproach = { value: new T.Vector2() };
+  g.fragmentShader = 'uniform vec2 uApproach;\n' + g.fragmentShader
+    .replace('vec2 p = vWorld;', 'vec2 p = vWorld - vec2(uApproach.x, 0.0);')
+    .replace('col *= 0.86 + grain * 0.28;', `
+      vec2 beam = vec2((p.x-4.32)*0.44, (abs(p.y)-0.78)*1.28);
+      col += vec3(0.073,0.108,0.142) * exp(-dot(beam,beam)) * uApproach.y;
+      col *= 0.86 + grain * 0.28;`)
+    .replace('vec2 g = p * 1.85;', 'vec2 g = vWorld * 1.85;')
+    .replace('grain = noise(p *', 'grain = noise(vWorld *')
     .replace('vec4(max(col, 0.0), 1.0)', 'vec4(max(col, 0.0), 1.0 - smoothstep(7.0, 27.0,length(p)))')
     .replace('0.075 * uGlow', '0.046 * uGlow')
     .replace('0.42 * near', '0.19 * near')
@@ -206,14 +223,14 @@ function customize() {
   s._nextAutoAt = 1e6;
   s.treeStart = -7;
   s.forest.onTreeLit = () => {};
-  s.meteors.nextSpawn = 3.62;
+  s.meteors.nextSpawn = 3.62 + SCORE_START - SCENE_START;
   s.entering = false;
   s.inputReady = s.arrived = s.allGrown = true;
   s.time = 0;
   s.camera.fov = 27;
   s.camera.updateProjectionMatrix();
   s._updatePointScales();
-  s._lastCarX = -5.5;
+  s._lastCarX = driveX(SCENE_START);
   s._applyCamera = () => {};
   s._updateCameraShot = () => {};
 }
@@ -228,20 +245,23 @@ function camera(t) {
     fa,
     dim = 0.47,
     blur = 3.25;
-  const u = r(t, 0, 5),
+  const seconds = t + SCORE_START,
     v = r(t, 8, 12.5),
     p = ease(t, 12.5, 15.52),
     q = ease(t, 21.5, 24.1);
-  if (t < 5) {
-    az = 0.24 + 0.67 * (1 - (1 - u) ** 1.52);
-    el = 0.022 + 0.09 * sm(u);
-    dist = 6.83 + 1.35 * (1 - (1 - u) ** 1.9);
-    y = 1.04 + 0.11 * ease(t, 0, 3.55);
-    tx = s.carRig.position.x;
-    off = 0.038 - 0.025 * sm(u);
-    fa = 0.59 + 0.27 * u;
-    dim = 0.25 + 0.24 * ease(t, 0.5, 4);
-    blur = 6.8 - 3 * u;
+  if (seconds < FIRST_CUT) {
+    // Look at the stopping mark, never at the moving car. A gentle pan opens
+    // out the front three-quarter view, then a small lift makes room for the title.
+    const near = ease(seconds, DRIVE_START, PARK_AT);
+    const orbit = ease(seconds, TITLE_AT, FIRST_CUT);
+    az = 1.22 - 0.44 * ease(seconds, 6.5, PARK_AT) - 0.14 * orbit;
+    el = 0.082 + 0.023 * near + 0.02 * orbit;
+    dist = 10.4 - 1.94 * near - 0.31 * orbit;
+    y = 0.70 + 0.47 * ease(seconds, TITLE_AT - 0.15, TITLE_AT + 0.85);
+    off = 0.026 * near - 0.09 * sin(PI * near);
+    fa = 0;
+    dim = 0.53 - 0.11 * near;
+    blur = 1.4 + 2.6 * near;
   } else if (t < 6.5) {
     const w = r(t, 5, 6.5);
     az = -1.48 + 0.42 * w;
@@ -308,13 +328,17 @@ function camera(t) {
   s.rig.radius = s.rig.radiusTarget = dist;
   s.viewTargetY = y;
   s.forest.group.rotation.y = fa;
-  s.forest.group.position.x = s.carRig.position.x * 0.72;
+  if (seconds < FIRST_CUT) {
+    s.forest.trees.forEach((tr, i) => tr.group.position.set(roadside[i][0], 0, roadside[i][1]));
+  } else if (seconds === FIRST_CUT) restoreTrees();
   s.firework.group.position.x = off * 2 * 10 * 1.777777 * Math.tan((27 * PI) / 360);
   s.ground.material.uniforms.uGlow.value = 0.88 - 0.69 * p + 0.69 * q;
   s.ground.material.uniforms.uAccent.value.copy(s.accent).lerp(new T.Color('#ff9b3b'), p - q);
   s.forest.setDim(dim);
   for (const tr of s.forest.trees) {
-    const hide = ease(t, 8, 8.9) * (1 - ease(t, 10.1, 11.1)) * (tr.x > 0 ? 0.94 : 0.27);
+    const hide = seconds < FIRST_CUT
+      ? (tr === s.forest.trees[5] ? 0.86 * ease(seconds, 7.9, PARK_AT) : 0)
+      : ease(t, 8, 8.9) * (1 - ease(t, 10.1, 11.1)) * (tr.x > 0 ? 0.94 : 0.27);
     tr.material.uniforms.uDim.value *= 1 - hide;
     tr.star.material.opacity *= 1 - hide;
     tr.starHalo.material.opacity *= 1 - hide;
@@ -329,7 +353,7 @@ function camera(t) {
 }
 
 function tick(n) {
-  let t = n / fps;
+  const t = n / FPS, seconds = t + SCORE_START;
   s._nextAutoAt = 1e6;
   if (n === 750) {
     s.startMorphToTree();
@@ -346,16 +370,18 @@ function tick(n) {
     s.morph.duration = s.textMorph.duration = 2.7;
   }
   for (const [at, x, y, pattern, paletteIndex, size] of fireworks)
-    if (n === Math.round((at - 0.83) * fps)) {
+    if (n === frameAt(at - 0.83)) {
       s.firework.launchAtNdcX(x, { targetNdcY: y, pattern, paletteIndex });
       const rocket = s.firework.rockets.at(-1);
       rocket.dur = 0.84;
       rocket.scale = size * 1.36;
     }
-  s.carRig.position.x = -5.5 * (1 - r(t, 0, 3.52)) ** 2.14;
-  if (t < 3.2) s._emitEntryTrail(dt, t / 3.25);
+  s.carRig.position.x = driveX(seconds);
+  if (seconds > DRIVE_START && seconds < PARK_AT - 0.34) s._emitEntryTrail(dt, r(seconds, DRIVE_START, PARK_AT));
+  s.ground.material.uniforms.uApproach.value.set(s.carRig.position.x, 1 - ease(seconds, 7.5, PARK_AT));
   s.update(dt);
-  s.carRig.rotation.z = -0.008 * exp(-(((t - 3.38) / 0.24) ** 2));
+  const brake = r(seconds, PARK_AT - 0.34, PARK_AT + 0.27);
+  s.carRig.rotation.z = 0.007 * sin(PI * brake);
   s.carRig.position.y = s.carBaseY;
   s.motes.material.uniforms.uOpacity.value = 0.47;
   s.fgSnow.material.uniforms.uOpacity.value = 0.43;
@@ -380,7 +406,9 @@ export async function setup() {
   const face = new FontFace('Brush', 'url(/tools/film/ma.ttf)');
   document.fonts.add(await face.load());
   customize();
-  let now = -1;
+  const letter = greeting(user.christmasYear, user.model);
+  const offset = frameAt(SCORE_START);
+  let now = frameAt(SCENE_START) - offset - 1;
   const out = document.createElement('canvas');
   out.width = 1920;
   out.height = 1080;
@@ -395,9 +423,15 @@ export async function setup() {
   v.addColorStop(0.6, '#0105111a');
   v.addColorStop(1, '#01041190');
   const flash = new T.Vector3();
-  return function frame(n) {
+  return function frame(outputFrame) {
+    const seconds = outputFrame / FPS;
+    if (seconds < SCENE_START) {
+      letter(c, seconds);
+      return out;
+    }
+    const n = outputFrame - offset;
     while (now < n) tick(++now);
-    const t = n / 60,
+    const t = n / FPS,
       car = 1 - ease(t, 12.6, 12.97) + ease(t, 23.78, 24.15);
     s.carRig.visible = car > 0.9999;
     draw();
@@ -408,6 +442,28 @@ export async function setup() {
       c.save();
       c.globalAlpha = car;
       c.drawImage(s.canvas, 0, 0, 1920, 1080);
+      c.restore();
+    }
+    if (seconds < PARK_AT) {
+      // Soft paired lights and a pool on the ice make the distant car readable.
+      const [x, y, z] = s.model.meta.lights?.front ?? [-2.132, 0.757, 0.648];
+      c.save();
+      c.globalCompositeOperation = 'screen';
+      c.globalAlpha = 0.95 * (1 - ease(seconds, 7.45, PARK_AT));
+      for (const sign of [-1, 1]) {
+        flash.set(x, y, z * sign);
+        s.model.group.localToWorld(flash);
+        const radius = 1240 / flash.distanceTo(s.camera.position);
+        flash.project(s.camera);
+        const cx = (1 + flash.x) * 960, cy = (1 - flash.y) * 540;
+        const glow = c.createRadialGradient(cx, cy, 0, cx, cy, radius);
+        glow.addColorStop(0, '#ffffff');
+        glow.addColorStop(0.09, '#e3f7ffed');
+        glow.addColorStop(0.25, '#9acaff74');
+        glow.addColorStop(1, '#5083dc00');
+        c.fillStyle = glow;
+        c.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+      }
       c.restore();
     }
     if ((t > 6.5 && t < 8) || (t > 2.4 && t < 3.8) || (t > 24 && t < 26.2)) {
@@ -444,7 +500,8 @@ export async function setup() {
     c.restore();
     c.fillStyle = v;
     c.fillRect(0, 0, 1920, 1080);
-    titles(c, n / 60);
+    titles(c, t);
+    if (seconds < DRIVE_START + 0.25) letter(c, seconds);
     return out;
   };
 }

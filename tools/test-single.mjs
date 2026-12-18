@@ -49,14 +49,14 @@ async function openOffline(context) {
 
 async function skipRite(page) {
   await page.waitForFunction(() => window.__yu7?.state.riteActive === true, null, { timeout: 40000 });
-  await sleep(page, 300);
+  await sleep(300);
   assert.equal(await page.evaluate(() => window.__yu7.skipRite()), true, 'rite skip is accepted');
 }
 
 let desktopContext;
 let mobileContext;
 try {
-  /* ── Desktop: onboarding → loader → rite → 3D arrival → interaction ── */
+  /* ── Desktop: onboarding → rite → 3D arrival → interaction ── */
   desktopContext = await browser.newContext({
     viewport: { width: 1440, height: 1000 },
     deviceScaleFactor: 1,
@@ -66,11 +66,21 @@ try {
   const desktop = await openOffline(desktopContext);
   const page = desktop.page;
   await page.goto(`${fileUrl}?reset=1`, { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await page.waitForFunction(() => window.__yu7?.state.modelState === 'ready', null, { timeout: 60000 });
-  await sleep(page, 500);
+  await page.locator('#carPreview').evaluate(img => img.decode());
+  assert.equal(await page.evaluate(() => window.__yu7.state.modelState), 'idle');
+  await sleep(500);
 
   assert.equal(await page.locator('#onboardingPanel').isVisible(), true, 'onboarding renders from disk');
   assert.equal(await page.locator('#ctaSlot').isVisible(), true, 'date is optional');
+  await page.locator('#personalize summary').click();
+  await page.locator('#nickname').fill('小满');
+  await page.locator('#yearSelect').selectOption('2025');
+  await page.locator('#monthSelect').selectOption('11');
+  await page.locator('#paintGrid .paint-option[data-paint="emerald"]').click();
+  assert.equal(await page.locator('#ctaSlot').isVisible(), true, 'CTA appears with a date');
+  assert.match(await page.locator('#dateHint').innerText(), /第 2 个圣诞节/);
+  await page.locator('#launchBtn').click();
+  await page.waitForFunction(() => window.__yu7?.state.modelState === 'ready', null, { timeout: 60000 });
   const model = await page.evaluate(() => {
     const m = window.__yu7.state.model;
     return {
@@ -86,18 +96,10 @@ try {
   assert.equal(desktop.state.remoteRequests.length, 0, 'no HTTP(S) request is made');
   assert.equal(desktop.state.pageErrors.length, 0, 'no page error after loading from disk');
 
-  await page.locator('#personalize summary').click();
-  await page.locator('#nickname').fill('小满');
-  await page.locator('#yearSelect').selectOption('2025');
-  await page.locator('#monthSelect').selectOption('11');
-  await page.locator('#paintGrid .paint-option[data-paint="emerald"]').click();
-  assert.equal(await page.locator('#ctaSlot').isVisible(), true, 'CTA appears with a date');
-  assert.match(await page.locator('#dateHint').innerText(), /第 2 个圣诞节/);
-  await page.locator('#launchBtn').click();
   await skipRite(page);
   await page.waitForFunction(() => window.__yu7.getStage()?.arrived === true, null, { timeout: 30000 });
   await page.waitForFunction(() => window.__yu7.getStage()?.allGrown === true, null, { timeout: 30000 });
-  await sleep(page, 600);
+  await sleep(600);
 
   const journey = await page.evaluate(() => {
     const stage = window.__yu7.getStage();
@@ -122,7 +124,7 @@ try {
   const before = await page.evaluate(() => window.__yu7.getStage().userFireworks);
   // Click open sky (not the car, which now opens the car→tree morph).
   await page.mouse.click(520, 230);
-  await sleep(page, 350);
+  await sleep(350);
   assert.ok(await page.evaluate(() => window.__yu7.getStage().userFireworks) > before, 'clicking the night sky launches a firework');
 
   const loadedFonts = await page.evaluate(async () => {
@@ -138,7 +140,7 @@ try {
 
   // Re-open the same file: the profile saved in localStorage should drive the returning pass.
   await page.reload({ waitUntil: 'domcontentloaded' });
-  await sleep(page, 800);
+  await sleep(800);
   assert.equal(await page.locator('#welcomeBack').isVisible(), true, 'returning pass restores after reload');
   assert.equal(await page.locator('#wbName').innerText(), '小满');
   assert.equal(await page.locator('#wbCount').innerText(), '2');
@@ -160,13 +162,14 @@ try {
   const mobile = await openOffline(mobileContext);
   const mp = mobile.page;
   await mp.goto(fileUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await mp.waitForFunction(() => window.__yu7?.state.modelState === 'ready', null, { timeout: 60000 });
-  await sleep(mp, 500);
+  await mp.locator('#carPreview').evaluate(img => img.decode());
+  assert.equal(await mp.evaluate(() => window.__yu7.state.modelState), 'idle');
+  await sleep(500);
   assert.equal(await mp.locator('#welcomeBack').isVisible(), true, 'returning pass appears on mobile');
   await mp.locator('#resumeBtn').tap();
   await skipRite(mp);
   await mp.waitForFunction(() => window.__yu7.getStage()?.allGrown === true, null, { timeout: 35000 });
-  await sleep(mp, 600);
+  await sleep(600);
   const mobileResult = await mp.evaluate(() => {
     const debug = window.__yu7.getStage().getDebugState();
     return {

@@ -1,3 +1,4 @@
+import { FPS, FRAMES } from './timeline.js';
 import { createServer } from 'vite';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
@@ -24,7 +25,7 @@ function encodeVideo(dest) {
       '-video_size',
       '1920x1080',
       '-framerate',
-      '60',
+      String(FPS),
       '-i',
       'pipe:0',
       '-vf',
@@ -111,7 +112,7 @@ export async function render(profile, dir, mode) {
           const bytes = Buffer.concat(chunks);
           if (part === 'error') throw Error(bytes.toString());
           if (part === 'done') {
-            if (mode === 'film' && frames !== 1680) throw Error('帧数不足');
+            if (mode === 'film' && frames !== FRAMES) throw Error('帧数不足');
             finished = true;
             res.writeHead(204).end();
             resolve(bytes.toString());
@@ -122,7 +123,7 @@ export async function render(profile, dir, mode) {
             if (!encoder.stdin.write(bytes)) await once(encoder.stdin, 'drain');
             frames++;
             if (frames === 30 || frames % 120 === 0)
-              console.log(`  ${frames}/1680 帧，已用 ${Math.round((Date.now() - start) / 1000)} 秒`);
+              console.log(`  ${frames}/${FRAMES} 帧，已用 ${Math.round((Date.now() - start) / 1000)} 秒`);
           } else throw Error('帧次序或大小异常 ' + part);
           res.writeHead(204).end();
         } catch (e) {
