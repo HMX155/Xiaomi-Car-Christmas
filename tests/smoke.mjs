@@ -44,6 +44,9 @@ try {
   await sleep(page, 1000);
 
   // First visit offers immediate entry and optional personalisation.
+  const fsBtn = page.locator('#fullscreenToggle');
+  assert.equal(await page.locator('.lobby-topbar #fullscreenToggle').isVisible(), true);
+  assert.equal(await fsBtn.getAttribute('aria-label'), '全屏展示');
   assert.equal(await page.locator('#ctaSlot').isVisible(), true, 'one tap entry');
   assert.equal(await page.locator('#monthSelect').isDisabled(), true, 'month select waits for year');
   assert.equal(await page.locator('#paintGrid .paint-option[aria-pressed="true"]').getAttribute('data-paint'), 'titanium');
@@ -57,6 +60,10 @@ try {
 
   await page.locator('#personalize summary').click();
   await page.locator('#nickname').fill('小满');
+  await fsBtn.click();
+  await waitFor(page, () => document.fullscreenElement === document.documentElement, 5000, 80);
+  assert.equal(await fsBtn.getAttribute('aria-label'), '退出全屏');
+  assert.equal(await page.locator('#nickname').inputValue(), '小满');
   // Purchase months are limited to YU7's launch month (June 2025) through now.
   const yearValues = await page.locator('#yearSelect option').evaluateAll((opts) => opts.map((o) => o.value));
   const currentYear = new Date().getFullYear();
@@ -85,9 +92,12 @@ try {
   assert.ok(greeting.text.includes('这是我们一起过的第2个圣诞节'));
   assert.ok(greeting.aria.includes('第 2 个圣诞节'));
 
-  // Fullscreen button (top-right): enter → icon/label state → exit.
-  const fsBtn = page.locator('#fullscreenToggle');
-  assert.equal(await fsBtn.isVisible(), true, 'fullscreen button is visible in the top bar');
+  // The same control can exit lobby fullscreen and re-enter it from the scene.
+  assert.equal(await page.locator('.journey-topbar #fullscreenToggle').isVisible(), true);
+  assert.equal(await page.evaluate(() => document.fullscreenElement === document.documentElement), true);
+  assert.equal(await fsBtn.getAttribute('aria-label'), '退出全屏');
+  await fsBtn.click();
+  await waitFor(page, () => !document.fullscreenElement, 5000, 80);
   await fsBtn.click();
   await waitFor(page, () => Boolean(document.fullscreenElement), 5000, 80);
   assert.equal(await fsBtn.getAttribute('aria-pressed'), 'true');
@@ -172,6 +182,7 @@ try {
   await mp.goto(`${base}/`, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await sleep(mp, 1000);
   assert.equal(await mp.locator('#welcomeBack').isVisible(), true);
+  assert.equal(await mp.locator('.lobby-topbar #fullscreenToggle').isVisible(), true);
   await mp.locator('#resumeBtn').tap();
   await waitFor(mp, () => window.__yu7.getStage()?.allGrown === true, 32000);
   await sleep(mp, 700);

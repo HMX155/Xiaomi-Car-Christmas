@@ -1094,7 +1094,8 @@ function setupFullscreen() {
   const root = document.documentElement;
   const request = root.requestFullscreen || root.webkitRequestFullscreen;
   const enabled = (document.fullscreenEnabled ?? document.webkitFullscreenEnabled ?? true);
-  if (!request || !enabled) { btn.hidden = true; return; }
+  if (!request || !enabled) return;
+  btn.hidden = false;
   document.addEventListener('fullscreenchange', syncFullscreenButton);
   document.addEventListener('webkitfullscreenchange', syncFullscreenButton);
   syncFullscreenButton();
@@ -1124,7 +1125,7 @@ async function toggleFullscreen() {
     }
   } catch (error) {
     console.warn('[Christmas] fullscreen failed:', error);
-    showToast('进入全屏失败，请检查浏览器权限');
+    showToast(active ? '退出全屏失败，请尝试按 Esc' : '进入全屏失败，请检查浏览器权限');
   }
   syncFullscreenButton();
 }
@@ -1150,7 +1151,6 @@ function setMorphUi(phase = 'car') {
 /* ───────────────────────────── Toast ───────────────────────────── */
 
 function showToast(message, duration = 2200) {
-  if (!state.inJourney) return;
   el.toast.textContent = message;
   el.toast.classList.add('is-visible');
   window.clearTimeout(state.toastTimer);
@@ -1267,6 +1267,8 @@ function enterJourneyScreen() {
   lobbySnow?.setActive(false);
   el.lobby.hidden = true;
   el.lobby.inert = true;
+  // Reuse the lobby control so the fullscreen state follows the user into the scene.
+  el.soundToggle.before(el.fullscreenToggle);
   el.journey.hidden = false;
   el.journey.inert = false;
   el.app.dataset.mode = 'journey';

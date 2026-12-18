@@ -125,9 +125,15 @@
               <small>圣诞星愿夜</small>
             </span>
           </a>
-          <div class="countdown-note">
-            <i class="live-dot" aria-hidden="true"></i>
-            <span id="countdownText">距离圣诞夜 · 08 天</span>
+          <div class="lobby-actions">
+            <div class="countdown-note">
+              <i class="live-dot" aria-hidden="true"></i>
+              <span id="countdownText">距离圣诞夜 · 08 天</span>
+            </div>
+            <button class="icon-btn fullscreen-btn" id="fullscreenToggle" type="button" aria-label="全屏展示" aria-pressed="false" title="全屏展示" hidden>
+              <svg class="fs-enter" aria-hidden="true"><use href="#i-expand"/></svg>
+              <svg class="fs-exit" aria-hidden="true"><use href="#i-shrink"/></svg>
+            </button>
           </div>
         </header>
 
@@ -332,10 +338,6 @@
                 <svg class="morph-icon morph-icon--car" aria-hidden="true"><use href="#i-car"/></svg>
                 <span class="morph-label" id="morphBtnLabel">变成树</span>
               </button>
-              <button class="icon-btn fullscreen-btn" id="fullscreenToggle" type="button" aria-label="全屏展示" aria-pressed="false" title="全屏展示">
-                <svg class="fs-enter" aria-hidden="true"><use href="#i-expand"/></svg>
-                <svg class="fs-exit" aria-hidden="true"><use href="#i-shrink"/></svg>
-              </button>
               <button class="icon-btn" id="soundToggle" type="button" aria-label="关闭声音" aria-pressed="true" title="声音开关">
                 <svg class="sound-on" aria-hidden="true"><use href="#i-music"/></svg>
                 <svg class="sound-off" aria-hidden="true"><use href="#i-mute"/></svg>
@@ -437,8 +439,8 @@
           <button class="launch-btn loader-retry" id="loaderRetry" type="button" hidden>再试一次</button>
         </div>
 
-        <div class="toast" id="toast" role="status" aria-live="polite"></div>
       </section>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </div>
 
     <noscript>
