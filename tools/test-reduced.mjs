@@ -1,0 +1,32 @@
+import { chromium } from 'playwright-core';
+import assert from 'node:assert/strict';
+const browser = await chromium.launch({headless:true, executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', args:['--use-angle=metal','--enable-webgl','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required']});
+const ctx = await browser.newContext({viewport:{width:1440,height:900}, deviceScaleFactor:1, reducedMotion:'reduce'});
+const page = await ctx.newPage(); const errors=[]; page.on('pageerror',e=>{errors.push(e.message);console.log('PAGEERR',e.message)});
+const sleep=ms=>page.waitForTimeout(ms);
+async function waitFor(fn,t=15000,s=200){const end=Date.now()+t;while(Date.now()<end){if(await page.evaluate(fn))return;await sleep(s);}throw new Error('timeout');}
+await page.goto('http://127.0.0.1:5180/?reset=1',{waitUntil:'domcontentloaded'});
+await sleep(900);
+assert.equal(await page.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches), true);
+await page.locator('#yearSelect').selectOption('2025');
+await page.locator('#monthSelect').selectOption('6');
+await page.locator('#launchBtn').click();
+await waitFor(()=>window.__yu7.getStage()?.inputReady===true,15000,200);
+await waitFor(()=>window.__yu7.getStage()?.allGrown===true,8000,200);
+await sleep(1400);
+const d=await page.evaluate(()=>window.__yu7.getDebug().stage);
+console.log('REDUCED', await page.evaluate(()=>({postprocessing:window.__yu7.getStage().getDebugState().postprocessing, auto:window.__yu7.getStage().autoFireworks, loader:document.querySelector('#journeyLoader').getAttribute('class'), greet:document.querySelector('#greeting').className, count:document.querySelector('#visitNumber').textContent})));
+assert.equal(d.allGrown, true);
+assert.equal(d.autoFireworks, 0, 'no auto fireworks under reduced motion');
+assert.equal(await page.evaluate(()=>window.__yu7.getStage().getDebugState().postprocessing), false);
+assert.equal(await page.evaluate(()=>window.__yu7.getStage().reduced), true);
+assert.ok((await page.locator('#greeting').getAttribute('class')).includes('is-revealed'));
+assert.equal(await page.locator('#journeyLoader').getAttribute('class'), 'journey-loader is-hidden');
+// reduced mode should still allow user-triggered fireworks
+const before=await page.evaluate(()=>window.__yu7.getStage().userFireworks);
+await page.mouse.click(100,200); await sleep(300);
+assert.ok((await page.evaluate(()=>window.__yu7.getStage().userFireworks))>before);
+await page.screenshot({path:'/tmp/yt-reduced.png'});
+assert.equal(errors.length,0);
+await browser.close();
+console.log('REDUCED PASS');

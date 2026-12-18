@@ -1,0 +1,11 @@
+node_modules/
+dist/
+extracted-official/
+.DS_Store
+*.log
+*.swp
+
+# Local render scratch files, previews and personalised video exports
+.work/
+抖音成片/
+定制预览/

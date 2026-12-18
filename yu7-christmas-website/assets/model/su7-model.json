@@ -1,0 +1,983 @@
+{
+  "modelId": "su7",
+  "title": "SU7",
+  "author": "s1657270997",
+  "source": "https://sketchfab.com/3d-models/su7-7296a91633d74c6eb113010e2ed75eda",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Meshopt/WebP edition via alphardex/su7-replica. Exterior only, scale, axes, PBR materials and quantized geometry adapted for the snow scene.",
+  "lights": {
+    "front": [
+      -2.35,
+      0.68,
+      0.67
+    ],
+    "rear": [
+      2.39,
+      0.86,
+      0.58
+    ]
+  },
+  "bounds": {
+    "min": [
+      -2.5100018978118896,
+      -0.0029962854459881783,
+      -1.0498780012130737
+    ],
+    "max": [
+      2.4869980812072754,
+      1.4013206958770752,
+      1.0498780012130737
+    ]
+  },
+  "materials": [
+    {
+      "type": "MeshPhysicalMaterial",
+      "color": "#32c5e8",
+      "side": 2,
+      "name": "车漆",
+      "isPaint": true
+    },
+    {
+      "type": "MeshPhysicalMaterial",
+      "color": "#121619",
+      "side": 2,
+      "name": "亮黑饰板",
+      "metalness": 0.54,
+      "roughness": 0.21
+    },
+    {
+      "type": "MeshPhysicalMaterial",
+      "color": "#ffffff",
+      "side": 2,
+      "name": "车牌",
+      "maps": {
+        "map": 0,
+        "roughnessMap": 1
+      }
+    },
+    {
+      "type": "MeshPhysicalMaterial",
+      "color": "#26292d",
+      "side": 2,
+      "name": "哑光饰板",
+      "metalness": 0.18,
+      "roughness": 0.54
+    },
+    {
+      "type": "MeshPhysicalMaterial",
+      "color": "#101720",
+      "side": 2,
+      "name": "玻璃与天幕",
+      "transparent": true,
+      "opacity": 0.79,
+      "roughness": 0.11
+    },
+    {
+      "type": "MeshPhysicalMaterial",
+      "color": "#ffffff",
+      "side": 2,
+      "name": "前后车灯",
+      "emissive": "#ffffff",
+      "emissiveIntensity": 2.2,
+      "maps": {
+        "map": 2,
+        "emissiveMap": 2
+      },
+      "roughness": 0.15
+    },
+    {
+      "type": "MeshPhysicalMaterial",
+      "color": "#a5adb3",
+      "side": 2,
+      "name": "镀铬饰件",
+      "metalness": 0.93,
+      "roughness": 0.21
+    },
+    {
+      "type": "MeshPhysicalMaterial",
+      "color": "#ffffff",
+      "side": 2,
+      "name": "车标",
+      "metalness": 0.8,
+      "maps": {
+        "map": 3,
+        "roughnessMap": 4,
+        "metalnessMap": 4
+      }
+    },
+    {
+      "type": "MeshPhysicalMaterial",
+      "color": "#ffffff",
+      "side": 2,
+      "name": "车轮总成",
+      "metalness": 1,
+      "roughness": 1,
+      "maps": {
+        "map": 5,
+        "normalMap": 6,
+        "metalnessMap": 7,
+        "roughnessMap": 7
+      }
+    },
+    {
+      "type": "MeshPhysicalMaterial",
+      "color": "#9eb7ce",
+      "side": 2,
+      "name": "灯罩玻璃",
+      "transparent": true,
+      "opacity": 0.16,
+      "roughness": 0.09
+    }
+  ],
+  "meshes": [
+    {
+      "name": "body",
+      "material": 0,
+      "bounds": {
+        "min": [
+          2.2134902477264404,
+          0.6928567290306091,
+          -0.6156250834465027
+        ],
+        "max": [
+          2.4473628997802734,
+          1.0014678239822388,
+          0.6156250834465027
+        ]
+      },
+      "sourceMeshes": 1,
+      "vertexCount": 395,
+      "indexCount": 2028,
+      "packed": {
+        "vertexOffset": 0,
+        "indexOffset": 0,
+        "uvMin": [
+          0.8464027047157288,
+          0.6854657530784607
+        ],
+        "uvMax": [
+          0.9174639582633972,
+          0.9843747615814209
+        ]
+      }
+    },
+    {
+      "name": "Object_37009",
+      "material": 0,
+      "bounds": {
+        "min": [
+          -2.501843214035034,
+          0.23535411059856415,
+          -0.9380863904953003
+        ],
+        "max": [
+          2.482877016067505,
+          1.3714327812194824,
+          0.9380863904953003
+        ]
+      },
+      "sourceMeshes": 1,
+      "vertexCount": 9408,
+      "indexCount": 44832,
+      "packed": {
+        "vertexOffset": 395,
+        "indexOffset": 2028,
+        "uvMin": [
+          0.002197299152612686,
+          0.056153200566768646
+        ],
+        "uvMax": [
+          0.9763180017471313,
+          0.9975585341453552
+        ]
+      }
+    },
+    {
+      "name": "Object_37009_1",
+      "material": 1,
+      "bounds": {
+        "min": [
+          -1.215920329093933,
+          0.6588735580444336,
+          -0.919526994228363
+        ],
+        "max": [
+          -0.9271846413612366,
+          0.7346324324607849,
+          0.919526994228363
+        ]
+      },
+      "sourceMeshes": 1,
+      "vertexCount": 534,
+      "indexCount": 2364,
+      "packed": {
+        "vertexOffset": 9803,
+        "indexOffset": 46860,
+        "uvMin": [
+          0.08570992946624756,
+          0.9079422950744629
+        ],
+        "uvMax": [
+          0.35506218671798706,
+          0.9978026747703552
+        ]
+      }
+    },
+    {
+      "name": "body_smoothblack",
+      "material": 1,
+      "bounds": {
+        "min": [
+          -2.5100018978118896,
+          0.17765268683433533,
+          -0.8903770446777344
+        ],
+        "max": [
+          2.4869980812072754,
+          1.4013206958770752,
+          0.8903770446777344
+        ]
+      },
+      "sourceMeshes": 1,
+      "vertexCount": 10711,
+      "indexCount": 42246,
+      "packed": {
+        "vertexOffset": 10337,
+        "indexOffset": 49224,
+        "uvMin": [
+          0.0019531548023223877,
+          0.048584725707769394
+        ],
+        "uvMax": [
+          0.9980468153953552,
+          0.9980468153953552
+        ]
+      }
+    },
+    {
+      "name": "ChePai",
+      "material": 2,
+      "bounds": {
+        "min": [
+          -2.506910562515259,
+          0.416454553604126,
+          -0.20447956025600433
+        ],
+        "max": [
+          2.46562123298645,
+          0.583991289138794,
+          0.20525693893432617
+        ]
+      },
+      "sourceMeshes": 1,
+      "vertexCount": 32,
+      "indexCount": 84,
+      "packed": {
+        "vertexOffset": 21048,
+        "indexOffset": 91470,
+        "uvMin": [
+          0,
+          0
+        ],
+        "uvMax": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "dingbuleida",
+      "material": 1,
+      "bounds": {
+        "min": [
+          -1.2717753648757935,
+          0.8980149626731873,
+          -0.8057030439376831
+        ],
+        "max": [
+          -0.10419775545597076,
+          1.3628920316696167,
+          0.8057035207748413
+        ]
+      },
+      "sourceMeshes": 1,
+      "vertexCount": 522,
+      "indexCount": 1869,
+      "packed": {
+        "vertexOffset": 21080,
+        "indexOffset": 91554,
+        "uvMin": [
+          0.0019531548023223877,
+          0.010254062712192535
+        ],
+        "uvMax": [
+          0.8634927868843079,
+          0.9980468153953552
+        ]
+      }
+    },
+    {
+      "name": "DiPan",
+      "material": 3,
+      "bounds": {
+        "min": [
+          -2.4589486122131348,
+          0.1618773490190506,
+          -0.9334328770637512
+        ],
+        "max": [
+          2.4690775871276855,
+          1.3096997737884521,
+          0.9334328770637512
+        ]
+      },
+      "sourceMeshes": 1,
+      "vertexCount": 1893,
+      "indexCount": 5304,
+      "packed": {
+        "vertexOffset": 21602,
+        "indexOffset": 93423,
+        "uvMin": [
+          0,
+          1
+        ],
+        "uvMax": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "DiPan001",
+      "material": 1,
+      "bounds": {
+        "min": [
+          -0.8440477252006531,
+          0.9363295435905457,
+          -0.8300960063934326
+        ],
+        "max": [
+          1.4472298622131348,
+          1.3281970024108887,
+          0.8300960063934326
+        ]
+      },
+      "sourceMeshes": 1,
+      "vertexCount": 1918,
+      "indexCount": 7320,
+      "packed": {
+        "vertexOffset": 23495,
+        "indexOffset": 98727,
+        "uvMin": [
+          0.06910811364650726,
+          0.002197299152612686
+        ],
+        "uvMax": [
+          0.9980468153953552,
+          0.9980468153953552
+        ]
+      }
+    },
+    {
+      "name": "Glass",
+      "material": 4,
+      "bounds": {
+        "min": [
+          -1.1589281558990479,
+          0.9124885201454163,
+          -0.8186535835266113
+        ],
+        "max": [
+          1.9943362474441528,
+          1.3132023811340332,
+          0.8186535835266113
+        ]
+      },
+      "sourceMeshes": 1,
+      "vertexCount": 822,
+      "indexCount": 3852,
+      "packed": {
+        "vertexOffset": 25413,
+        "indexOffset": 106047,
+        "uvMin": [
+          0,
+          -0.17443561553955078
+        ],
+        "uvMax": [
+          1.282295823097229,
+          1
+        ]
+      }
+    },
+    {
+      "name": "Object_31006",
+      "material": 0,
+      "bounds": {
+        "min": [
+          -0.7838678359985352,
+          0.9338489770889282,
+          -1.0498780012130737
+        ],
+        "max": [
+          -0.5727835893630981,
+          1.041249394416809,
+          1.0498780012130737
+        ]
+      },
+      "sourceMeshes": 1,
+      "vertexCount": 404,
+      "indexCount": 1836,
+      "packed": {
+        "vertexOffset": 26235,
+        "indexOffset": 109899,
+        "uvMin": [
+          0.5289387106895447,
+          0.4940108358860016
+        ],
+        "uvMax": [
+          0.7848630547523499,
+          0.9980468153953552
+        ]
+      }
+    },
+    {
+      "name": "Object_31006_1",
+      "material": 1,
+      "bounds": {
+        "min": [
+          -0.7492638826370239,
+          0.8556696176528931,
+          -1.0494935512542725
+        ],
+        "max": [
+          -0.566503643989563,
+          1.0415056943893433,
+          1.0494935512542725
+        ]
+      },
+      "sourceMeshes": 1,
+      "vertexCount": 1656,
+      "indexCount": 6084,
+      "packed": {
+        "vertexOffset": 26639,
+        "indexOffset": 111735,
+        "uvMin": [
+          0.0024414435029029846,
+          0.9282063245773315
+        ],
+        "uvMax": [
+          0.9037918448448181,
+          0.9978026747703552
+        ]
+      }
+    },
+    {
+      "name": "Object_14003",
+      "material": 5,
+      "bounds": {
+        "min": [
+          -2.403623342514038,
+          0.6035553812980652,
+          -0.8317857384681702
+        ],
+        "max": [
+          -1.9732736349105835,
+          0.7244889140129089,
+          0.8317857384681702
+        ]
+      },
+      "sourceMeshes": 1,
+      "vertexCount": 402,
+      "indexCount": 1668,
+      "packed": {
+        "vertexOffset": 28295,
+        "indexOffset": 117819,
+        "uvMin": [
+          0.4446936845779419,
+          0.8390783667564392
+        ],
+        "uvMax": [
+          0.4446936845779419,
+          0.8390783667564392
+        ]
+      }
+    },
+    {
+      "name": "Object_14003_1",
+      "material": 6,
+      "bounds": {
+        "min": [
+          -2.403623342514038,
+          0.5931983590126038,
+          -0.8304657340049744
+        ],
+        "max": [
+          -1.9088722467422485,
+          0.7580984234809875,
+          0.8304657340049744
+        ]
+      },
+      "sourceMeshes": 1,
+      "vertexCount": 2872,
+      "indexCount": 9168,
+      "packed": {
+        "vertexOffset": 28697,
+        "indexOffset": 119487,
+        "uvMin": [
+          0.020263981074094772,
+          0.0017090104520320892
+        ],
+        "uvMax": [
+          0.99853515625,
+          0.9799801707267761
+        ]
+      }
+    },
+    {
+      "name": "Light002",
+      "material": 1,
+      "bounds": {
+        "min": [
+          -2.4064576625823975,
+          0.5715915560722351,
+          -0.8459583520889282
+        ],
+        "max": [
+          -1.844413161277771,
+          0.7748259902000427,
+          0.8459583520889282
+        ]
+      },
+      "sourceMeshes": 1,
+      "vertexCount": 2608,
+      "indexCount": 6744,
+      "packed": {
+        "vertexOffset": 31569,
+        "indexOffset": 128655,
+        "uvMin": [
+          0,
+          0.2979171574115753
+        ],
+        "uvMax": [
+          0.9873045086860657,
+          1
+        ]
+      }
+    },
+    {
+      "name": "Light003",
+      "material": 5,
+      "bounds": {
+        "min": [
+          2.061009407043457,
+          0.391933798789978,
+          -0.7892828583717346
+        ],
+        "max": [
+          2.411341428756714,
+          0.9049544334411621,
+          0.7892828583717346
+        ]
+      },
+      "sourceMeshes": 1,
+      "vertexCount": 3194,
+      "indexCount": 11856,
+      "packed": {
+        "vertexOffset": 34177,
+        "indexOffset": 135399,
+        "uvMin": [
+          0.46617838740348816,
+          0.22514687478542328
+        ],
+        "uvMax": [
+          0.46617838740348816,
+          0.22514687478542328
+        ]
+      }
+    },
+    {
+      "name": "LightGlass",
+      "material": 9,
+      "bounds": {
+        "min": [
+          1.9479668140411377,
+          0.811115026473999,
+          -0.8277586102485657
+        ],
+        "max": [
+          2.405764102935791,
+          0.9244906902313232,
+          0.8277586102485657
+        ]
+      },
+      "sourceMeshes": 1,
+      "vertexCount": 2608,
+      "indexCount": 12156,
+      "packed": {
+        "vertexOffset": 37371,
+        "indexOffset": 147255,
+        "uvMin": [
+          0.01928740367293358,
+          0.005371175706386566
+        ],
+        "uvMax": [
+          0.9980468153953552,
+          0.9504386782646179
+        ]
+      }
+    },
+    {
+      "name": "Object_13006",
+      "material": 9,
+      "bounds": {
+        "min": [
+          -2.4070913791656494,
+          0.5785274505615234,
+          -0.8419466018676758
+        ],
+        "max": [
+          -1.9118467569351196,
+          0.7742202281951904,
+          0.8419466018676758
+        ]
+      },
+      "sourceMeshes": 1,
+      "vertexCount": 736,
+      "indexCount": 2892,
+      "packed": {
+        "vertexOffset": 39979,
+        "indexOffset": 159411,
+        "uvMin": [
+          0.40292972326278687,
+          0.21489280462265015
+        ],
+        "uvMax": [
+          0.9404287934303284,
+          0.7875486612319946
+        ]
+      }
+    },
+    {
+      "name": "Object_13006_1",
+      "material": 5,
+      "bounds": {
+        "min": [
+          -2.4070913791656494,
+          0.6065863370895386,
+          -0.8419466018676758
+        ],
+        "max": [
+          -1.9527788162231445,
+          0.7019659876823425,
+          0.8419466018676758
+        ]
+      },
+      "sourceMeshes": 1,
+      "vertexCount": 210,
+      "indexCount": 960,
+      "packed": {
+        "vertexOffset": 40715,
+        "indexOffset": 162303,
+        "uvMin": [
+          0.40488287806510925,
+          0.7875486612319946
+        ],
+        "uvMax": [
+          0.40488287806510925,
+          0.7875486612319946
+        ]
+      }
+    },
+    {
+      "name": "Logo",
+      "material": 6,
+      "bounds": {
+        "min": [
+          2.3437294960021973,
+          0.7156184911727905,
+          -0.4727977216243744
+        ],
+        "max": [
+          2.4022812843322754,
+          0.9200940132141113,
+          0.46035686135292053
+        ]
+      },
+      "sourceMeshes": 1,
+      "vertexCount": 9371,
+      "indexCount": 37584,
+      "packed": {
+        "vertexOffset": 40925,
+        "indexOffset": 163263,
+        "uvMin": [
+          0.0010761129669845104,
+          -0.011069297790527344
+        ],
+        "uvMax": [
+          0.0010761136654764414,
+          -0.01106882095336914
+        ]
+      }
+    },
+    {
+      "name": "Logo001",
+      "material": 7,
+      "bounds": {
+        "min": [
+          -2.2958099842071533,
+          0.7088130712509155,
+          -0.03006759285926819
+        ],
+        "max": [
+          -2.2308993339538574,
+          0.7497519254684448,
+          0.029565775766968727
+        ]
+      },
+      "sourceMeshes": 1,
+      "vertexCount": 224,
+      "indexCount": 1050,
+      "packed": {
+        "vertexOffset": 50296,
+        "indexOffset": 200847,
+        "uvMin": [
+          0.03295948728919029,
+          0.013672083616256714
+        ],
+        "uvMax": [
+          0.9670405387878418,
+          0.998291015625
+        ]
+      }
+    },
+    {
+      "name": "ShaChe",
+      "material": 8,
+      "bounds": {
+        "min": [
+          -1.686448574066162,
+          0.16487626731395721,
+          -0.8453975319862366
+        ],
+        "max": [
+          1.606046438217163,
+          0.5442821383476257,
+          0.8453975319862366
+        ]
+      },
+      "sourceMeshes": 1,
+      "vertexCount": 11109,
+      "indexCount": 49320,
+      "packed": {
+        "vertexOffset": 50520,
+        "indexOffset": 201897,
+        "uvMin": [
+          0.3667811155319214,
+          0.01904325932264328
+        ],
+        "uvMax": [
+          0.9338216185569763,
+          0.9919432401657104
+        ]
+      }
+    },
+    {
+      "name": "轮胎与轮辋-Wheel001",
+      "material": 8,
+      "bounds": {
+        "min": [
+          -1.847780704498291,
+          -0.0029962854459881783,
+          -0.9347864985466003
+        ],
+        "max": [
+          -1.1463842391967773,
+          0.6984002590179443,
+          0.9347865581512451
+        ]
+      },
+      "sourceMeshes": 1,
+      "vertexCount": 7948,
+      "indexCount": 23196,
+      "packed": {
+        "vertexOffset": 61629,
+        "indexOffset": 251217,
+        "uvMin": [
+          0.015611827373504639,
+          -0.000991225242614746
+        ],
+        "uvMax": [
+          0.8813181519508362,
+          0.9990234375
+        ]
+      }
+    },
+    {
+      "name": "轮胎与轮辋-Wheel002",
+      "material": 8,
+      "bounds": {
+        "min": [
+          1.0651379823684692,
+          -0.00292210653424263,
+          -0.9215978384017944
+        ],
+        "max": [
+          1.7665389776229858,
+          0.6984789371490479,
+          0.9215977787971497
+        ]
+      },
+      "sourceMeshes": 1,
+      "vertexCount": 7948,
+      "indexCount": 23196,
+      "packed": {
+        "vertexOffset": 69577,
+        "indexOffset": 274413,
+        "uvMin": [
+          0.015611827373504639,
+          -0.000991225242614746
+        ],
+        "uvMax": [
+          0.8813181519508362,
+          0.9990234375
+        ]
+      }
+    },
+    {
+      "name": "YuGua",
+      "material": 3,
+      "bounds": {
+        "min": [
+          -1.2782069444656372,
+          0.8849378824234009,
+          -0.7041440606117249
+        ],
+        "max": [
+          -0.9703965783119202,
+          0.973240077495575,
+          0.6580954790115356
+        ]
+      },
+      "sourceMeshes": 1,
+      "vertexCount": 1472,
+      "indexCount": 4386,
+      "packed": {
+        "vertexOffset": 77525,
+        "indexOffset": 297609,
+        "uvMin": [
+          1.0307347774505615,
+          -0.051476359367370605
+        ],
+        "uvMax": [
+          1.0307347774505615,
+          -0.051476359367370605
+        ]
+      }
+    }
+  ],
+  "textures": [
+    {
+      "id": 0,
+      "image": 0,
+      "wrapS": 1001,
+      "wrapT": 1001,
+      "flipY": false,
+      "colorSpace": "srgb"
+    },
+    {
+      "id": 1,
+      "image": 1,
+      "wrapS": 1001,
+      "wrapT": 1001,
+      "flipY": false,
+      "colorSpace": ""
+    },
+    {
+      "id": 2,
+      "image": 2,
+      "wrapS": 1000,
+      "wrapT": 1000,
+      "flipY": false,
+      "colorSpace": "srgb"
+    },
+    {
+      "id": 3,
+      "image": 3,
+      "wrapS": 1000,
+      "wrapT": 1000,
+      "flipY": false,
+      "colorSpace": "srgb"
+    },
+    {
+      "id": 4,
+      "image": 4,
+      "wrapS": 1000,
+      "wrapT": 1000,
+      "flipY": false,
+      "colorSpace": ""
+    },
+    {
+      "id": 5,
+      "image": 5,
+      "wrapS": 1000,
+      "wrapT": 1000,
+      "flipY": false,
+      "colorSpace": "srgb"
+    },
+    {
+      "id": 6,
+      "image": 6,
+      "wrapS": 1000,
+      "wrapT": 1000,
+      "flipY": false,
+      "colorSpace": ""
+    },
+    {
+      "id": 7,
+      "image": 7,
+      "wrapS": 1000,
+      "wrapT": 1000,
+      "flipY": false,
+      "colorSpace": ""
+    }
+  ],
+  "images": [
+    {
+      "file": "su7/sm_car_img1.webp"
+    },
+    {
+      "file": "su7/sm_car_img2.webp"
+    },
+    {
+      "file": "su7/sm_car_img3.webp"
+    },
+    {
+      "file": "su7/sm_car_img4.webp"
+    },
+    {
+      "file": "su7/sm_car_img5.webp"
+    },
+    {
+      "file": "su7/sm_car_img7.webp"
+    },
+    {
+      "file": "su7/sm_car_img6.webp"
+    },
+    {
+      "file": "su7/sm_car_img8.webp"
+    }
+  ],
+  "bufferBytes": 1630951,
+  "geometryEncoding": "quantized-gzip-v2",
+  "geometryFile": "su7-geometry.binz",
+  "geometryLayout": {
+    "positionsLow": 0,
+    "positionsHigh": 236991,
+    "normals": 473982,
+    "uvsLow": 710973,
+    "uvsHigh": 868967,
+    "indicesLow": 1026961,
+    "indicesHigh": 1328956
+  },
+  "sourceBufferBytes": 3735884
+}
