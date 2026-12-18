@@ -1,5 +1,5 @@
 /**
- * V8 arrival cinematic: 3s of slow automatic orbit after the car stops, then
+ * V8 arrival cinematic: 7s of slow automatic orbit after the car stops, then
  * the car automatically becomes the hero tree → 圣诞快乐 → button back to car.
  * Also checks that the return to the car does NOT re-arm the automatic tour.
  */
@@ -42,11 +42,11 @@ try {
   });
   assert.equal(start.auto.enabled, true, 'automatic arrival tour is enabled by default');
   assert.equal(start.morph, 'car');
-  assert.equal(start.auto.orbit.dur, 3, 'the automatic orbit lasts 3 seconds');
+  assert.equal(start.auto.orbit.dur, 7, 'the automatic orbit lasts 7 seconds');
   const sweep = start.auto.orbit.sweep;
   assert.ok(sweep > 0.15 && sweep < 0.35, 'the arrival orbit is a slow, short arc');
 
-  await waitFor(page, () => window.__yu7.getStage().getDebugState().autoTour.orbit?.t > 1.25, 2500, 25);
+  await waitFor(page, () => window.__yu7.getStage().getDebugState().autoTour.orbit?.t > 3.1, 6000, 25);
   const mid = await page.evaluate(() => {
     const st = window.__yu7.getStage();
     return { az: st.rig.az, morph: st.morphState, orbit: st.getDebugState().autoTour.orbit };
@@ -55,13 +55,13 @@ try {
   assert.ok(mid.az > start.az + 0.04, 'camera has already begun orbiting around the car');
   assert.ok(mid.az < start.az + sweep, 'orbit is still in progress, not finished in one jump');
 
-  await waitFor(page, () => window.__yu7.getStage().morphState === 'toTree', 4000, 20);
+  await waitFor(page, () => window.__yu7.getStage().morphState === 'toTree', 8000, 20);
   const auto = await page.evaluate(() => {
     const st = window.__yu7.getStage();
     return { time: st.time, az: st.rig.az, morph: st.morphState, auto: st.getDebugState().autoTour };
   });
   const elapsed = auto.time - start.time;
-  assert.ok(elapsed > 2.8 && elapsed < 3.4, `tree morph starts about 3s after arrival (got ${elapsed.toFixed(2)}s)`);
+  assert.ok(elapsed > 6.8 && elapsed < 7.4, `tree morph starts about 7s after arrival (got ${elapsed.toFixed(2)}s)`);
   assert.ok(Math.abs((auto.az - start.az) - sweep) < 0.02, 'orbit ends at the full slow sweep');
   assert.equal(auto.auto.orbit, null, 'orbit is released when the morph begins');
 
@@ -82,7 +82,7 @@ try {
   assert.equal(returned.orbit, null, 'automatic tour is one-shot per arrival');
 
   assert.equal(errors.length, 0, 'no page errors');
-  console.log('✓ arrival test passed: 3s auto orbit → automatic car→tree→text → toggle back without re-arming');
+  console.log('✓ arrival test passed: 7s auto orbit → automatic car→tree→text → toggle back without re-arming');
   await ctx.close();
 } finally {
   await browser.close().catch(() => {});

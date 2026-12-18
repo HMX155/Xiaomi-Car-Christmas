@@ -30,6 +30,7 @@ try {
   page.on('pageerror', (e) => { errors.push(e.message); });
   await page.goto('http://127.0.0.1:5180/?reset=1', { waitUntil: 'domcontentloaded', timeout: 60000 });
   await sleep(page, 1200);
+  await page.locator('#personalize summary').click();
   await page.locator('#nickname').fill('小满');
   await page.locator('#yearSelect').selectOption('2025');
   await page.locator('#monthSelect').selectOption('11');

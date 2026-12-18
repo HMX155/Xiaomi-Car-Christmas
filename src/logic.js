@@ -18,20 +18,23 @@ export function safeStorageRemove(key) {
 }
 
 export function sanitizeNickname(value) {
-  return String(value ?? '').replace(/[\r\n\t]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 16);
+  return [...String(value ?? '').replace(/\s+/g, ' ').trim()].slice(0, 16).join('');
 }
 
 export function validateProfile(raw, now = new Date()) {
   if (!raw || typeof raw !== 'object') return null;
+  const noDate = (raw.year == null || raw.year === '') && (raw.month == null || raw.month === '');
   const year = Number(raw.year);
   const month = Number(raw.month);
   const maxYear = now.getFullYear();
   // Legacy profiles predate the selector and belong to YU7.
   const { id: modelId, year: minYear } = getVehicle(raw.modelId);
+  const paint = getPaint(raw.paintId, modelId).id;
+  const profile = { modelId, nickname: sanitizeNickname(raw.nickname), paintId: paint };
+  if (noDate) return raw.modelId === modelId ? { ...profile, year: null, month: null } : null;
   if (!Number.isInteger(year) || !Number.isInteger(month) || year < minYear || year > maxYear) return null;
   if (month < minMonthForYear(year, modelId) || month > maxMonthForYear(year, now)) return null;
-  const paint = getPaint(raw.paintId, modelId).id;
-  return { modelId, nickname: sanitizeNickname(raw.nickname), paintId: paint, year, month };
+  return { ...profile, year, month };
 }
 
 export function loadProfile(now = new Date()) {

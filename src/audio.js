@@ -379,6 +379,13 @@ export class Soundtrack {
     return dest;
   }
 
+  hello() {
+    if (!this.ctx || this.muted) return;
+    const now = this.ctx.currentTime;
+    this.playBell(midiToFreq(76), now + 0.15, 0.045, 0.68);
+    this.playBell(midiToFreq(81), now + 0.67, 0.05, 1.15);
+  }
+
   chime() {
     if (!this.ctx || this.muted) return;
     const now = this.ctx.currentTime + 0.01;

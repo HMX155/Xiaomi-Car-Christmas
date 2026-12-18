@@ -31,7 +31,7 @@ const textPalette = ['#fff6dd', '#ffe6ad', '#ffd688', '#fffdf6', '#ffd2b0', '#ff
 export const MORPH_VERTEX = /* glsl */ `
   attribute vec3 aColor;
   attribute float aSize, aPhase, aKind;
-  uniform float uTime, uScale, uPixelRatio, uOpacity, uSizeMul, uSway;
+  uniform float uTime, uScale, uPixelRatio, uOpacity, uSizeMul, uSway, uWishSpace;
   uniform vec3 uPulseOrigin;
   uniform float uPulseAge, uPulseStrength;
   varying vec3 vColor; varying float vAlpha, vKind, vSeed, vPulse;
@@ -68,6 +68,11 @@ export const MORPH_VERTEX = /* glsl */ `
     gl_PointSize = clamp(sz, 0.0, 64.0);
     vColor = aColor; vKind = aKind; vSeed = fract(aPhase);
     vAlpha = (0.68 + 0.32 * tw) * uOpacity;
+    // Clear a soft band in the fir, preserving the star and lowest branches.
+    if (uWishSpace > 0.) {
+      float y = gl_Position.y / gl_Position.w;
+      vAlpha *= 1. - uWishSpace * (1. - smoothstep(.22, .46, abs(y + .05)));
+    }
   }
 `;
 
@@ -244,7 +249,7 @@ export class CarTreeMorph {
       blending: THREE.AdditiveBlending, vertexShader: MORPH_VERTEX, fragmentShader: MORPH_FRAGMENT,
       uniforms: {
         uTime: { value: 0 }, uScale: { value: 2000 }, uPixelRatio: { value: 1 },
-        uOpacity: { value: 1 }, uSizeMul: { value: 1 }, uSway: { value: 0 },
+        uOpacity: { value: 1 }, uSizeMul: { value: 1 }, uSway: { value: 0 }, uWishSpace: { value: 0 },
         uPulseOrigin: { value: new THREE.Vector3() }, uPulseAge: { value: 10 }, uPulseStrength: { value: 0 },
       },
     });
@@ -719,7 +724,7 @@ export class TextMorph {
       blending: THREE.AdditiveBlending, vertexShader: MORPH_VERTEX, fragmentShader: MORPH_FRAGMENT,
       uniforms: {
         uTime: { value: 0 }, uScale: { value: 2000 }, uPixelRatio: { value: 1 },
-        uOpacity: { value: 1 }, uSizeMul: { value: 1.14 }, uSway: { value: 0 },
+        uOpacity: { value: 1 }, uSizeMul: { value: 1.14 }, uSway: { value: 0 }, uWishSpace: { value: 0 },
         uPulseOrigin: { value: new THREE.Vector3() }, uPulseAge: { value: 10 }, uPulseStrength: { value: 0 },
       },
     });
@@ -778,6 +783,12 @@ export class TextMorph {
     this.points.visible = false;
   }
 
+  setMessage(nickname, wish) {
+    this.nickname = nickname;
+    this.wish = wish;
+    this._glyphCache = null;
+  }
+
   _ensureGlyphs() {
     if (this._glyphCache) return this._glyphCache;
     const canvas = document.createElement('canvas');
@@ -787,7 +798,13 @@ export class TextMorph {
     ctx.font = '400 250px "Ma Shan Zheng", "Noto Serif SC", "Songti SC", serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillStyle = '#ffffff';
-    ctx.fillText('圣诞快乐', canvas.width / 2, canvas.height / 2);
+    // Keep long names within the four-character dedication.
+    const title = this.wish || '圣诞快乐';
+    ctx.fillText(title, canvas.width / 2, this.nickname ? 334 : 260);
+    if (this.nickname) {
+      ctx.font = '600 132px "Noto Serif SC", "PingFang SC", sans-serif';
+      ctx.fillText(this.nickname, canvas.width / 2, 94, 820);
+    }
     const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
     const xs = []; const ys = [];
     let minX = canvas.width, minY = canvas.height, maxX = 0, maxY = 0;

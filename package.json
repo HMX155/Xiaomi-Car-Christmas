@@ -24,6 +24,7 @@
     "test:reduced": "node tools/test-reduced.mjs",
     "capture": "node tools/capture-gallery.mjs",
     "extract:model": "node tools/extract-official-yu7.mjs extracted-official && node tools/prepare-model.mjs",
+    "test:owner": "node --test tests/wishes.mjs && node tests/owner.mjs",
     "test:vehicles": "node tests/vehicles.mjs",
     "test:date": "node tools/test-date-wheel.mjs"
   },

@@ -44,6 +44,7 @@ try {
   await page.goto('http://127.0.0.1:5180/?reset=1', { waitUntil: 'domcontentloaded', timeout: 60000 });
   await sleep(page, 1100);
 
+  await page.locator('#personalize summary').click();
   assert.equal(await page.locator('#dateTrigger').isVisible(), true, 'date trigger is visible');
   assert.equal(await page.locator('#datePicker').isHidden(), true, 'date picker starts hidden');
   assert.match(await page.locator('#dateTriggerValue').innerText(), /选择购车年月/);

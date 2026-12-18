@@ -70,7 +70,7 @@ try {
   await sleep(page, 500);
 
   assert.equal(await page.locator('#onboardingPanel').isVisible(), true, 'onboarding renders from disk');
-  assert.equal(await page.locator('#ctaSlot').isHidden(), true, 'CTA waits for the purchase date');
+  assert.equal(await page.locator('#ctaSlot').isVisible(), true, 'date is optional');
   const model = await page.evaluate(() => {
     const m = window.__yu7.state.model;
     return {
@@ -84,6 +84,7 @@ try {
   assert.equal(desktop.state.remoteRequests.length, 0, 'no HTTP(S) request is made');
   assert.equal(desktop.state.pageErrors.length, 0, 'no page error after loading from disk');
 
+  await page.locator('#personalize summary').click();
   await page.locator('#nickname').fill('小满');
   await page.locator('#yearSelect').selectOption('2025');
   await page.locator('#monthSelect').selectOption('11');

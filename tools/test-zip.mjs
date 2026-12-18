@@ -189,7 +189,8 @@ try {
   assert.equal(serverInfo.requests.some((url) => url.endsWith('/model/yu7-geometry.bin')), false, 'the float geometry is not shipped');
 
   assert.equal(await page.locator('#onboardingPanel').isVisible(), true);
-  assert.equal(await page.locator('#ctaSlot').isHidden(), true);
+  assert.equal(await page.locator('#ctaSlot').isVisible(), true);
+  await page.locator('#personalize summary').click();
   await page.locator('#nickname').fill('小满');
   await page.locator('#yearSelect').selectOption('2025');
   await page.locator('#monthSelect').selectOption('11');

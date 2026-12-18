@@ -7,6 +7,7 @@
 - [《SU7》](https://sketchfab.com/3d-models/su7-7296a91633d74c6eb113010e2ed75eda) 由 [s1657270997](https://sketchfab.com/s1657270997) 发布，采用 [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) 许可。发布时请保留作者、来源、许可链接和修改说明。
 - 使用 [alphardex/su7-replica](https://github.com/alphardex/su7-replica/tree/master/public/mesh) 的 Meshopt / WebP 版本，文件取自 [Yechuanjie/xiaomi-su7 的资源目录](https://github.com/Yechuanjie/xiaomi-su7/tree/f91208a50cd686cf66fb29df2b40841c20fbbf0f/public/models/mesh)。
 - 本项目使用 [`tools/prepare-su7.mjs`](../tools/prepare-su7.mjs) 保留外观和轮组，调整坐标、尺寸、光照与材质，重新编码几何数据。运行时拆分四个车轮，按车身表面采样生成星尘。作者和授权链接也保存在入场页页脚和 `su7-model.json` 中。
+- 纪念卡中的 SU7 车辆画面来自项目运行时使用的模型与车漆效果，属于本项目在雪夜场景中的预渲染展示，并不代表官方配置器截图。
 
 ### YU7
 
@@ -42,10 +43,10 @@
 | Noto Serif SC | 中文大标题与主题文案 | `public/fonts/licenses/NotoSerifSC-OFL.txt` |
 | Manrope | 正文、标签与界面 | `public/fonts/licenses/Manrope-OFL.txt` |
 | Cormorant Garamond | 「第 N 个圣诞节」的大号斜体数字 | `public/fonts/licenses/CormorantGaramond-OFL.txt` |
-| Ma Shan Zheng（马善政） | 仪式与右上角问候的手写笔触（按用字裁成 woff2 子集 11 KB） | `public/fonts/licenses/MaShanZheng-OFL.txt` |
+| Ma Shan Zheng（马善政） | 仪式、右上角问候和纪念卡祝福的手写笔触（按项目用字裁成 woff2 子集约 253 KB） | `public/fonts/licenses/MaShanZheng-OFL.txt` |
 
 字体文件由 Google Fonts / Fontsource 的公开 woff2 子集提供，均随仓库本地打包，不依赖运行时 CDN。
-Ma Shan Zheng 的 woff2 子集由 Google Fonts 仓库 `ofl/mashanzheng/MaShanZheng-Regular.ttf` 用 fontTools 按 `亲爱的这是你陪伴小爱度过的第个圣诞节，。！？雪落无声星光有信快乐` 裁剪而来。
+Ma Shan Zheng 的 woff2 子集由项目已有的 `tools/film/ma.ttf` 使用 fontTools 裁剪而来，覆盖仪式、随机祝福、纪念卡和车主称呼所需的汉字。字体文件随仓库本地打包，不依赖运行时 CDN。
 
 ## 代码与库
 

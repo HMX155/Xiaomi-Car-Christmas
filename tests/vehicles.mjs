@@ -38,11 +38,12 @@ try {
   assert.equal(await page.innerText('#paintCaptionName'), '海湾蓝');
   assert.deepEqual(await page.locator('#paintGrid .paint-option-name').allInnerTexts(), SU7_PAINTS.map(p => p.name));
   await page.click('#paintGrid [data-paint="lava"]');
+  await page.locator('#personalize summary').click();
   await page.selectOption('#yearSelect', '2024');
   await page.selectOption('#monthSelect', '3');
   await choose('yu7');
   assert.equal(await page.inputValue('#yearSelect'), '');
-  assert.equal(await page.isHidden('#ctaSlot'), true);
+  assert.equal(await page.isVisible('#ctaSlot'), true);
   assert.equal(await page.innerText('#paintCaptionName'), '钛金属色');
   await choose('su7');
   assert.equal(await page.innerText('#paintCaptionName'), '熔岩橙');

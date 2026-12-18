@@ -5,6 +5,7 @@ for (const [w,h] of [[1440,1000],[1440,900],[1366,768],[1280,720],[1024,768],[76
  const page=await ctx.newPage();
  await page.goto('http://127.0.0.1:5180/?reset=1',{waitUntil:'domcontentloaded'});
  await page.waitForTimeout(900);
+ await page.locator('#personalize summary').click();
  await page.locator('#yearSelect').selectOption('2025');
  await page.locator('#monthSelect').selectOption('8');
  await page.waitForTimeout(700);

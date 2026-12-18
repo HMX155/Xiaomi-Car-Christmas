@@ -15,16 +15,14 @@ async function waitFor(fn, timeout=20000, step=250) {
   throw new Error('waitFor timeout; last='+JSON.stringify(last));
 }
 // 1. Onboarding gates
-assert.equal(await page.locator('#ctaSlot').isHidden(), true, 'CTA should start hidden');
+assert.equal(await page.locator('#ctaSlot').isVisible(), true, 'one tap entry');
 assert.equal(await page.locator('#monthSelect').isDisabled(), true, 'month disabled until year chosen');
 assert.equal(await page.locator('.paint-option[aria-pressed="true"]').first().getAttribute('data-paint'), 'titanium');
-// Enter in nickname before date -> validation error, stay in lobby
+// Personalisation stays optional even after entering a nickname.
+await page.locator('#personalize summary').click();
 await page.locator('#nickname').fill('小满');
-await page.locator('#nickname').press('Enter');
-await sleep(150);
-assert.equal(await page.locator('#formError').isVisible(), true);
-assert.match(await page.locator('#formError').innerText(), /购车年份/);
-assert.equal(await page.locator('#lobby').isVisible(), true);
+assert.equal(await page.locator('#formError').isHidden(), true);
+assert.equal(await page.locator('#launchBtn').isEnabled(), true);
 // 2. Pick date -> CTA appears
 await page.locator('#yearSelect').selectOption('2025');
 assert.equal(await page.locator('#monthSelect').isDisabled(), false);
@@ -47,7 +45,7 @@ await waitFor(()=>window.__yu7.getStage()?.arrived === true, 8000, 200);
 await sleep(900);
 const greet = await page.evaluate(()=>({name:document.querySelector('#greetName').textContent, num:document.querySelector('#visitNumber').textContent, text:document.querySelector('#journeyTitle').textContent.replace(/\s+/g,''), aria:document.querySelector('#journeyTitle').getAttribute('aria-label'), cls:document.querySelector('#greeting').className, paint:document.querySelector('#paintBtnName').textContent, hint:document.querySelector('#hintPill').className}));
 console.log('GREETING',greet);
-assert.equal(greet.name,'小满'); assert.equal(greet.num,'2'); assert.ok(greet.text.includes('这是你陪伴小爱度过的第2个圣诞节')); assert.ok(greet.aria.includes('第 2 个圣诞节')); assert.ok(greet.cls.includes('is-revealed')); assert.equal(greet.paint,'宝石绿');
+assert.equal(greet.name,'小满'); assert.equal(greet.num,'2'); assert.ok(greet.text.includes('这是我们一起过的第2个圣诞节')); assert.ok(greet.aria.includes('第 2 个圣诞节')); assert.ok(greet.cls.includes('is-revealed')); assert.equal(greet.paint,'宝石绿');
 await page.screenshot({path:'/tmp/yt-journey-arrived.png'});
 // 5. wait for trees/first auto fireworks
 await waitFor(()=>window.__yu7.getStage()?.allGrown === true, 18000, 350);
@@ -62,7 +60,7 @@ await page.mouse.click(100, 200);
 await sleep(300);
 let after = (await evalD()).stage; console.log('USER CLICK', {before:beforeClick, after:after.userFireworks, rockets:after.rockets, sparks:after.sparks});
 assert.ok(after.userFireworks > beforeClick, 'click should launch a firework');
-assert.equal(await page.locator('#hintPill span').first().innerText(), '再放一朵烟花');
+assert.equal(await page.locator('#hintPill span').first().innerText(), '再放两朵有惊喜');
 await sleep(800); await page.screenshot({path:'/tmp/yt-journey-userfire.png'});
 // 7. drag rotates camera
 const rigBefore = (await evalD()).stage.rig;

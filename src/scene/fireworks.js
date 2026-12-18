@@ -264,12 +264,13 @@ export class FireworkSystem {
       : Math.floor(rng() * PALETTES.length);
     let palette = PALETTES[paletteIdx];
     let chosenPattern = pattern || PATTERNS[Math.floor(rng() * PATTERNS.length)];
-    if (!PATTERNS.includes(chosenPattern)) {
+    if (chosenPattern !== 'heart' && !PATTERNS.includes(chosenPattern)) {
       chosenPattern = PATTERNS[Math.floor(rng() * PATTERNS.length)];
     }
     if (this.reduced && chosenPattern !== 'mi') chosenPattern = 'peony';
     const isMi = chosenPattern === 'mi';
     if (isMi) palette = MI_PALETTE;
+    if (chosenPattern === 'heart') palette = ['#ff496f', '#ff92ae', '#fff4de', '#ffd594'];
     const paletteBright = palette.map((hex) => { const c = this.rgb(hex); return [c[0], c[1], c[2]]; });
 
     let miWidth = 0;
@@ -280,6 +281,10 @@ export class FireworkSystem {
       tx = clamp(tx / (w * 0.5), -safeX, safeX) * w * 0.5;
     }
 
+    if (chosenPattern === 'heart') {
+      const margin = Math.min(0.19 * h, 0.205 * w);
+      tx = clamp(tx, -w * .5 + margin, w * .5 - margin);
+    }
     const rocket = {
       x0, y0: -h * 0.58, tx, ty, t: 0, dur: 0.86 + rng() * 0.38,
       ndcX: clamp(ndcX, -1, 1), auto, pattern: chosenPattern, palette, paletteBright,
@@ -304,6 +309,26 @@ export class FireworkSystem {
     const { h } = this.metrics();
     const S = (h / 4.8) * rocket.scale;
     const reduced = this.reduced;
+
+    if (rocket.pattern === 'heart') {
+      // A rose-gold outer contour and a staggered inner one. All sparks have
+      // the same drag and gravity so the outline sinks together as it fades.
+      const width = Math.min(h * .29, this.metrics().w * .34);
+      for (let i = 0; i < 420; i++) {
+        const a = i / 420 * Math.PI * 2;
+        const k = width * ((i % 3 === 0 ? .8 : 1) + .05 * rng()) / 32;
+        const x = 16 * Math.sin(a) ** 3 * k;
+        const y = (13 * Math.cos(a) - 5 * Math.cos(2*a) - 2 * Math.cos(3*a) - Math.cos(4*a) + 2) * k;
+        const color = P[i % 7 === 0 ? 2 : i % 3 === 0 ? 3 : i % 2];
+        this.pool.spark(rocket.tx + x * .47, rocket.ty + y * .47, -DIST + (rng() - .5) * .16,
+          x * 1.82, y * 1.82, 0, ...color, width * (.021 + .036 * rng()),
+          1.25 + rng() * .9, .4, 2.85, i % 4 === 0 ? 1 : 0);
+      }
+      this._burstHalo(rocket, rocket.scale, width * 1.45);
+      this.stats.bursts++;
+      this.onBurst?.({ pan: rocket.ndcX, scale: rocket.scale, pattern: 'heart' });
+      return;
+    }
 
     if (rocket.pattern === 'mi') {
       this._spawnMi(rocket);

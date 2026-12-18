@@ -12,7 +12,8 @@ await sleep(1200);
 console.log('LOBBY',await page.evaluate(()=>({sw:document.documentElement.scrollWidth,cw:innerWidth,sh:document.documentElement.scrollHeight,ch:innerHeight,model:window.__yu7.getDebug().modelState})));
 assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
 await page.screenshot({path:'/tmp/ym-lobby.png'});
-// Only a date is required; nickname empty -> 主人, paint defaults to titanium
+// Include a date; nickname empty -> 主人, paint defaults to titanium
+await page.locator('#personalize summary').click();
 await page.locator('#yearSelect').selectOption('2025');
 await page.locator('#monthSelect').selectOption('12');
 assert.equal(await page.locator('#ctaSlot').isVisible(),true);

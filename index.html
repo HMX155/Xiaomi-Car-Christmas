@@ -7,7 +7,7 @@
     <meta name="color-scheme" content="dark" />
     <meta
       name="description"
-      content="YU7 / SU7 · 圣诞星愿夜：选好车型、车漆与购车年月，看你的小米汽车驶入雪夜，亲手点亮一片 3D 粒子圣诞森林，轻点夜空放一场属于你的烟花。"
+      content="YU7 / SU7 · 圣诞星愿夜：选一辆车，收一封圣诞来信，看你的小米汽车驶入雪夜，亲手点亮一片 3D 粒子圣诞森林，轻点夜空放一场属于你的烟花。"
     />
     <meta property="og:title" content="YU7 / SU7 · 圣诞星愿夜｜把今年最后一程，开进星光里" />
     <meta property="og:description" content="一场为 YU7 和 SU7 车主准备的互动圣诞雪夜：3D 车模、粒子森林与点哪放哪的烟花。" />
@@ -15,6 +15,7 @@
     <title>YU7 / SU7 · 圣诞星愿夜｜把今年最后一程，开进星光里</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/noto-serif-sc-subset.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/mashanzheng-subset.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/italiana-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/src/styles.css" />
@@ -131,106 +132,119 @@
         </header>
 
         <main class="lobby-main" id="lobbyMain">
-          <h1 class="sr-only" id="lobbyTitle">YU7 / SU7 · 圣诞星愿夜 — 领取你的圣诞夜入场券</h1>
+          <h1 class="sr-only" id="lobbyTitle">YU7 / SU7 · 圣诞星愿夜 — 今晚，换我陪你</h1>
 
           <div class="lobby-stage" id="lobbyStage">
             <aside class="pass" id="passCard" aria-label="圣诞夜入场券">
-              <div class="pass-head">
-                <span class="pass-kicker">CHRISTMAS PASS</span>
-                <span class="pass-code">NO. 1225</span>
+              <div class="pass-scene">
+                <img id="carPreview" alt="" decoding="async" />
+                <div class="scene-caption">
+                  <p><svg aria-hidden="true"><use href="#i-star4"/></svg> A CHRISTMAS LETTER</p>
+                  <h2>今晚，换我陪你</h2>
+                  <span>有一封信，从你的车里寄来。</span>
+                </div>
+                <div class="scene-byline" aria-hidden="true"><i></i><span id="previewModel"></span><i></i></div>
               </div>
+              <div class="pass-controls">
+                <div class="pass-head">
+                  <span class="pass-kicker">CHRISTMAS PASS</span>
+                  <span class="pass-code">DEC 25</span>
+                </div>
 
-              <div class="panel" id="onboardingPanel">
-                <h2 class="pass-title">领取你的圣诞夜入场券</h2>
-                <p class="pass-sub">选好座驾，点亮你的雪夜。</p>
+                <div class="panel" id="onboardingPanel">
+                  <h2 class="pass-title sr-only">选择你的座驾</h2>
 
-                <form id="onboardingForm" novalidate autocomplete="off">
-                  <div class="field">
-                    <div class="field-head">
-                      <label for="nickname">你的昵称</label>
-                      <span class="field-tag">选填</span>
+                  <form id="onboardingForm" novalidate autocomplete="off">
+                    <fieldset class="vehicle-picker" id="vehiclePicker">
+                      <legend class="field-label">车型</legend>
+                      <label>
+                        <input type="radio" name="modelId" value="yu7" checked />
+                        <span><svg viewBox="0 0 100 36" aria-hidden="true">
+                          <path d="M9 27H4L3 22l3-8 21-4L42 3Q51 1 69 3l15 7 10 2 1 8 2 3-2 4h-6M29 27h40M31 11l13-6 12-.5M60 5l9 .5 10 5-19 .5zM5 17l10-2M94 16h-7"/>
+                          <circle cx="19" cy="25" r="8"/><circle cx="79" cy="25" r="8"/>
+                        </svg>小米 YU7</span>
+                      </label>
+                      <label>
+                        <input type="radio" name="modelId" value="su7" />
+                        <span><svg viewBox="0 0 100 36" aria-hidden="true">
+                          <path d="M9 27H4L3 23l3-6q7-3 22-4L42 6q10-4 24 0l17 7 11 1 2 5-1 8h-6M29 27h40M33 13l11-5 12-1M60 7q8 0 17 6H60zM6 19l9-2M95 18h-8"/>
+                          <circle cx="19" cy="26" r="7"/><circle cx="79" cy="26" r="7"/>
+                        </svg>小米 SU7</span>
+                      </label>
+                    </fieldset>
+
+                    <div class="field">
+                      <div class="field-head">
+                        <span class="field-label" id="paintLabel">车漆</span>
+                        <span class="paint-selected" id="paintCaptionName">钛金属色</span>
+                      </div>
+                      <div class="paint-grid" id="paintGrid" role="group" aria-labelledby="paintLabel"></div>
                     </div>
-                    <div class="input-shell">
-                      <input id="nickname" name="nickname" type="text" maxlength="16" placeholder="怎么称呼你？" />
-                    </div>
-                  </div>
 
-                  <fieldset class="vehicle-picker" id="vehiclePicker">
-                    <legend class="field-label">车型</legend>
-                    <label>
-                      <input type="radio" name="modelId" value="yu7" checked />
-                      <span><svg viewBox="0 0 100 36" aria-hidden="true">
-                        <path d="M9 27H4L3 22l3-8 21-4L42 3Q51 1 69 3l15 7 10 2 1 8 2 3-2 4h-6M29 27h40M31 11l13-6 12-.5M60 5l9 .5 10 5-19 .5zM5 17l10-2M94 16h-7"/>
-                        <circle cx="19" cy="25" r="8"/><circle cx="79" cy="25" r="8"/>
-                      </svg>小米 YU7</span>
-                    </label>
-                    <label>
-                      <input type="radio" name="modelId" value="su7" />
-                      <span><svg viewBox="0 0 100 36" aria-hidden="true">
-                        <path d="M9 27H4L3 23l3-6q7-3 22-4L42 6q10-4 24 0l17 7 11 1 2 5-1 8h-6M29 27h40M33 13l11-5 12-1M60 7q8 0 17 6H60zM6 19l9-2M95 18h-8"/>
-                        <circle cx="19" cy="26" r="7"/><circle cx="79" cy="26" r="7"/>
-                      </svg>小米 SU7</span>
-                    </label>
-                  </fieldset>
+                    <details class="personalize" id="personalize">
+                      <summary><svg aria-hidden="true"><use href="#i-edit"/></svg><span>昵称与提车年月</span><small>选填</small><svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+                      <div class="field">
+                        <div class="field-head">
+                          <label for="nickname">你的昵称</label>
+                          <span class="field-tag">选填</span>
+                        </div>
+                        <div class="input-shell">
+                          <input id="nickname" name="nickname" type="text" maxlength="16" placeholder="怎么称呼你？" />
+                        </div>
+                      </div>
 
-                  <div class="field">
-                    <div class="field-head">
-                      <span class="field-label" id="paintLabel">车漆</span>
-                      <span class="paint-selected" id="paintCaptionName">钛金属色</span>
-                    </div>
-                    <div class="paint-grid" id="paintGrid" role="group" aria-labelledby="paintLabel"></div>
-                  </div>
-
-                  <div class="field field--date">
-                    <div class="field-head">
-                      <label for="dateTrigger">购车年月</label>
-                      <span id="purchaseRange" class="field-tag field-tag--required">必填 · 2025.06 起</span>
-                    </div>
-                    <div class="date-control">
-                      <!-- Native selects stay as a no-JS / screen-reader fallback
-                           and as the form's actual values. The visible control is
-                           the two-column scroll wheel that writes back to them. -->
-                      <select id="yearSelect" name="year" class="date-native-select" aria-label="购车年份" tabindex="-1" required></select>
-                      <select id="monthSelect" name="month" class="date-native-select" aria-label="购车月份" tabindex="-1" required></select>
-                      <button class="date-trigger is-empty" id="dateTrigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="datePicker">
-                        <span class="date-trigger-value" id="dateTriggerValue"><span class="date-trigger-empty">选择购车年月</span></span>
-                        <span class="date-trigger-action" aria-hidden="true">滚动选择<svg><use href="#i-chevron"/></svg></span>
+                      <div class="field field--date">
+                        <div class="field-head">
+                          <label for="dateTrigger">提车年月</label>
+                          <button type="button" id="clearDate" hidden>清除日期</button>
+                          <span id="purchaseRange" class="field-tag field-tag--required">选填 · 2025.06 起</span>
+                        </div>
+                        <div class="date-control">
+                          <!-- Native selects stay as a no-JS / screen-reader fallback
+                               and as the form's actual values. The visible control is
+                               the two-column scroll wheel that writes back to them. -->
+                          <select id="yearSelect" name="year" class="date-native-select" aria-label="购车年份" tabindex="-1"></select>
+                          <select id="monthSelect" name="month" class="date-native-select" aria-label="购车月份" tabindex="-1"></select>
+                          <button class="date-trigger is-empty" id="dateTrigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="datePicker">
+                            <span class="date-trigger-value" id="dateTriggerValue"><span class="date-trigger-empty">选择购车年月</span></span>
+                            <span class="date-trigger-action" aria-hidden="true">滚动选择<svg><use href="#i-chevron"/></svg></span>
+                          </button>
+                        </div>
+                        <p class="field-hint date-echo" id="dateHint" aria-live="polite"></p>
+                      </div>
+                    </details>
+                    <div class="cta-slot" id="ctaSlot">
+                      <button class="launch-btn" id="launchBtn" type="submit">
+                        <svg class="launch-btn-star" aria-hidden="true"><use href="#i-star4"/></svg>
+                        <span>开启圣诞之旅</span>
+                        <svg class="launch-btn-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
                       </button>
                     </div>
-                    <p class="field-hint date-echo" id="dateHint" aria-live="polite"></p>
-                  </div>
+                    <p class="form-error" id="formError" role="alert" hidden></p>
+                  </form>
+                </div>
 
-                  <div class="cta-slot" id="ctaSlot" hidden>
-                    <button class="launch-btn" id="launchBtn" type="submit">
+                <div class="panel panel--returning" id="welcomeBack" hidden>
+                  <p class="wb-kicker">欢迎回来</p>
+                  <h2 class="pass-title">亲爱的 <span id="wbName">主人</span>，<br />雪还在下。</h2>
+                  <p class="wb-summary"><span data-model-name>YU7</span><span id="wbPaint">钛金属色</span><span id="wbMemory"> · <span id="wbPurchase"></span> · 第 <b id="wbCount"></b> 个圣诞节</span></p>
+                  <div class="cta-slot cta-slot--visible">
+                    <button class="launch-btn" id="resumeBtn" type="button">
                       <svg class="launch-btn-star" aria-hidden="true"><use href="#i-star4"/></svg>
-                      <span>开启圣诞之旅</span>
+                      <span>推开雪夜之门</span>
                       <svg class="launch-btn-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
                     </button>
                   </div>
-                  <p class="form-error" id="formError" role="alert" hidden></p>
-                </form>
-              </div>
-
-              <div class="panel panel--returning" id="welcomeBack" hidden>
-                <p class="wb-kicker">欢迎回来</p>
-                <h2 class="pass-title">亲爱的 <span id="wbName">主人</span>，<br />雪还在下。</h2>
-                <p class="wb-summary"><span data-model-name>YU7</span><span id="wbPaint">钛金属色</span><span class="wb-dot" aria-hidden="true">·</span><span id="wbPurchase">2025.06 提车</span><span class="wb-dot" aria-hidden="true">·</span><span>第 <b id="wbCount">1</b> 个圣诞节</span></p>
-                <div class="cta-slot cta-slot--visible">
-                  <button class="launch-btn" id="resumeBtn" type="button">
-                    <svg class="launch-btn-star" aria-hidden="true"><use href="#i-star4"/></svg>
-                    <span>推开雪夜之门</span>
-                    <svg class="launch-btn-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
-                  </button>
+                  <div class="pass-actions">
+                    <button class="text-btn" id="editVehicleBtn" type="button">修改入场券</button>
+                    <button class="text-btn" id="clearProfileBtn" type="button">重新选择</button>
+                  </div>
                 </div>
-                <div class="pass-actions">
-                  <button class="text-btn" id="editVehicleBtn" type="button">更换车型或车漆</button>
-                  <button class="text-btn" id="clearProfileBtn" type="button">重新填写入场券</button>
-                </div>
-              </div>
 
-              <div class="pass-footer">
-                <span class="preload-status" id="preloadStatus"><i aria-hidden="true"></i><span id="preloadText">3D 雪夜舞台布置中</span></span>
-                <span class="pass-foot-note">仅保存在此机</span>
+                <div class="pass-footer">
+                  <span class="preload-status" id="preloadStatus"><i aria-hidden="true"></i><span id="preloadText">3D 雪夜舞台布置中</span></span>
+                  <span class="pass-foot-note">仅保存在此机</span>
+                </div>
               </div>
             </aside>
           </div>
@@ -273,7 +287,7 @@
       <section class="journey" id="journey" aria-labelledby="journeyTitle" hidden>
         <canvas
           class="stage-canvas" id="stageCanvas" tabindex="0" role="application"
-          aria-label="圣诞雪夜 3D 舞台。轻点车身，可把座驾变成粒子圣诞树；轻点夜空放烟花，按住拖动旋转视角；方向键也可以旋转，加减号缩放，空格或回车放烟花，R 键复位视角。"
+          aria-label="圣诞雪夜 3D 舞台。轻点前灯打招呼，轻点车身可把座驾变成粒子圣诞树；轻点夜空放烟花，按住拖动旋转视角；方向键也可以旋转，加减号缩放，空格或回车放烟花，R 键复位视角。"
         ></canvas>
         <div class="journey-vignette" aria-hidden="true"></div>
         <div class="journey-mist" aria-hidden="true"></div>
@@ -339,12 +353,13 @@
             <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>DEC 25 · <span id="greetingYear">2026</span> — MERRY CHRISTMAS</p>
             <h1 class="greeting" id="journeyTitle">
               <span class="greet-line">亲爱的<span class="greet-name" id="greetName">主人</span>，</span>
-              <span class="greet-line">这是你陪伴小爱度过的</span>
-              <span class="greet-count">
+              <span class="greet-line" id="wishOpening"></span>
+              <span class="greet-line wish-closing" id="wishClosing"></span>
+              <span class="greet-count" id="anniversary">
                 <span class="count-pre">第</span><span class="count-num" id="visitNumber">1</span><span class="count-post">个圣诞节<span class="count-end">。</span></span>
               </span>
             </h1>
-            <p class="greeting-sub">轻点车身，把 <span data-model-name>YU7</span> 变成一棵圣诞树；轻点夜空，绽放一枚 MI 烟花。</p>
+            <p class="greeting-sub"><span id="greetingNote"></span></p>
             <span class="rite-quill" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star4"/></svg></span>
           </div>
 
@@ -353,8 +368,7 @@
               <span class="chip-label">CHRISTMAS CAR</span>
               <span class="chip-divider" aria-hidden="true"></span>
               <span id="bottomPaint">钛金属色</span>
-              <span class="chip-dot" aria-hidden="true">·</span>
-              <span id="bottomPurchase">2025.06 提车</span>
+              <span id="bottomPurchase"></span>
             </div>
             <div class="hint-pill" id="hintPill">
               <svg aria-hidden="true"><use href="#i-cursor"/></svg>
@@ -362,10 +376,26 @@
               <i aria-hidden="true"></i>
               <span>按住拖动转视角</span>
             </div>
-            <div class="journey-sig" aria-hidden="true">MERRY CHRISTMAS <svg><use href="#i-star4"/></svg> 2026</div>
+            <button type="button" class="letter-btn" aria-haspopup="dialog" id="letterBtn" hidden>
+              <svg viewBox="0 0 28 22" aria-hidden="true"><rect x="1" y="2" width="26" height="18" rx="3"/><path d="m2 4 12 9 12-9M2 19l9-8m6 0 9 8"/><circle cx="14" cy="12" r="3"/></svg>
+              <span id="letterLabel">爱车来信</span>
+            </button>
           </div>
         </div>
 
+        <dialog class="letter-dialog" id="letterDialog" aria-labelledby="letterTitle">
+          <div class="letter-inside">
+            <div class="letter-top"><h2 id="letterTitle">来自 <span data-model-name>YU7</span> 的信</h2>
+              <button class="icon-btn" id="letterClose" aria-label="收起信件" type="button" autofocus><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+            </div>
+            <div class="paper"><img id="letterImage" alt=""/><p class="sr-only" id="letterText" aria-live="polite"></p></div>
+            <div class="letter-actions">
+              <button type="button" id="anotherLetter">再读一封</button>
+              <a id="saveLetter" download="圣诞来信.png">保存纪念卡</a>
+            </div>
+            <p id="letterHelp" role="status">也可以长按信纸保存到相册</p>
+          </div>
+        </dialog>
         <div class="paint-popover" id="paintPopover" role="dialog" aria-modal="false" aria-labelledby="paintPopoverTitle" hidden>
           <div class="popover-head">
             <div>
@@ -378,7 +408,7 @@
           </div>
           <div class="paint-grid paint-grid--popover" id="paletteGrid" role="group" aria-label="官方可选车漆"></div>
           <p class="popover-caption"><span id="popoverPaintName">钛金属色</span><span id="popoverPaintCopy">冷银底色里藏着一点暖光，像雪后初晴。</span></p>
-          <p class="popover-note">点击即可换色 · 车漆名称与色卡取自小米汽车官方资料</p>
+          <p class="popover-note">点击即可换色 · 夜景色彩为效果示意</p>
         </div>
 
         <div class="journey-loader" id="journeyLoader" role="status" aria-live="polite">

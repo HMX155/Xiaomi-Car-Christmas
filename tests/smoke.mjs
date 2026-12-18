@@ -43,8 +43,8 @@ try {
   await page.goto(`${base}/?reset=1`, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await sleep(page, 1000);
 
-  // First-visit gate: CTA appears only once a purchase year + month exist.
-  assert.equal(await page.locator('#ctaSlot').isHidden(), true, 'CTA starts hidden');
+  // First visit offers immediate entry and optional personalisation.
+  assert.equal(await page.locator('#ctaSlot').isVisible(), true, 'one tap entry');
   assert.equal(await page.locator('#monthSelect').isDisabled(), true, 'month select waits for year');
   assert.equal(await page.locator('#paintGrid .paint-option[aria-pressed="true"]').getAttribute('data-paint'), 'titanium');
   const paintLabels = await page.locator('#paintGrid .paint-option-name').allInnerTexts();
@@ -55,6 +55,7 @@ try {
   assert.equal(await page.locator('#paintGrid').evaluate((n) => getComputedStyle(n).gridTemplateColumns.split(' ').length), 3,
     'nine paints use a balanced 3×3 grid');
 
+  await page.locator('#personalize summary').click();
   await page.locator('#nickname').fill('小满');
   // Purchase months are limited to YU7's launch month (June 2025) through now.
   const yearValues = await page.locator('#yearSelect option').evaluateAll((opts) => opts.map((o) => o.value));
@@ -81,7 +82,7 @@ try {
   }));
   assert.equal(greeting.name, '小满');
   assert.equal(greeting.number, '2');
-  assert.ok(greeting.text.includes('这是你陪伴小爱度过的第2个圣诞节'));
+  assert.ok(greeting.text.includes('这是我们一起过的第2个圣诞节'));
   assert.ok(greeting.aria.includes('第 2 个圣诞节'));
 
   // Fullscreen button (top-right): enter → icon/label state → exit.
@@ -153,7 +154,7 @@ try {
   await page.locator('#clearProfileBtn').click();
   await sleep(page, 150);
   assert.equal(await page.locator('#onboardingPanel').isVisible(), true);
-  assert.equal(await page.locator('#ctaSlot').isHidden(), true);
+  assert.equal(await page.locator('#ctaSlot').isVisible(), true);
   assert.equal(await page.locator('#paintGrid .paint-option[aria-pressed="true"]').getAttribute('data-paint'), 'titanium');
   assert.equal(await page.evaluate(() => localStorage.getItem('yu7-xmas-profile-v2')), null);
   assert.equal(errors.length, 0, 'desktop page errors');

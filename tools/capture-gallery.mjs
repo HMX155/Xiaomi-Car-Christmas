@@ -24,6 +24,7 @@ await page.goto('http://127.0.0.1:5180/?reset=1', { waitUntil: 'domcontentloaded
 await sleep(page, 1700);
 
 await page.screenshot({ path: 'docs/screenshots/01-lobby.png' });
+await page.locator('#personalize summary').click();
 await page.locator('#nickname').fill('小满');
 await page.locator('#yearSelect').selectOption('2025');
 await page.locator('#monthSelect').selectOption('11');

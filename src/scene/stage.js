@@ -9,6 +9,7 @@ import { FireworkSystem } from './fireworks.js';
 import { CarTreeMorph, TextMorph, sampleCarSurface } from './morph.js';
 import { createGlowTexture, createSoftRingTexture } from './textures.js';
 import { MeteorField, SnowBurst, StarShower, FestiveDust, AmbientSnowflakes } from './sky-extras.js';
+import { WelcomeLights } from './welcome.js';
 import { enhanceTireMaterials } from './tire-material.js';
 import { clamp, lerp, smoothstep, easeOutCubic, easeOutQuart, easeInOutCubic, mulberry32 } from '../utils.js';
 
@@ -26,10 +27,11 @@ export class ChristmasStage {
     this.arrived = false;
     this.inputReady = false;
     this.allGrown = false;
-    // Post-arrival cinematic: a 3s slow orbit, then the car becomes a tree.
+    // Post-arrival cinematic: a 7s slow orbit, then the car becomes a tree.
     // Legacy interaction / packaging tests can opt out with this init flag.
     this.autoTourEnabled = !reducedMotion && !(typeof window !== 'undefined' && window.__YU7_DISABLE_AUTO);
     this._arrivalOrbit = null;
+    this._tourCancelled = false;
     this.audioReady = false;
 
     this.time = 0;
@@ -493,15 +495,36 @@ export class ChristmasStage {
     this.rig.radiusTarget = this.rig.radius;
   }
 
-  /**
-   * Three seconds after the car stops, glide the camera around it by a very
-   * slow ~15° arc, then hand over to the existing car → stardust tree morph.
-   * The angle is added to both the live angle and the target so a drag that
-   * happens mid-orbit keeps working instead of getting overwritten.
-   */
+  // Web-only dedication. The film renderer retains its original animation.
+  setDedication(nickname, wish) {
+    this.textMorph.setMessage(nickname, wish);
+    // Align the halo with the visible near and far lamp, not the nose tip.
+    const [x, y, z] = this.model.modelId === 'su7' ? [-2.28, .66, .68] : [-2.21, .78, .65];
+    this.headSprites.forEach((sprite, i) => sprite.position.set(x, y, i ? -z : z));
+    this.welcome = new WelcomeLights(this);
+  }
+
+  changeWish(wish) {
+    this.textMorph.setMessage(this.textMorph.nickname, wish);
+    if (this.morphState === 'text' || this.morphState === 'toText') {
+      this.textMorph.startFromTree({ camera: this.camera, tree: this.morph.tree,
+        treeCol: this.morph.treeCol, originY: this.morph.originY, duration: .01, burst: 0 });
+      this.textMorph.update(.02, this.time);
+      if (this.morphState === 'toText') {
+        this.morphState = 'text';
+        this.callbacks.onMorphState?.('text');
+      }
+    }
+  }
+
+  takeControl() {
+    this._tourCancelled = true;
+    this._arrivalOrbit = null;
+  }
+
   _startArrivalOrbit() {
-    if (!this.autoTourEnabled) return;
-    this._arrivalOrbit = { t: 0, dur: 3, sweep: 0.26, applied: 0 };
+    if (!this.autoTourEnabled || this._tourCancelled) return;
+    this._arrivalOrbit = { t: 0, dur: 7, sweep: 0.26, applied: 0 };
   }
 
   _updateArrivalOrbit(dt) {
@@ -689,6 +712,7 @@ export class ChristmasStage {
       if (textDone) {
         this.morphState = 'text'; this.morphClock = 0;
         this.callbacks.onMorphState?.('text');
+        if (this.welcome && !this.reduced) this.sendHeart();
       }
     } else if (this.morphState === 'toCar') {
       const p = morph.progress;
@@ -712,6 +736,11 @@ export class ChristmasStage {
     if (Math.abs(this._forestDim - this._forestDimTarget) > 0.002) {
       this._forestDim += (this._forestDimTarget - this._forestDim) * Math.min(1, dt * 2.2);
       this.forest.setDim(this._forestDim);
+    }
+    if (this.welcome) {
+      const space = morph.material.uniforms.uWishSpace;
+      const showing = this.morphState === 'toText' || this.morphState === 'text';
+      space.value += ((showing ? 0.74 : 0) - space.value) * Math.min(dt * 6, 1);
     }
     const starTarget = (this.morphState === 'tree' || this.morphState === 'toText' || this.morphState === 'text'
       || (this.morphState === 'toTree' && morph.progress > 0.8)) ? 1 : 0;
@@ -839,6 +868,7 @@ export class ChristmasStage {
         if (obj && obj.visible === false) { revealed.push(obj); obj.visible = true; }
       };
       try {
+        for (const obj of this.welcome?.objects || []) reveal(obj);
         reveal(this.morph?.group);
         reveal(this.textMorph?.points);
         reveal(this.morphStar);
@@ -899,6 +929,8 @@ export class ChristmasStage {
     this._forestDim = 1; this._forestDimTarget = 1;
     this._morphRigSaved = null;
     this._arrivalOrbit = null;
+    this._tourCancelled = false;
+    if (this.welcome) this.welcome.start = -Infinity;
     this.morph.cancelPulse();
     this.textMorph.cancelPulse();
     if (this.morph) { this.morph.snapToCar(); this.morph.hide(); }
@@ -1053,6 +1085,7 @@ export class ChristmasStage {
         this.rig.azTarget = this.rig.az; this.rig.elTarget = this.rig.el; this.rig.radiusTarget = this.rig.radius;
         this._fpsTime = 0; this._fpsFrames = 0;
         this._startArrivalOrbit();
+        this.welcome?.greet();
         this.callbacks.onArrive?.();
       }
       if (!this.inputReady && t >= this.entryDur * 0.92) {
@@ -1124,6 +1157,7 @@ export class ChristmasStage {
 
     this._updateCameraShot(dt);
     this._updateArrivalOrbit(dt);
+    this.welcome?.update();
     this._applyCamera(t);
     this._renderAtmosphere(t);
 
@@ -1229,6 +1263,7 @@ export class ChristmasStage {
       if (!this.arrived) return;
       e.preventDefault();
       if (this._camShot) return;
+      this.takeControl();
       const delta = clamp(e.deltaY, -120, 120);
       this.rig.radiusTarget = clamp(this.rig.radiusTarget + delta * 0.0085, this.hero.radius * 0.68, this.hero.radius * 1.5);
     }, { passive: false });
@@ -1241,6 +1276,7 @@ export class ChristmasStage {
     if (!this.inputReady) return;
     if (this._camShot) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
+    this.takeControl();
     try { this.canvas.setPointerCapture(e.pointerId); } catch { /* ignore */ }
     this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     try { this.canvas.focus({ preventScroll: true }); } catch { /* ignore */ }
@@ -1349,16 +1385,19 @@ export class ChristmasStage {
 
   rotate(dAz, dEl) {
     if (!this.arrived || this._camShot) return;
+    this.takeControl();
     this.rig.azTarget += dAz;
     this.rig.elTarget = clamp(this.rig.elTarget + dEl, 0.03, 0.95);
   }
 
   zoom(delta) {
     if (!this.arrived || this._camShot) return;
+    this.takeControl();
     this.rig.radiusTarget = clamp(this.rig.radiusTarget + delta, this.hero.radius * 0.68, this.hero.radius * 1.5);
   }
 
   resetView() {
+    this.takeControl();
     this._camShot = null;
     this.viewTargetY = this.hero.targetY;
     this.rig.azTarget = this.hero.az; this.rig.elTarget = this.hero.el; this.rig.radiusTarget = this.hero.radius;
@@ -1366,11 +1405,20 @@ export class ChristmasStage {
     this.callbacks.onViewReset?.();
   }
 
+  sendHeart() {
+    if (this.reduced) return;
+    const narrow = this.camera.aspect < .8;
+    if (this.firework.launchAtNdcX(narrow ? -.52 : -.58, {
+      auto: true, pattern: 'heart', targetNdcY: narrow ? .44 : .38,
+    })) this.autoFireworks++;
+  }
+
   triggerFirework(clientX, clientY = null) {
     if (!this.inputReady) return false;
     const rect = this.canvas.getBoundingClientRect();
     const ndcX = clamp(((clientX - rect.left) / rect.width) * 2 - 1, -0.97, 0.97);
-    const ok = this.firework.launchAtNdcX(ndcX, { auto: false });
+    const heart = this.welcome && !this.reduced && (this.userFireworks + 1) % 3 === 0;
+    const ok = this.firework.launchAtNdcX(ndcX, { auto: false, pattern: heart ? 'heart' : null });
     if (ok) {
       this.userFireworks += 1;
       this.callbacks.onUserFirework?.({ ndcX });
@@ -1412,7 +1460,7 @@ export class ChristmasStage {
     return true;
   }
 
-  /** Hit-test the parked YU7 with a generous local-space sphere. */
+  /** Give a headlight tap priority over a general body hit. */
   tryMorphClick(clientX, clientY) {
     if (!this._morphReady || !this.inputReady || !this.arrived || this.entering) return false;
     if (this.morphState !== 'car') return false;
@@ -1422,9 +1470,34 @@ export class ChristmasStage {
       -((clientY - rect.top) / rect.height) * 2 + 1,
     );
     this._raycaster.setFromCamera(this._tmpNdc, this.camera);
+
+    // Give each visible lamp a touch-sized target even when the whole car
+    // only occupies a few hundred pixels on a phone. Don't reach through it.
+    if (this.welcome && !this.reduced) {
+      for (const lamp of this.headSprites) {
+        const pos = lamp.getWorldPosition(this._tmpVec);
+        const distance = this.camera.position.distanceTo(pos);
+        pos.project(this.camera);
+        const dx = (pos.x - this._tmpNdc.x) * rect.width * .5;
+        const dy = (pos.y - this._tmpNdc.y) * rect.height * .5;
+        if (Math.hypot(dx, dy) > (rect.width < 700 ? 22 : 28)) continue;
+        const nearest = this._raycaster.intersectObjects(this._carHitMeshes, false)[0];
+        if (nearest && nearest.distance < distance - .42) continue;
+        this.welcome.greet();
+        return true;
+      }
+    }
     if (!this._raycaster.ray.intersectsBox(this._carBox)) return false;
-    // Narrow the generous AABB down to the actual visible car triangles.
-    if (!this._raycaster.intersectObjects(this._carHitMeshes, false).length) return false;
+    const hit = this._raycaster.intersectObjects(this._carHitMeshes, false)[0];
+    if (!hit) return false;
+    if (this.welcome && !this.reduced) {
+      const local = this.carRig.worldToLocal(hit.point);
+      const [x, y, z] = this.model.meta.lights?.front ?? [-2.28, .79, .64];
+      if (Math.abs(local.x - x) < .39 && Math.abs(local.y - y) < .18 && Math.abs(Math.abs(local.z) - z) < .25) {
+        this.welcome.greet();
+        return true;
+      }
+    }
     return this.startMorphToTree();
   }
 

@@ -4,6 +4,8 @@ import {
   christmasCount, getYearOptions, minMonthForYear, maxMonthForYear, purchaseLabel,
   countdownLabel, displayName, PROFILE_KEY,
 } from './logic.js';
+import { nextWish, letterFor } from './wishes.js';
+import { photoFor, drawLetter } from './postcard.js';
 import { LobbySnow } from './lobby-snow.js';
 import { Soundtrack } from './audio.js';
 import { RitualCeremony } from './ritual.js';
@@ -19,6 +21,7 @@ const el = {};
 const state = {
   now: new Date(),
   profile: null,
+  wish: null,
   modelId: 'yu7',
   selectedPaintId: DEFAULT_PAINT.id,
   paintChoices: new Map(),
@@ -80,7 +83,9 @@ function cacheElements() {
     'toast', 'launchWipe', 'rite', 'riteSnow', 'riteFlakes',
     'dateTrigger', 'dateTriggerValue', 'datePicker', 'datePickerBackdrop', 'dateSheet',
     'datePickerClose', 'datePickerCancel', 'datePickerConfirm', 'datePickerEcho',
-    'yearWheel', 'monthWheel',
+    'yearWheel', 'monthWheel', 'personalize', 'clearDate', 'carPreview', 'previewModel', 'wbMemory',
+    'wishOpening', 'wishClosing', 'anniversary', 'greetingNote', 'letterBtn', 'letterDialog', 'letterLabel',
+    'letterClose', 'letterText', 'letterImage', 'letterHelp', 'anotherLetter', 'saveLetter',
   ];
   for (const id of ids) el[id] = document.getElementById(id);
   el.loaderSteps = $$('.loader-step', el.journeyLoader);
@@ -166,18 +171,18 @@ function selectVehicle(id, paintId) {
   el.onboardingForm.elements.modelId.value = vehicle.id;
   for (const label of $$('[data-model-name]')) label.textContent = vehicle.name;
   document.title = `${vehicle.name} · 圣诞星愿夜｜把今年最后一程，开进星光里`;
-  el.purchaseRange.textContent = `必填 · ${purchaseLabel(vehicle.year, vehicle.month, 'dot')} 起`;
+  el.purchaseRange.textContent = `选填 · ${purchaseLabel(vehicle.year, vehicle.month, 'dot')} 起`;
   const grid = vehicle.paints.map(paintOptionMarkup).join('');
   el.paintGrid.innerHTML = grid;
   el.paletteGrid.innerHTML = grid;
   selectPaint(paintId ?? state.paintChoices.get(vehicle.id));
   buildSelects();
-  if (year && Number(year) >= vehicle.year) {
+  if (year && Number(month) >= minMonthForYear(year, vehicle.id)) {
     el.yearSelect.value = year;
     fillMonths(year, month);
   }
   clearFormError();
-  updateCtaVisibility();
+  syncOptionalDate();
   setMorphUi('car');
   if (changed && state.preloadStarted) {
     state.preloadController?.abort();
@@ -214,6 +219,10 @@ function selectPaint(id, { fromPalette = false } = {}) {
   for (const btn of $$('.paint-option')) {
     btn.setAttribute('aria-pressed', String(btn.dataset.paint === p.id));
   }
+  const model = getVehicle(state.modelId).name;
+  el.carPreview.src = photoFor(state.modelId, p.id);
+  el.carPreview.alt = `雪夜里的${p.name}小米 ${model}`;
+  el.previewModel.textContent = `XIAOMI ${model}  ·  ${p.name}`;
   el.paintCaptionName.textContent = p.name;
   el.popoverPaintName.textContent = p.name;
   el.popoverPaintCopy.textContent = p.copy;
@@ -235,6 +244,8 @@ function selectPaint(id, { fromPalette = false } = {}) {
 
 function applyProfileToWelcome(profile) {
   el.wbName.textContent = displayName(profile);
+  el.wbMemory.hidden = !profile.year;
+  if (!profile.year) return;
   el.wbPurchase.textContent = `${purchaseLabel(profile.year, profile.month, 'dot')} 提车`;
   el.wbCount.textContent = String(christmasCount(profile.year, state.now));
 }
@@ -491,7 +502,7 @@ function confirmDatePicker() {
   el.yearSelect.value = String(year);
   fillMonths(year, String(month));
   clearFormError();
-  updateCtaVisibility();
+  syncOptionalDate();
   syncSelectStyle();
   closeDatePicker();
 }
@@ -529,9 +540,9 @@ function updateDateHint() {
   }
 }
 
-function updateCtaVisibility() {
+function syncOptionalDate() {
   const valid = purchaseIsValid();
-  el.ctaSlot.hidden = !valid;
+  el.clearDate.hidden = !el.yearSelect.value;
   updateDateHint();
   if (valid) {
     el.yearSelect.removeAttribute('aria-invalid');
@@ -556,6 +567,7 @@ function showFormError(message) {
   if (missingYear) el.yearSelect.setAttribute('aria-invalid', 'true');
   if (missingMonth) el.monthSelect.setAttribute('aria-invalid', 'true');
   if (missingYear || missingMonth) {
+    el.personalize.open = true;
     el.dateTrigger.setAttribute('aria-invalid', 'true');
     el.dateTrigger.focus();
   }
@@ -565,18 +577,20 @@ function resetForm({ focus = true } = {}) {
   if (!el.datePicker.hidden) closeDatePicker();
   el.nickname.value = '';
   el.yearSelect.value = '';
+  el.personalize.open = false;
   state.paintChoices.clear();
   selectVehicle('yu7', DEFAULT_PAINT.id);
-  if (focus) el.nickname.focus({ preventScroll: true });
+  if (focus) $('input:checked', el.vehiclePicker).focus();
 }
 
 function prefillForm(profile) {
   el.nickname.value = sanitizeNickname(profile.nickname);
-  el.yearSelect.value = String(profile.year);
-  fillMonths(profile.year, String(profile.month));
+  el.personalize.open = Boolean(profile.nickname || profile.year);
+  el.yearSelect.value = profile.year ? String(profile.year) : '';
+  fillMonths(profile.year, profile.month ? String(profile.month) : '');
   clearFormError();
   syncSelectStyle();
-  updateCtaVisibility();
+  syncOptionalDate();
 }
 
 function buildLobbyState() {
@@ -590,14 +604,11 @@ function buildLobbyState() {
   el.welcomeBack.hidden = true;
   el.onboardingPanel.hidden = false;
   if (state.editMode && state.profile) {
-    const title = $('.pass-title', el.onboardingPanel);
-    const sub = $('.pass-sub', el.onboardingPanel);
-    title.textContent = '修改你的圣诞夜入场券';
-    sub.textContent = '可以更换车型、车漆、昵称或购车年月。';
+    $('.pass-title', el.onboardingPanel).textContent = '修改你的圣诞夜入场券';
     prefillForm(state.profile);
   } else {
     el.wbName.textContent = '主人';
-    updateCtaVisibility();
+    syncOptionalDate();
   }
 }
 
@@ -798,15 +809,22 @@ function bindEvents() {
   el.yearSelect.addEventListener('change', () => {
     fillMonths(el.yearSelect.value, el.monthSelect.value);
     clearFormError();
-    updateCtaVisibility();
+    syncOptionalDate();
   });
   el.monthSelect.addEventListener('change', () => {
     syncSelectStyle();
     clearFormError();
-    updateCtaVisibility();
+    syncOptionalDate();
   });
 
   // V11 · two-column scroll wheel in a dialog (hidden native selects above).
+  el.clearDate.addEventListener('click', () => {
+    el.yearSelect.value = '';
+    fillMonths('');
+    clearFormError();
+    syncOptionalDate();
+    el.dateTrigger.focus();
+  });
   el.dateTrigger.addEventListener('click', openDatePicker);
   el.datePickerClose.addEventListener('click', closeDatePicker);
   el.datePickerCancel.addEventListener('click', closeDatePicker);
@@ -837,8 +855,7 @@ function bindEvents() {
     state.editMode = false;
     el.welcomeBack.hidden = true;
     el.onboardingPanel.hidden = false;
-    const title = $('.pass-title', el.onboardingPanel); const sub = $('.pass-sub', el.onboardingPanel);
-    title.textContent = '领取你的圣诞夜入场券'; sub.textContent = '选好座驾，点亮你的雪夜。';
+    $('.pass-title', el.onboardingPanel).textContent = '选择你的座驾';
     resetForm();
   });
 
@@ -854,7 +871,35 @@ function bindEvents() {
     }
   });
 
+  el.letterBtn.addEventListener('click', () => {
+    closePalette(false);
+    state.stage.takeControl();
+    el.letterDialog.showModal();
+    renderLetter();
+  });
+  el.letterClose.addEventListener('click', () => el.letterDialog.close());
+  el.letterDialog.addEventListener('click', e => {
+    if (e.target === el.letterDialog) el.letterDialog.close();
+  });
+  el.letterDialog.addEventListener('close', () => {
+    state.stage.sendHeart();
+    el.letterBtn.focus({ preventScroll: true });
+  });
+  el.anotherLetter.addEventListener('click', () => {
+    state.wish = nextWish();
+    // The next constellation and the corner greeting follow this letter.
+    const wish = state.wish;
+    if (state.profile.year) el.greetingNote.textContent = wish.opening + wish.closing;
+    else {
+      el.wishOpening.textContent = wish.opening;
+      el.wishClosing.textContent = wish.closing;
+      el.journeyTitle.setAttribute('aria-label', `亲爱的${displayName(state.profile)}，${wish.opening}${wish.closing}`);
+    }
+    state.stage.changeWish(wish.stars);
+    renderLetter();
+  });
   el.paintBtn.addEventListener('click', (event) => {
+    state.stage?.takeControl();
     event.stopPropagation();
     if (!el.paintPopover.hidden) { closePalette(true); return; }
     openPalette();
@@ -874,6 +919,7 @@ function bindEvents() {
   });
 
   document.addEventListener('keydown', (event) => {
+    if (el.letterDialog.open) return;
     if (!el.datePicker.hidden) {
       if (event.key === 'Escape') {
         event.preventDefault();
@@ -914,9 +960,43 @@ function bindEvents() {
   }, { once: true });
 }
 
+let letterUrl, letterRender = 0;
+async function renderLetter() {
+  const version = ++letterRender;
+  const letter = letterFor(state.profile, state.wish, state.now);
+  el.letterLabel.textContent = '再看来信';
+  el.letterBtn.classList.add('is-read');
+  el.anotherLetter.disabled = true;
+  el.saveLetter.removeAttribute('href');
+  el.letterImage.hidden = true;
+  el.letterHelp.textContent = '正在铺开信纸…';
+  el.letterText.textContent = [letter.stars, letter.memory, letter.recipient, letter.message, letter.signoff, letter.signature].join('\n');
+  el.letterText.classList.add('sr-only');
+  sound.chime();
+  try {
+    const blob = await drawLetter(el.carPreview, letter);
+    if (version !== letterRender) return;
+    if (letterUrl) URL.revokeObjectURL(letterUrl);
+    letterUrl = URL.createObjectURL(blob);
+    el.saveLetter.href = letterUrl;
+    el.saveLetter.download = `${letter.model}-${letter.paint}-${letter.stars}.png`;
+    el.letterImage.src = letterUrl;
+    el.letterImage.hidden = false;
+    el.letterHelp.textContent = window.matchMedia('(pointer: coarse)').matches
+      ? '可长按图片保存 · 仅在本机生成' : '1200 × 1600 像素 · 仅在本机生成';
+  } catch (error) {
+    if (version !== letterRender) return;
+    el.letterText.classList.remove('sr-only');
+    el.letterHelp.textContent = '暂时无法生成图片，你仍然可以阅读来信。';
+    console.warn('Card unavailable', error);
+  } finally {
+    if (version === letterRender) el.anotherLetter.disabled = false;
+  }
+}
+
 function handleFormSubmit(event) {
   clearFormError();
-  if (!purchaseIsValid()) {
+  if ((el.yearSelect.value || el.monthSelect.value) && !purchaseIsValid()) {
     showFormError(!el.yearSelect.value ? '还差一步：先选一下购车年份。' : '还差一步：把购车月份也选好，圣诞夜就出发。');
     return;
   }
@@ -924,8 +1004,8 @@ function handleFormSubmit(event) {
     modelId: state.modelId,
     nickname: sanitizeNickname(el.nickname.value),
     paintId: state.selectedPaintId,
-    year: Number(el.yearSelect.value),
-    month: Number(el.monthSelect.value),
+    year: el.yearSelect.value || null,
+    month: el.monthSelect.value || null,
   }, state.now);
   if (!profile) {
     showFormError('这份入场券的日期好像不太对，请重新选择购车年月。');
@@ -1095,7 +1175,7 @@ function splitInkGreeting() {
   const textNodes = [];
   while (walker.nextNode()) {
     const node = walker.currentNode;
-    if (!node.nodeValue || !node.nodeValue.trim()) continue;
+    if (!node.nodeValue || !node.nodeValue.trim() || node.parentElement?.closest('#journeyTitle [hidden]')) continue;
     if (node.parentElement?.closest('.count-num')) continue; // keep the numeral atomic
     textNodes.push(node);
   }
@@ -1110,7 +1190,7 @@ function splitInkGreeting() {
     }
     node.replaceWith(frag);
   }
-  el.visitNumber.classList.add('ink-atomic');
+  el.visitNumber.classList.toggle('ink-atomic', !el.anniversary.hidden);
   for (const token of $$('.ink-char, .ink-atomic', root)) token.classList.remove('is-inked');
   delete root.dataset.ink;
 }
@@ -1123,6 +1203,7 @@ async function launchJourney(profile, event = null) {
   state.launching = true;
   el.lobby.inert = true;
   state.lastLaunchProfile = { ...profile };
+  state.wish = nextWish();
   state.userFired = false;
 
   // Warm the audio graph inside the user gesture (iOS/Safari policy friendly).
@@ -1154,14 +1235,22 @@ async function launchJourney(profile, event = null) {
 function prepareJourneyContent(profile) {
   const paint = getPaint(profile.paintId, profile.modelId);
   const name = displayName(profile);
-  const count = christmasCount(profile.year, state.now);
+  const count = profile.year ? christmasCount(profile.year, state.now) : null;
   el.greetName.textContent = name;
-  el.visitNumber.textContent = String(count);
+  el.greetName.classList.toggle('long-name', [...name].length > 6);
+  el.anniversary.hidden = !count;
+  el.visitNumber.textContent = count ? String(count) : '';
   el.visitNumber.classList.remove('is-rolling');
   el.greetingYear.textContent = String(state.now.getFullYear());
-  el.journeyTitle.setAttribute('aria-label', `亲爱的${name}，这是你陪伴小爱度过的第 ${count} 个圣诞节。`);
+  el.wishOpening.textContent = count ? '这是我们一起过的' : state.wish.opening;
+  el.wishClosing.hidden = Boolean(count);
+  el.wishClosing.textContent = count ? '' : state.wish.closing;
+  el.greetingNote.textContent = count ? state.wish.opening + state.wish.closing : `—— 你的 ${getVehicle(profile.modelId).name}`;
+  el.journeyTitle.setAttribute('aria-label', `亲爱的${name}，${el.wishOpening.textContent}` +
+    (count ? `第 ${count} 个圣诞节。` : state.wish.closing));
   el.bottomPaint.textContent = paint.name;
-  el.bottomPurchase.textContent = `${purchaseLabel(profile.year, profile.month, 'dot')} 提车`;
+  el.bottomPurchase.hidden = !profile.year;
+  el.bottomPurchase.textContent = count ? `· ${purchaseLabel(profile.year, profile.month, 'dot')} 提车` : '';
   setSwatchStyle(el.paintBtnDot, paint);
   el.paintBtnName.textContent = paint.name;
   el.paintBtn.setAttribute('aria-label', `更换车漆，当前${paint.name}`);
@@ -1197,7 +1286,7 @@ function hideLoader() {
   el.journeyLoader.classList.add('is-hidden');
   el.journeyLoader.setAttribute('aria-hidden', 'true');
   window.setTimeout(() => {
-    if (state.inJourney && !state.riteActive) el.stageCanvas.focus({ preventScroll: true });
+    if (state.inJourney && !state.riteActive && !el.letterDialog.open) el.stageCanvas.focus({ preventScroll: true });
   }, 760);
 }
 
@@ -1238,6 +1327,7 @@ async function prepareStage(profile) {
       callbacks: makeStageCallbacks(),
     });
     state.stage.setModel(state.model);
+    state.stage.setDedication(profile.nickname, state.wish.stars);
     // Compile shaders + upload PBR textures while the loader still covers the
     // stage. Otherwise the first render freezes the rite's FLIP for seconds.
     await state.stage.warmUp(getPaint(profile.paintId, profile.modelId));
@@ -1255,16 +1345,25 @@ function makeStageCallbacks() {
     },
     onArrive: () => {
       el.greeting.classList.add('is-revealed');
+      el.letterBtn.hidden = false;
+      if (!reducedMotion) {
+        const hint = $('span', el.hintPill);
+        hint.textContent = '轻点车灯打招呼';
+        window.setTimeout(() => {
+          if (!state.userFired && state.stage.morphState === 'car') hint.textContent = '轻点车身变成树';
+        }, 3400);
+      }
       el.visitNumber.classList.remove('is-rolling');
       // The numeral has already made its big entrance during the rite; don't
       // replay the card-style roll after the car arrives again.
-      if (state.ritePlayed) return;
+      if (state.ritePlayed || !state.profile.year) return;
       // Restart the roll animation reliably with a reflow.
       void el.visitNumber.offsetWidth;
       if (!reducedMotion) el.visitNumber.classList.add('is-rolling');
       window.clearTimeout(state.numberTimer);
       state.numberTimer = window.setTimeout(() => el.visitNumber.classList.remove('is-rolling'), 1300);
     },
+    onHello: () => sound.hello(),
     onInputReady: () => {
       el.hintPill.classList.add('is-visible');
       state.morphReady = true;
@@ -1272,6 +1371,7 @@ function makeStageCallbacks() {
     },
     onMorphState: (phase) => {
       setMorphUi(phase);
+      if (phase === 'toTree' || phase === 'car') $('span', el.hintPill).textContent = '轻点夜空放烟花';
       if (phase === 'toTree') sound.whoosh(0.12);
       else if (phase === 'tree') sound.chime();
       else if (phase === 'toText') sound.whoosh(-0.16);
@@ -1291,11 +1391,9 @@ function makeStageCallbacks() {
     },
     onViewReset: () => showToast('视角已回到圣诞夜的正中央'),
     onUserFirework: () => {
-      if (!state.userFired) {
-        state.userFired = true;
-        const hintSpans = $$('span', el.hintPill);
-        if (hintSpans[0]) hintSpans[0].textContent = '再放一朵烟花';
-      }
+      state.userFired = true;
+      const hints = ['送你一颗心', '再放两朵有惊喜', '再放一朵试试'];
+      $('span', el.hintPill).textContent = reducedMotion ? '再放一朵烟花' : hints[state.stage.userFireworks % 3];
     },
   };
 }
