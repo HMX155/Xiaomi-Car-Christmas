@@ -1,5 +1,7 @@
 # 小米 YU7 / SU7 · 圣诞星愿夜
 
+[在线体验](https://hmx155.github.io/Xiaomi-Car-Christmas/) · [查看部署记录](https://github.com/HMX155/Xiaomi-Car-Christmas/actions/workflows/deploy.yml)
+
 > 今晚，换我陪你。
 
 这是一份非官方的互动圣诞贺卡。它把车主的车型、车漆和一段随机祝福放进一场雪夜里。入口默认已经准备好，昵称和提车年月都可以留空，点一下就能出发。
@@ -250,6 +252,10 @@ npm run preview      # http://127.0.0.1:4173
 ```
 
 > 网页版在大厅预载当前车型，切换时取消旧请求。单 HTML 内含两套资源，只解码选中的车模。模型、字体和音效均可离线使用。
+
+### GitHub Pages 自动部署
+
+推送到 `main` 后，[GitHub Actions](.github/workflows/deploy.yml) 会运行 `npm ci` 和 `npm run build:zip`，把新包解压后的 `index.html` 和 `assets/` 发布到 GitHub Pages。只需推送源码改动，无需手动更新仓库里的 ZIP 或单文件 HTML。也可以在 Actions → Deploy to GitHub Pages → Run workflow 中选择 `main` 重新发布。
 
 ### ZIP 发布包（上传静态托管用）
 
