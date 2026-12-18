@@ -70,9 +70,10 @@
 | Noto Serif SC | 中文大标题与主题文案 | `public/fonts/licenses/NotoSerifSC-OFL.txt` |
 | Manrope | 正文、标签与界面 | `public/fonts/licenses/Manrope-OFL.txt` |
 | Cormorant Garamond | 「第 N 个圣诞节」的大号斜体数字 | `public/fonts/licenses/CormorantGaramond-OFL.txt` |
-| Ma Shan Zheng（马善政） | 仪式、右上角问候和纪念卡祝福的手写笔触（按项目用字裁成 woff2 子集约 253 KB） | `public/fonts/licenses/MaShanZheng-OFL.txt` |
+| Ma Shan Zheng（马善政） | 仪式、右上角问候和纪念卡祝福的手写笔触（按项目用字裁成 woff2 子集约 303 KiB） | `public/fonts/licenses/MaShanZheng-OFL.txt` |
 
 字体文件由 Google Fonts / Fontsource 的公开 woff2 子集提供，均随仓库本地打包，不依赖运行时 CDN。
+Noto Serif SC 的 woff2 子集由 [Google Fonts 的 Noto Serif SC](https://github.com/google/fonts/tree/main/ofl/notoserifsc) 裁剪，包含圣诞开场和来信正文用字。
 Ma Shan Zheng 的 woff2 子集由项目已有的 `tools/film/ma.ttf` 使用 fontTools 裁剪而来，覆盖仪式、随机祝福、纪念卡和车主称呼所需的汉字。字体文件随仓库本地打包，不依赖运行时 CDN。
 
 ## 代码与库

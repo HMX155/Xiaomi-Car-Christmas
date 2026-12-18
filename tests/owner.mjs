@@ -16,6 +16,7 @@ try {
     await p.goto(url);
     await p.waitForFunction(() => document.querySelector('#carPreview').naturalWidth > 0);
     assert.ok(await p.isVisible('#launchBtn'));
+    assert.match(await p.innerText('.scene-caption h2'), /圣诞/);
     assert.ok(await p.isHidden('#nickname') && await p.isHidden('#dateTrigger'));
     if (id === 'su7') await p.check('input[value="su7"]');
     await p.tap('#launchBtn');
@@ -29,6 +30,7 @@ try {
     assert.ok(got.ink > 9);
     assert.ok(await p.isHidden('#anniversary'));
     assert.equal(await p.textContent('#wishOpening'), got.wish.opening);
+    assert.match(await p.getAttribute('#journeyTitle', 'aria-label'), /圣诞/);
     await p.evaluate(() => window.__yu7.skipRite());
     await p.waitForFunction(() => window.__yu7.getStage()?.welcome?.level.value > .5);
     await p.waitForFunction(() => window.__yu7.getStage().welcome.level.value < .1);
@@ -65,6 +67,8 @@ try {
     const second = await p.evaluate(() => window.__yu7.state.wish);
     assert.notEqual(second.index, got.wish.index);
     assert.ok((await p.textContent('#letterText')).includes(second.message));
+    assert.match(await p.textContent('#wishOpening'), /圣诞/);
+    assert.match(await p.textContent('#letterText'), /圣诞/);
     await p.keyboard.press('Escape');
     await p.waitForFunction(() => !document.querySelector('#letterDialog').open);
     await p.waitForFunction(() => window.__yu7.getStage().time > 10.6);
@@ -84,6 +88,7 @@ try {
     assert.equal(await p.evaluate(() => window.__yu7.getStage().textMorph.wish), '圣诞快乐');
     await p.reload();
     await p.waitForSelector('#welcomeBack');
+    assert.match(await p.innerText('#welcomeBack .pass-title'), /圣诞快乐/);
     assert.ok(await p.isHidden('#wbMemory'));
     await p.click('#resumeBtn');
     await p.waitForFunction(() => window.__yu7.state.wish);

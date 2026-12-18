@@ -171,7 +171,7 @@ function selectVehicle(id, paintId) {
   el.onboardingForm.elements.modelId.value = vehicle.id;
   el.vehicleDetail.textContent = vehicle.detail || '';
   for (const label of $$('[data-model-name]')) label.textContent = vehicle.name;
-  document.title = `${vehicle.name} · 圣诞星愿夜｜把今年最后一程，开进星光里`;
+  document.title = `${vehicle.name} · 圣诞星愿夜｜圣诞夜，我来接你`;
   el.purchaseRange.textContent = `选填 · ${purchaseLabel(vehicle.year, vehicle.month, 'dot')} 起`;
   const grid = vehicle.paints.map(paintOptionMarkup).join('');
   el.paintGrid.innerHTML = grid;
@@ -964,7 +964,7 @@ let letterUrl, letterRender = 0;
 async function renderLetter() {
   const version = ++letterRender;
   const letter = letterFor(state.profile, state.wish, state.now);
-  el.letterLabel.textContent = '再看来信';
+  el.letterLabel.textContent = '重读圣诞信';
   el.letterBtn.classList.add('is-read');
   el.anotherLetter.disabled = true;
   el.saveLetter.removeAttribute('href');

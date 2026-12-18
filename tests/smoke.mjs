@@ -91,6 +91,7 @@ try {
   assert.equal(greeting.number, '2');
   assert.ok(greeting.text.includes('这是我们一起过的第2个圣诞节'));
   assert.ok(greeting.aria.includes('第 2 个圣诞节'));
+  assert.match(await page.innerText('#greetingNote'), /圣诞/, 'anniversary greetings include the Christmas wish');
 
   // The same control can exit lobby fullscreen and re-enter it from the scene.
   assert.equal(await page.locator('.journey-topbar #fullscreenToggle').isVisible(), true);

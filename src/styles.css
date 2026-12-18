@@ -1563,7 +1563,7 @@ body.date-picker-open { overflow: hidden; }
 #onboardingForm .cta-slot { margin-top: 15px; }
 #wbName { overflow-wrap: anywhere; }
 .journey-copy .wish-closing { color: var(--gold-bright); }
-.journey-copy .greeting-sub { color: #f0dabb; font: 500 clamp(12px, 1.1vw, 16px)/1.7 var(--font-cn); letter-spacing: .07em; }
+.journey-copy .greeting-sub { color: #f0dabb; font: 500 clamp(12px, 1.1vw, 16px)/1.7 var(--font-cn); letter-spacing: .07em; text-wrap: balance; }
 .letter-btn { position: relative; display: inline-flex; justify-content: center; gap: 10px; align-items: center; border: 1px solid #ebc98caa; border-radius: 30px; padding: 11px 20px; background: #0b241ee8; color: var(--gold-bright); font-size: 13px; letter-spacing: .08em; cursor: pointer; animation: mailArrive .7s var(--ease-out) both; }
 .letter-btn svg { width: 22px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
 .letter-btn circle { fill: #b63625; stroke: #ffa178; }
