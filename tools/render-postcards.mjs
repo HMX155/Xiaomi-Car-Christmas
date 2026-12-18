@@ -5,14 +5,18 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { VEHICLES } from '../src/palette.js';
 
 await mkdir('src/postcards', { recursive: true });
+// Vite watches the glob in postcard.js. Adding a paint while rendering would
+// cause a page reload, so publish the finished batch after closing the pages.
+const shots = new Map();
 const browser = await chromium.launch({ headless: true,
   executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   args: ['--use-angle=metal', '--enable-webgl', '--ignore-gpu-blocklist'] });
 try {
   for (const { id, paints } of Object.values(VEHICLES)) {
+    if (process.argv.length > 2 && !process.argv.slice(2).includes(id)) continue;
     const page = await browser.newPage({ viewport: { width: 1200, height: 780 } });
     await page.addInitScript(modelId => {
-      localStorage.setItem('yu7-xmas-profile-v2', JSON.stringify({ modelId, year: 2025, month: 12 }));
+      localStorage.setItem('yu7-xmas-profile-v2', JSON.stringify({ modelId }));
       window.__YU7_DISABLE_AUTO = true;
       let seed = 1225;
       Math.random = () => (seed = Math.imul(1664525, seed) + 1013904223 >>> 0) / 4294967296;
@@ -29,8 +33,9 @@ try {
       s.camera.fov = s.hero.fov = 30;
       s.camera.aspect = 1200 / 780;
       s.camera.updateProjectionMatrix();
-      s.viewTargetY = 1.25;
-      Object.assign(s.rig, { az: 0.73, el: 0.117, radius: 7.95 });
+      const skynomad = s.model.isSkyNomad;
+      s.viewTargetY = skynomad ? 1.4 : 1.25;
+      Object.assign(s.rig, { az: 0.73, el: skynomad ? 0.072 : 0.117, radius: skynomad ? 8.85 : 7.95 });
       s.dpr = 1.5;
       s._applyRendererSize();
       s._applyCamera(0, true);
@@ -58,8 +63,9 @@ try {
         c.drawImage(s.canvas, 0, 0, 1200, 780);
         return canvas.toDataURL('image/webp', 0.88).split(',')[1];
       }, paint);
-      await writeFile(`src/postcards/${id}-${paint.id}.webp`, Buffer.from(bytes, 'base64'));
+      shots.set(`src/postcards/${id}-${paint.id}.webp`, Buffer.from(bytes, 'base64'));
     }
     await page.close();
   }
 } finally { await browser.close(); }
+for (const [name, bytes] of shots) await writeFile(name, bytes);

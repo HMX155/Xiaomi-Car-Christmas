@@ -80,7 +80,9 @@ try {
       encoding: m.meta.geometryEncoding,
     };
   });
-  assert.deepEqual(model, { meshes: 61, images: 14, geometries: 61, encoding: 'quantized-gzip-v2' }, 'embedded compressed showroom model fully decoded');
+  assert.deepEqual(model, { meshes: 46, images: 3, geometries: 46, encoding: 'quantized-gzip-v2' }, 'embedded YU7 exterior fully decoded');
+  assert.equal(await page.evaluate(() => window.__yu7.state.model.meshes.reduce(
+    (count, mesh) => count + mesh.geometry.index.count / 3, 0)), 400625, 'all YU7 exterior triangles retained');
   assert.equal(desktop.state.remoteRequests.length, 0, 'no HTTP(S) request is made');
   assert.equal(desktop.state.pageErrors.length, 0, 'no page error after loading from disk');
 

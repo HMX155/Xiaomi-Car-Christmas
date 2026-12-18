@@ -130,16 +130,20 @@ export function titles(c, t) {
     c.font = '46px Brush';
     c.letterSpacing = '4px';
     const width = c.measureText(user.nickname).width;
+    c.font = '36px Manrope';
+    c.letterSpacing = '3px';
+    const modelExtra = Math.max(0, c.measureText(user.model).width - 78);
     c.restore();
     const size = Math.min(46, (46 * 670) / Math.max(width, 1));
     const extra = Math.max(0, Math.min(width, 670) - 151) / 2;
+    c.translate(-modelExtra / 2, 0);
     type(c, user.nickname, `${size}px Brush`, 828, 100, '#f8d999', (4 * size) / 46);
     c.save();
     c.translate(extra, 0);
     star(c, 942, 100, 14);
     type(c, '小米', '600 36px "Songti SC"', 1022, 100, '#f8d999', 3);
-    type(c, user.model, '36px Manrope', 1116, 100, '#f8d999', 3);
-    flank(c, 1194, 100, 126);
+    type(c, user.model, '36px Manrope', 1116 + modelExtra / 2, 100, '#f8d999', 3);
+    flank(c, 1194 + modelExtra, 100, 126);
     c.restore();
     flank(c, 710 - extra, 100, 126, -1);
     c.restore();
@@ -172,14 +176,15 @@ export function titles(c, t) {
     flank(c, 385, 416, 262 * ln, -1);
     star(c, 418, 416, 15);
     c.globalAlpha *= e(t, 8.25, 8.79);
-    type(c, '小米', '600 47px "Songti SC"', 220, 484, '#ffedc9', 3);
-    type(c, user.model, '44px Manrope', 340, 484, '#ffedc9', 2.2);
-    star(c, 437, 484, 7.5);
+    const wide = user.model.length > 3;
+    type(c, '小米', `600 ${wide ? 42 : 47}px "Songti SC"`, wide ? 203 : 220, 484, '#ffedc9', 3);
+    type(c, user.model, wide ? '39px Manrope' : '44px Manrope', wide ? 363 : 340, 484, '#ffedc9', 2.2);
+    star(c, wide ? 482 : 437, 484, 7.5);
     type(
       c,
       user.paintName,
       `600 ${user.paintName.length > 3 ? 42 : 47}px "Songti SC"`,
-      570,
+      wide ? 610 : 570,
       484,
       '#ffedc9',
       user.paintName.length > 3 ? 3 : 5,

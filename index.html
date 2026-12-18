@@ -7,12 +7,12 @@
     <meta name="color-scheme" content="dark" />
     <meta
       name="description"
-      content="YU7 / SU7 · 圣诞星愿夜：选一辆车，收一封圣诞来信，看你的小米汽车驶入雪夜，亲手点亮一片 3D 粒子圣诞森林，轻点夜空放一场属于你的烟花。"
+      content="YU7 / SU7 / 澎程 N70 Max / N90 Max · 圣诞星愿夜。选一辆车，收一封圣诞来信，看你的小米汽车驶入雪夜，亲手点亮一片 3D 粒子圣诞森林，轻点夜空放一场属于你的烟花。"
     />
-    <meta property="og:title" content="YU7 / SU7 · 圣诞星愿夜｜把今年最后一程，开进星光里" />
-    <meta property="og:description" content="一场为 YU7 和 SU7 车主准备的互动圣诞雪夜：3D 车模、粒子森林与点哪放哪的烟花。" />
+    <meta property="og:title" content="小米汽车 · 圣诞星愿夜｜把今年最后一程，开进星光里" />
+    <meta property="og:description" content="一场为 YU7、SU7、澎程 N70 Max 和 N90 Max 车主准备的互动圣诞雪夜。" />
     <meta property="og:type" content="website" />
-    <title>YU7 / SU7 · 圣诞星愿夜｜把今年最后一程，开进星光里</title>
+    <title>小米汽车 · 圣诞星愿夜｜把今年最后一程，开进星光里</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/noto-serif-sc-subset.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/mashanzheng-subset.woff2" as="font" type="font/woff2" crossorigin />
@@ -138,7 +138,7 @@
         </header>
 
         <main class="lobby-main" id="lobbyMain">
-          <h1 class="sr-only" id="lobbyTitle">YU7 / SU7 · 圣诞星愿夜 — 今晚，换我陪你</h1>
+          <h1 class="sr-only" id="lobbyTitle">小米汽车 · 圣诞星愿夜 — 今晚，换我陪你</h1>
 
           <div class="lobby-stage" id="lobbyStage">
             <aside class="pass" id="passCard" aria-label="圣诞夜入场券">
@@ -162,27 +162,41 @@
 
                   <form id="onboardingForm" novalidate autocomplete="off">
                     <fieldset class="vehicle-picker" id="vehiclePicker">
-                      <legend class="field-label">车型</legend>
+                      <legend class="field-label">车型 <small id="vehicleDetail"></small></legend>
                       <label>
                         <input type="radio" name="modelId" value="yu7" checked />
                         <span><svg viewBox="0 0 100 36" aria-hidden="true">
                           <path d="M9 27H4L3 22l3-8 21-4L42 3Q51 1 69 3l15 7 10 2 1 8 2 3-2 4h-6M29 27h40M31 11l13-6 12-.5M60 5l9 .5 10 5-19 .5zM5 17l10-2M94 16h-7"/>
                           <circle cx="19" cy="25" r="8"/><circle cx="79" cy="25" r="8"/>
-                        </svg>小米 YU7</span>
+                        </svg>YU7</span>
                       </label>
                       <label>
                         <input type="radio" name="modelId" value="su7" />
                         <span><svg viewBox="0 0 100 36" aria-hidden="true">
                           <path d="M9 27H4L3 23l3-6q7-3 22-4L42 6q10-4 24 0l17 7 11 1 2 5-1 8h-6M29 27h40M33 13l11-5 12-1M60 7q8 0 17 6H60zM6 19l9-2M95 18h-8"/>
                           <circle cx="19" cy="26" r="7"/><circle cx="79" cy="26" r="7"/>
-                        </svg>小米 SU7</span>
+                        </svg>SU7</span>
+                      </label>
+                      <label>
+                        <input type="radio" name="modelId" value="n70" aria-label="小米澎程 N70 Max 五座" />
+                        <span><svg viewBox="0 0 100 36" aria-hidden="true">
+                          <path d="M10 27H4L3 23l2-10 23-3L42 2Q55 0 88 3l-2 2 9 9 1 11-7 2M29 27h40M34 11l10-7 12-.4V11zM60 4l19 1 6 6H60zM5 16h7M95 15h-5v4h5"/>
+                          <circle cx="19" cy="25" r="8"/><circle cx="79" cy="25" r="8"/>
+                        </svg>N70 Max</span>
+                      </label>
+                      <label>
+                        <input type="radio" name="modelId" value="n90" aria-label="小米澎程 N90 Max 七座" />
+                        <span><svg viewBox="0 0 100 36" aria-hidden="true">
+                          <path d="M9 27H4L3 22l2-9 21-3 14-8Q59 0 93 2l-2 3 5 8 1 12-12 2M28 27h37M32 11l10-7h11v7zM57 4h29l2 7H57zM73 5v6M5 16h7M96 14h-6v6h6"/>
+                          <circle cx="18" cy="25" r="8"/><circle cx="75" cy="25" r="8"/>
+                        </svg>N90 Max</span>
                       </label>
                     </fieldset>
 
                     <div class="field">
                       <div class="field-head">
                         <span class="field-label" id="paintLabel">车漆</span>
-                        <span class="paint-selected" id="paintCaptionName">钛金属色</span>
+                        <span class="paint-selected"><small id="paintNote"></small><span id="paintCaptionName">钛金属色</span></span>
                       </div>
                       <div class="paint-grid" id="paintGrid" role="group" aria-labelledby="paintLabel"></div>
                     </div>
@@ -257,7 +271,7 @@
         </main>
 
         <footer class="lobby-footer">
-          <p>非官方粉丝概念 · YU7 车模来自小米汽车 · SU7 车模改编自 <a href="https://sketchfab.com/3d-models/su7-7296a91633d74c6eb113010e2ed75eda" target="_blank" rel="noopener noreferrer">s1657270997</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）</p>
+          <p>非官方粉丝概念 · YU7 与澎程车模来自小米汽车 · SU7 车模改编自 <a href="https://sketchfab.com/3d-models/su7-7296a91633d74c6eb113010e2ed75eda" target="_blank" rel="noopener noreferrer">s1657270997</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）</p>
         </footer>
       </section>
 

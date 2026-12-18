@@ -9,8 +9,9 @@ export function order(fields, now = new Date()) {
   const compact = (text) => text.normalize('NFKC').toLowerCase().replace(/\s+/g, '');
   const modelId = compact(car)
     .replace(/^(小米汽车|小米|xiaomi)/, '')
+    .replace(/^(澎程|skynomad)?(n70|n90)(max)?$/, '$2')
     .replace(/^yu7gt$/, 'yu7');
-  if (!Object.hasOwn(VEHICLES, modelId)) throw Error(`不支持车型「${car}」，可选 YU7 或 SU7`);
+  if (!Object.hasOwn(VEHICLES, modelId)) throw Error(`不支持车型「${car}」，可选 ${Object.values(VEHICLES).map(v => v.name).join('、')}`);
   const vehicle = VEHICLES[modelId];
   const paint = vehicle.paints.find((p) =>
     [p.name, p.id, p.en].some(
@@ -54,7 +55,7 @@ export function orders(text, now = new Date()) {
     const line = raw.trim();
     if (!line || line.startsWith('#')) continue;
     const sep = ['\t', '｜', '|', '，', ',', '、'].find((s) => line.includes(s));
-    const fields = line.split(sep ?? /\s+/).map((s) => s.trim());
+    const fields = (sep ? line.split(sep) : line.replace(/^(N[79]0)\s+Max\s+/i, '$1Max ').split(/\s+/)).map((s) => s.trim());
     if (fields.join('|') === '车型|车漆|昵称|提车时间') continue;
     try {
       list.push(order(fields, now));

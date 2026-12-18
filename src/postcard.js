@@ -67,6 +67,7 @@ export async function drawLetter(photo, letter) {
   c.fillText(`—— ${letter.signature}`, 1106, 1435);
   c.strokeStyle = '#b7905f80'; c.beginPath(); c.moveTo(96, 1486); c.lineTo(1104, 1486); c.stroke();
   c.fillStyle = '#755f42'; c.textAlign = 'center'; c.font = '500 21px Manrope, sans-serif';
-  c.fillText(letter.model === 'SU7' ? 'SU7  ·  3D model adapted from s1657270997  /  Sketchfab  ·  CC BY 4.0' : 'X I A O M I     Y U 7      ✦      S N O W Y    N I G H T', 600, 1536);
+  const badge = letter.model.toUpperCase().split('').join(' ');
+  c.fillText(letter.model === 'SU7' ? 'SU7  ·  3D model adapted from s1657270997  /  Sketchfab  ·  CC BY 4.0' : `X I A O M I     ${badge}      ✦      S N O W Y    N I G H T`, 600, 1536);
   return new Promise((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('PNG export failed'))));
 }

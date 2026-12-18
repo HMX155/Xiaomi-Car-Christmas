@@ -270,6 +270,13 @@ try {
   await waitFor(page, () => window.__yu7.state.model?.modelId === 'su7');
   assert.ok(serverInfo.requests.some(url => url.endsWith('/assets/model/su7-geometry.binz')));
   assert.equal(await page.evaluate(() => window.__yu7.state.model.baseImages.length), 8);
+  for (const id of ['n70', 'n90']) {
+    await page.check(`input[value="${id}"]`);
+    await page.waitForFunction(id => window.__yu7.state.model?.modelId === id, id);
+    assert.ok(serverInfo.requests.some(url => url.endsWith(`/assets/model/${id}-geometry.binz`)));
+    assert.ok(serverInfo.requests.some(url => url.endsWith(`/assets/model/skynomad/${id}-lamps.webp`)));
+    await page.locator('#carPreview').evaluate(img => img.decode());
+  }
   assert.deepEqual(serverInfo.failures, []);
   await desktopContext.close();
   desktopContext = null;

@@ -13,6 +13,8 @@ import { readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build, createLogger } from 'vite';
+import sharp from 'sharp';
+import { VEHICLES } from '../src/palette.js';
 import { packGeometry } from './optimize-geometry.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -37,6 +39,28 @@ function imageMime(file) {
   throw new Error(`Unsupported model texture type: ${file}`);
 }
 
+// The stage always hides YU7's interior. Omit those triangles and their private
+// textures from file:// builds while retaining every exterior mesh at full detail.
+function exteriorOnly(model) {
+  const meshes = model.meshes.filter(mesh => !mesh.name.startsWith('内饰'));
+  const materials = [], textures = [], images = [];
+  const remap = (list, item) => list.includes(item) ? list.indexOf(item) : list.push(item) - 1;
+  for (const mesh of meshes) mesh.material = remap(materials, model.materials[mesh.material]);
+  for (const mat of materials) {
+    for (const [slot, index] of Object.entries(mat.maps)) mat.maps[slot] = remap(textures, model.textures[index]);
+  }
+  textures.forEach((t, id) => {
+    t.id = id;
+    t.image = remap(images, model.images[t.image]);
+  });
+  const stats = {
+    ...model.stats, buckets: meshes.length, materials: materials.length, images: images.length, textureRefs: textures.length,
+    triangleCount: meshes.reduce((n, m) => n + m.triangleCount, 0),
+    vertexCount: meshes.reduce((n, m) => n + m.vertexCount, 0),
+  };
+  return { ...model, meta: { ...model.meta, visibleMeshes: meshes.length }, meshes, materials, textures, images, stats };
+}
+
 async function buildHtml() {
   await rm(tempDir, { recursive: true, force: true });
   const logger = createLogger('warn');
@@ -59,6 +83,16 @@ async function buildHtml() {
     publicDir: false,
     logLevel: 'warn',
     customLogger: logger,
+    plugins: [{
+      name: 'inline-postcards',
+      enforce: 'pre',
+      async load(id) {
+        const file = id.split('?')[0];
+        if (!file.startsWith(path.join(root, 'src', 'postcards') + path.sep) || !file.endsWith('.webp')) return;
+        const image = await sharp(file).webp({ quality: 65, effort: 5 }).toBuffer();
+        return `export default "data:image/webp;base64,${image.toString('base64')}"`;
+      },
+    }],
     build: {
       outDir: tempDir,
       emptyOutDir: true,
@@ -122,9 +156,12 @@ async function buildHtml() {
   if (geometry.length !== meta.bufferBytes) {
     throw new Error(`Model geometry is ${geometry.length} bytes, metadata expects ${meta.bufferBytes}`);
   }
-  const packed = packGeometry(meta, geometry);
-  const su7 = JSON.parse(await readFile(path.join(modelDir, 'su7-model.json'), 'utf8'));
-  const bundles = [packed, { meta: su7, gzip: await readFile(path.join(modelDir, su7.geometryFile)) }];
+  const bundles = [packGeometry(exteriorOnly(meta), geometry)];
+  for (const id of Object.keys(VEHICLES).filter(id => id !== 'yu7')) {
+    const model = JSON.parse(await readFile(path.join(modelDir, `${id}-model.json`), 'utf8'));
+    if (model.modelId !== id) throw new Error(`Wrong model for ${id}`);
+    bundles.push({ meta: model, gzip: await readFile(path.join(modelDir, model.geometryFile)) });
+  }
   const payloads = [];
   for (const { meta: model, gzip } of bundles) {
     const id = model.modelId ?? 'yu7';
@@ -151,7 +188,7 @@ async function buildHtml() {
 
   /* ── Final audit: nothing in the output may ask for a sibling file. ── */
   const markupOnly = html
-    .replace(/<script id="(?:yu7|su7)-model-(?:meta|geometry)"[\s\S]*?<\/script>/g, '')
+    .replace(/<script id="[a-z0-9]+-model-(?:meta|geometry)"[\s\S]*?<\/script>/g, '')
     // Attribution links are only followed by explicit user navigation.
     .replace(/<a href="https:\/\/(?:sketchfab\.com|creativecommons\.org)\/[^"]+" target="_blank"/g, '<a')
     .replace(/<script type="module">[\s\S]*?<\/script>/, '')
@@ -183,16 +220,16 @@ async function buildHtml() {
   await writeFile(outputFile, html);
   return {
     htmlBytes: Buffer.byteLength(html),
-    geometryBytes: geometry.length + su7.sourceBufferBytes,
-    geometryQuantizedBytes: packed.stats.rawBytes + su7.bufferBytes,
-    geometryGzipBytes: packed.stats.gzipBytes + bundles[1].gzip.length,
+    geometryBytes: bundles.reduce((n, b) => n + b.meta.sourceBufferBytes, 0),
+    geometryQuantizedBytes: bundles.reduce((n, b) => n + b.meta.bufferBytes, 0),
+    geometryGzipBytes: bundles.reduce((n, b) => n + b.gzip.length, 0),
     largestTagBytes,
     largestTagName,
     tagLimit,
     appJsBytes: Buffer.byteLength(appJs),
     cssBytes: Buffer.byteLength(css),
     fontCount: fontCache.size,
-    imageCount: packed.meta.images.length + su7.images.length,
+    imageCount: bundles.reduce((n, b) => n + b.meta.images.length, 0),
   };
 }
 

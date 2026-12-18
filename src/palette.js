@@ -99,9 +99,50 @@ export const SU7_PAINTS = [
   },
 ];
 
+// Xiaomi SkyNomad launch colours. Swatches sample the official colour chips.
+// The body colours are tuned for our snow scene and shared across the two SUVs.
+const skynomad = {
+  valley: {
+    id: 'valley', name: '蝴蝶谷蓝', en: 'Butterfly Valley Blue',
+    swatch: '#1e5980', body: '#206493', highlight: '#86bcdb', low: '#012e54', glow: '#8bd4ff',
+    copy: '像蓝蝶合拢翅膀时，留在山谷里的那一抹蓝。',
+  },
+  mountain: {
+    id: 'mountain', name: '远山青', en: 'Mountain Teal',
+    swatch: '#49656c', body: '#52777f', highlight: '#a8c8cc', low: '#1b333d', glow: '#abdedf',
+    copy: '山色融进薄雾，一路青黛，一路雪。',
+  },
+  ash: { ...PAINTS.find(p => p.id === 'ash'), swatch: '#36383d', body: '#383b41' },
+  khaki: {
+    id: 'khaki', name: '冷卡其', en: 'Cool Khaki',
+    swatch: '#b7b2a3', body: '#b5ae9c', highlight: '#eee9d8', low: '#716b5f', glow: '#eee2c6',
+    copy: '细沙般的浅卡其，映着冬日的清光。',
+  },
+  pearl: { ...PAINTS.find(p => p.id === 'pearl'), swatch: '#ced1d7' },
+  obsidian: {
+    id: 'obsidian', name: '曜石黑', en: 'Obsidian Black',
+    swatch: '#131519', body: '#111317', highlight: '#464c55', low: '#030306', glow: '#b3c6da',
+    copy: '夜色落在车身，沿着肩线映出一串星光。',
+  },
+  wine: {
+    id: 'wine', name: '酒红', en: 'Wine Red',
+    swatch: '#37151d', body: '#641c2c', highlight: '#ae687a', low: '#21060d', glow: '#ffa6b2',
+    copy: 'N90 Max 专属的深酒红，像冬夜里的一杯热红酒。',
+  },
+};
+const { valley, mountain, ash, khaki, pearl, obsidian, wine } = skynomad;
+export const N70_PAINTS = [{ ...valley, default: true }, mountain, ash, khaki, pearl, obsidian];
+export const N90_PAINTS = [
+  { ...mountain, default: true }, wine, ash, khaki, pearl, obsidian,
+  // Announced for the seven-seat N90 Max on July 30, absent from the December configurator.
+  { ...valley, launchOnly: true, copy: 'N90 Max 发布配色。蓝色的山谷里，雪正在落下。' },
+];
+
 export const VEHICLES = {
   yu7: { id: 'yu7', name: 'YU7', year: 2025, month: 6, paints: PAINTS },
   su7: { id: 'su7', name: 'SU7', year: 2024, month: 3, paints: SU7_PAINTS },
+  n70: { id: 'n70', name: 'N70 Max', year: 2026, month: 9, paints: N70_PAINTS, detail: '小米澎程 · 五座' },
+  n90: { id: 'n90', name: 'N90 Max', year: 2026, month: 9, paints: N90_PAINTS, detail: '小米澎程 · 七座' },
 };
 export function getVehicle(id) {
   return Object.hasOwn(VEHICLES, id) ? VEHICLES[id] : VEHICLES.yu7;

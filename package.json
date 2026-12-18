@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "YU7 / SU7 · 圣诞星愿夜 — an unofficial interactive Christmas 3D experience for Xiaomi owners.",
+  "description": "YU7 / SU7 / N70 Max / N90 Max · 圣诞星愿夜 — an unofficial interactive Christmas 3D experience for Xiaomi owners.",
   "scripts": {
     "film": "node tools/film/make.mjs",
     "film:batch": "node tools/film/make.mjs --batch",
@@ -26,6 +26,7 @@
     "extract:model": "node tools/extract-official-yu7.mjs extracted-official && node tools/prepare-model.mjs",
     "test:owner": "node --test tests/wishes.mjs && node tests/owner.mjs",
     "test:vehicles": "node tests/vehicles.mjs",
+    "test:skynomad": "node tests/skynomad.mjs",
     "test:date": "node tools/test-date-wheel.mjs"
   },
   "dependencies": {
@@ -33,6 +34,7 @@
   },
   "devDependencies": {
     "playwright-core": "^1.49.0",
+    "sharp": "^0.34.5",
     "vite": "^6.0.0"
   }
 }

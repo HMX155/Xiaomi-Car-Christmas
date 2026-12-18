@@ -1,15 +1,19 @@
 import * as THREE from 'three';
+import { getVehicle } from './palette.js';
 
 // The YU7 showroom paint includes baked lighting. SU7 relies on direct and
 // reflected light, so a more diffuse base keeps the panels the same hue.
+const skynomadFinish = { metalness: .53, roughness: .31, clearcoat: .9, clearcoatRoughness: .12, envMapIntensity: 1.42 };
 const PAINT_FINISH = {
+  n70: skynomadFinish,
+  n90: skynomadFinish,
   yu7: { metalness: 0.82, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.055, envMapIntensity: 2.25 },
   su7: { metalness: 0.36, roughness: 0.345, clearcoat: 0.84, clearcoatRoughness: 0.14, envMapIntensity: 1.23 },
 };
 
-/** Both cars use the same local mesh format, with one payload per model. */
+/** All cars use the same local mesh format, with one payload per model. */
 export async function loadCarModel({ modelId = 'yu7', signal, baseUrl = '/model/', onProgress = () => {}, maxAnisotropy = 8 } = {}) {
-  const waking = `正在唤醒 ${modelId.toUpperCase()}`;
+  const waking = `正在唤醒 ${getVehicle(modelId).name}`;
   const base = baseUrl.endsWith('/') ? baseUrl : baseUrl + '/';
   onProgress(0.02, waking);
   // The single-file build embeds the metadata as JSON and the geometry as a
@@ -205,7 +209,8 @@ export async function loadCarModel({ modelId = 'yu7', signal, baseUrl = '/model/
   onProgress(1, '圣诞夜已就绪');
 
   return {
-    modelId, root, group, meshes, geometries, materials, paintMaterials, darkGlass, lights,
+    modelId, isSkyNomad: modelId === 'n70' || modelId === 'n90',
+    root, group, meshes, geometries, materials, paintMaterials, darkGlass, lights,
     meta, textures: refs, baseImages, bounds: { center: center.toArray(), size: box.getSize(new THREE.Vector3()).toArray() },
     dispose() {
       geometries.forEach((g) => g.dispose());

@@ -9,7 +9,7 @@ export function cover(az, portrait = false) {
   poster.height = h * f;
   const c = poster.getContext('2d', { alpha: false });
   c.scale(f, f);
-  const radius = 8.07,
+  const radius = s.model.isSkyNomad ? 8.55 : 8.07,
     e = 0.098,
     look = 1.207,
     sn = Math.sin(az),

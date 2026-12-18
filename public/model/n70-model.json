@@ -1,0 +1,3679 @@
+{
+  "modelId": "n70",
+  "meta": {
+    "title": "Xiaomi SkyNomad N70 Max",
+    "source": "https://www.xiaomiev.com/configurator/select?goodsId=900020768&itemId=500042036&ssuId=600147044&type=3d",
+    "group": "kunlun_n70",
+    "extractedAt": "2026-12-18T09:27:53.359Z",
+    "modelVersion": "26.0.14",
+    "note": "Extracted from the public Xiaomi EV configurator for this non-commercial fan concept. All vehicle design rights belong to Xiaomi.",
+    "visibleMeshes": 153,
+    "hiddenMeshes": 88,
+    "seats": 5,
+    "rim": "21 英寸光辐"
+  },
+  "lights": {
+    "front": [
+      -2.29,
+      0.95,
+      0.68
+    ],
+    "rear": [
+      2.39,
+      1.025,
+      0.73
+    ]
+  },
+  "bounds": {
+    "min": [
+      -2.4958534240722656,
+      0.005291450500488293,
+      -1.1218948364257812
+    ],
+    "max": [
+      2.4958534240722656,
+      1.796619176864624,
+      1.1218948364257812
+    ]
+  },
+  "materials": [
+    {
+      "name": "车顶-黑色",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#242b35",
+      "metalness": 0.62,
+      "roughness": 0.24,
+      "clearcoat": 0.66,
+      "clearcoatRoughness": 0.135,
+      "ior": 1.46,
+      "reflectivity": 0.46,
+      "specularIntensity": 0.9,
+      "specularColor": "#ceecff",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 1,
+      "aoMapIntensity": 1,
+      "lightMapIntensity": 1,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {}
+    },
+    {
+      "name": "前-玻璃-深黑色 1",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#242b35",
+      "metalness": 0.62,
+      "roughness": 0.24,
+      "clearcoat": 0.66,
+      "clearcoatRoughness": 0.135,
+      "ior": 1.46,
+      "reflectivity": 0.46,
+      "specularIntensity": 0.9,
+      "specularColor": "#ceecff",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 0.7,
+      "aoMapIntensity": 1,
+      "lightMapIntensity": 1,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {}
+    },
+    {
+      "name": "后侧面-玻璃-深黑色",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#242b35",
+      "metalness": 0.62,
+      "roughness": 0.24,
+      "clearcoat": 0.66,
+      "clearcoatRoughness": 0.135,
+      "ior": 1.46,
+      "reflectivity": 0.46,
+      "specularIntensity": 0.9,
+      "specularColor": "#ceecff",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 0.7,
+      "aoMapIntensity": 1,
+      "lightMapIntensity": 1,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {}
+    },
+    {
+      "name": "车灯玻璃-前-浅黑色",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#333338",
+      "metalness": 0.24,
+      "roughness": 0.17,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0,
+      "ior": 1,
+      "reflectivity": 0,
+      "specularIntensity": 1,
+      "specularColor": "#000000",
+      "opacity": 0.32,
+      "transparent": true,
+      "alphaTest": 0,
+      "depthWrite": false,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 8,
+      "aoMapIntensity": 1,
+      "lightMapIntensity": 1,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 1.87,
+      "maps": {}
+    },
+    {
+      "name": "车尾标-1-小米 亮白色",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#6a6c71",
+      "metalness": 0.5,
+      "roughness": 0.38,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1,
+      "reflectivity": 0,
+      "specularIntensity": 1,
+      "specularColor": "#bababa",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 5.61,
+      "aoMapIntensity": 0.99,
+      "lightMapIntensity": 0.8,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "aoMap": 0,
+        "lightMap": 1,
+        "specularColorMap": 1
+      }
+    },
+    {
+      "name": "前后车灯",
+      "type": "MeshBasicMaterial",
+      "isPaint": false,
+      "color": "#ffffff",
+      "reflectivity": 1,
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "aoMapIntensity": 1,
+      "lightMapIntensity": 1,
+      "maps": {
+        "map": 2
+      }
+    },
+    {
+      "name": "车灯塑料-磨砂黑",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#404040",
+      "metalness": 0.8,
+      "roughness": 0.42,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.46,
+      "reflectivity": 0.46747967479674796,
+      "specularIntensity": 1,
+      "specularColor": "#ffffff",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 1,
+      "aoMapIntensity": 0.8,
+      "lightMapIntensity": 1,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "aoMap": 3
+      }
+    },
+    {
+      "name": "车灯塑料-镀铬-1",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#ababab",
+      "metalness": 1,
+      "roughness": 0.28,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1,
+      "reflectivity": 0,
+      "specularIntensity": 1,
+      "specularColor": "#ffffff",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 2,
+      "aoMapIntensity": 0.78,
+      "lightMapIntensity": 1,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "aoMap": 3
+      }
+    },
+    {
+      "name": "塑料-亮黑 2",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#333438",
+      "metalness": 0.61,
+      "roughness": 0.32,
+      "clearcoat": 0.3,
+      "clearcoatRoughness": 0,
+      "ior": 1.9411764705882355,
+      "reflectivity": 0.8000000000000002,
+      "specularIntensity": 1,
+      "specularColor": "#ffffff",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 2,
+      "aoMapIntensity": 0.95,
+      "lightMapIntensity": 0.8,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "aoMap": 4,
+        "lightMap": 5,
+        "specularColorMap": 5
+      }
+    },
+    {
+      "name": "车灯塑料-镀铬-2",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#4c4e52",
+      "metalness": 0.85,
+      "roughness": 0.28,
+      "clearcoat": 0.3,
+      "clearcoatRoughness": 0.07,
+      "ior": 1,
+      "reflectivity": 0,
+      "specularIntensity": 1,
+      "specularColor": "#ffffff",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 3.26,
+      "aoMapIntensity": 0.78,
+      "lightMapIntensity": 1,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "aoMap": 3
+      }
+    },
+    {
+      "name": "车灯玻璃-后-浅黑色",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#2e2e35",
+      "metalness": 0.24,
+      "roughness": 0.17,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0,
+      "ior": 1,
+      "reflectivity": 0,
+      "specularIntensity": 1,
+      "specularColor": "#000000",
+      "opacity": 0.27,
+      "transparent": true,
+      "alphaTest": 0,
+      "depthWrite": false,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 1.5,
+      "aoMapIntensity": 1,
+      "lightMapIntensity": 1,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 1.87,
+      "maps": {}
+    },
+    {
+      "name": "锁扣-银色",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#dde1e5",
+      "metalness": 0.53,
+      "roughness": 0.46,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0,
+      "ior": 2.33,
+      "reflectivity": 0.9984984984984985,
+      "specularIntensity": 0.5,
+      "specularColor": "#f2f6f9",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 9.83,
+      "aoMapIntensity": 0.99,
+      "lightMapIntensity": 0,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "lightMap": 6,
+        "specularColorMap": 6
+      }
+    },
+    {
+      "name": "刹车盘",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#9b9da1",
+      "metalness": 0.11,
+      "roughness": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1,
+      "reflectivity": 0,
+      "specularIntensity": 0,
+      "specularColor": "#ffffff",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 34.33,
+      "aoMapIntensity": 0.9,
+      "lightMapIntensity": 1,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "map": 7,
+        "aoMap": 8
+      }
+    },
+    {
+      "name": "刹车配件",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#757575",
+      "metalness": 0.44,
+      "roughness": 0.71,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.31,
+      "ior": 2.33,
+      "reflectivity": 0.9984984984984985,
+      "specularIntensity": 0.98,
+      "specularColor": "#eff0ff",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 1.24,
+      "aoMapIntensity": 0.2,
+      "lightMapIntensity": 20.17,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {}
+    },
+    {
+      "name": "卡钳-白色",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#94959e",
+      "metalness": 0.61,
+      "roughness": 0.42,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.51,
+      "ior": 2.33,
+      "reflectivity": 0.9984984984984985,
+      "specularIntensity": 20,
+      "specularColor": "#eff0ff",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 0,
+      "aoMapIntensity": 0.99,
+      "lightMapIntensity": 0.8,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "aoMap": 9,
+        "lightMap": 6,
+        "specularColorMap": 6
+      }
+    },
+    {
+      "name": "塑料-磨砂黑 2",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#434346",
+      "metalness": 0.51,
+      "roughness": 0.71,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.46,
+      "reflectivity": 0.46747967479674796,
+      "specularIntensity": 0,
+      "specularColor": "#ffffff",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 0.6,
+      "aoMapIntensity": 0.99,
+      "lightMapIntensity": 1,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "aoMap": 10
+      }
+    },
+    {
+      "name": "车牌",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#ffffff",
+      "metalness": 0.32,
+      "roughness": 0.37,
+      "clearcoat": 0.3,
+      "clearcoatRoughness": 1,
+      "ior": 1.9411764705882355,
+      "reflectivity": 0.8000000000000002,
+      "specularIntensity": 1,
+      "specularColor": "#ffffff",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 5.61,
+      "aoMapIntensity": 0.99,
+      "lightMapIntensity": 1,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "map": 2
+      }
+    },
+    {
+      "name": "Logo底板-银色",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#888889",
+      "metalness": 0.8,
+      "roughness": 0.37,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.25,
+      "ior": 2.33,
+      "reflectivity": 0.9984984984984985,
+      "specularIntensity": 20,
+      "specularColor": "#eff0ff",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 12,
+      "aoMapIntensity": 0.99,
+      "lightMapIntensity": 0.8,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "aoMap": 0,
+        "lightMap": 11,
+        "specularColorMap": 11
+      }
+    },
+    {
+      "name": "塑料-磨砂黑 1",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#383838",
+      "metalness": 1,
+      "roughness": 0.94,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.46,
+      "reflectivity": 0.46747967479674796,
+      "specularIntensity": 1,
+      "specularColor": "#ffffff",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 1,
+      "aoMapIntensity": 1,
+      "lightMapIntensity": 1,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "aoMap": 10
+      }
+    },
+    {
+      "name": "Logo-字体-黑色",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#35383b",
+      "metalness": 0.61,
+      "roughness": 0.26,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0,
+      "ior": 1.9411764705882355,
+      "reflectivity": 0.8000000000000002,
+      "specularIntensity": 0,
+      "specularColor": "#ffffff",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 12,
+      "aoMapIntensity": 1,
+      "lightMapIntensity": 0.8,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "aoMap": 0,
+        "lightMap": 12,
+        "specularColorMap": 12
+      }
+    },
+    {
+      "name": "塑料-磨砂灰 1",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#6e7277",
+      "metalness": 0.48,
+      "roughness": 0.65,
+      "clearcoat": 0,
+      "clearcoatRoughness": 1,
+      "ior": 1.46,
+      "reflectivity": 0.46747967479674796,
+      "specularIntensity": 1,
+      "specularColor": "#ffffff",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 6.45,
+      "aoMapIntensity": 0.5,
+      "lightMapIntensity": 50,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "aoMap": 10
+      }
+    },
+    {
+      "name": "车窗饰条-银色",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#9a9ca2",
+      "metalness": 0.7,
+      "roughness": 0.21,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.03,
+      "ior": 1,
+      "reflectivity": 0,
+      "specularIntensity": 0.3,
+      "specularColor": "#d3d5d9",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 3,
+      "aoMapIntensity": 0.98,
+      "lightMapIntensity": 100,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "aoMap": 4
+      }
+    },
+    {
+      "name": "塑料-亮黑 1",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#767676",
+      "metalness": 0.85,
+      "roughness": 0.37,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.04,
+      "ior": 1.9411764705882355,
+      "reflectivity": 0.8000000000000002,
+      "specularIntensity": 0,
+      "specularColor": "#969798",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 8,
+      "aoMapIntensity": 0.95,
+      "lightMapIntensity": 0.8,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "aoMap": 4,
+        "lightMap": 6,
+        "specularColorMap": 6
+      }
+    },
+    {
+      "name": "翼子板侧摄像头盖板-银色",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#aeb1b7",
+      "metalness": 0.52,
+      "roughness": 0.28,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1,
+      "reflectivity": 0,
+      "specularIntensity": 11.8,
+      "specularColor": "#ffffff",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 2,
+      "aoMapIntensity": 0.78,
+      "lightMapIntensity": 100.16,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "aoMap": 13
+      }
+    },
+    {
+      "name": "车身色",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": true,
+      "color": "#a7bbc4",
+      "metalness": 0.7,
+      "roughness": 0.26,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0,
+      "ior": 1.49,
+      "reflectivity": 0.49,
+      "specularIntensity": 2,
+      "specularColor": "#ffffff",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 22,
+      "aoMapIntensity": 0.63,
+      "lightMapIntensity": 0.8,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "aoMap": 13,
+        "lightMap": 6,
+        "specularColorMap": 6
+      }
+    },
+    {
+      "name": "车身色",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": true,
+      "color": "#a7bbc4",
+      "metalness": 0.7,
+      "roughness": 0.26,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0,
+      "ior": 1.49,
+      "reflectivity": 0.49,
+      "specularIntensity": 2,
+      "specularColor": "#ffffff",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 22,
+      "aoMapIntensity": 0.63,
+      "lightMapIntensity": 0.8,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "aoMap": 13,
+        "lightMap": 6,
+        "specularColorMap": 6
+      }
+    },
+    {
+      "name": "塑料-磨砂黑 3",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#373839",
+      "metalness": 0.8,
+      "roughness": 0.3,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0,
+      "ior": 1,
+      "reflectivity": 0,
+      "specularIntensity": 0,
+      "specularColor": "#ffffff",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 10,
+      "aoMapIntensity": 0.8,
+      "lightMapIntensity": 73.12,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "aoMap": 10
+      }
+    },
+    {
+      "name": "车灯塑料-亮黑",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#656565",
+      "metalness": 0.85,
+      "roughness": 0.57,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.04,
+      "ior": 1.9411764705882355,
+      "reflectivity": 0.8000000000000002,
+      "specularIntensity": 1,
+      "specularColor": "#969798",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 3,
+      "aoMapIntensity": 0.95,
+      "lightMapIntensity": 1,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "aoMap": 3
+      }
+    },
+    {
+      "name": "后-加热丝",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#4b261c",
+      "metalness": 0,
+      "roughness": 0.28,
+      "clearcoat": 1,
+      "clearcoatRoughness": 1,
+      "ior": 1.6000000000000003,
+      "reflectivity": 0.5769230769230771,
+      "specularIntensity": 0,
+      "specularColor": "#f3f5fd",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 1,
+      "aoMapIntensity": 1.5,
+      "lightMapIntensity": 0,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {}
+    },
+    {
+      "name": "后-玻璃",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#242b35",
+      "metalness": 0.62,
+      "roughness": 0.24,
+      "clearcoat": 0.66,
+      "clearcoatRoughness": 0.135,
+      "ior": 1.46,
+      "reflectivity": 0.46,
+      "specularIntensity": 0.9,
+      "specularColor": "#ceecff",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 1,
+      "aoMapIntensity": 1,
+      "lightMapIntensity": 1,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {}
+    },
+    {
+      "name": "车尾标-2-小米 红色",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#cc1a1d",
+      "metalness": 0.65,
+      "roughness": 0.1,
+      "clearcoat": 0.3,
+      "clearcoatRoughness": 0,
+      "ior": 1,
+      "reflectivity": 0,
+      "specularIntensity": 0,
+      "specularColor": "#ffffff",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 1.38,
+      "aoMapIntensity": 0.88,
+      "lightMapIntensity": 1,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "aoMap": 0
+      }
+    },
+    {
+      "name": "车尾标-3-小米 磨砂白色",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#6a6c71",
+      "metalness": 0.5,
+      "roughness": 0.38,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1,
+      "reflectivity": 0,
+      "specularIntensity": 1,
+      "specularColor": "#bababa",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 5.61,
+      "aoMapIntensity": 0.99,
+      "lightMapIntensity": 0.8,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "aoMap": 0,
+        "lightMap": 1,
+        "specularColorMap": 1
+      }
+    },
+    {
+      "name": "塑料-亮黑 3",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#767676",
+      "metalness": 0.88,
+      "roughness": 0.1,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.04,
+      "ior": 1.9411764705882355,
+      "reflectivity": 0.8000000000000002,
+      "specularIntensity": 0,
+      "specularColor": "#969798",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 8,
+      "aoMapIntensity": 0.95,
+      "lightMapIntensity": 0.8,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "aoMap": 4,
+        "lightMap": 5,
+        "specularColorMap": 5
+      }
+    },
+    {
+      "name": "前侧面-玻璃-深黑色 1",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#242b35",
+      "metalness": 0.62,
+      "roughness": 0.24,
+      "clearcoat": 0.66,
+      "clearcoatRoughness": 0.135,
+      "ior": 1.46,
+      "reflectivity": 0.46,
+      "specularIntensity": 0.9,
+      "specularColor": "#ceecff",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 0.7,
+      "aoMapIntensity": 1,
+      "lightMapIntensity": 1,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {}
+    },
+    {
+      "name": "后视镜",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#404040",
+      "metalness": 0.93,
+      "roughness": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.4999999999999998,
+      "reflectivity": 0.49999999999999983,
+      "specularIntensity": 1,
+      "specularColor": "#ffffff",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 1.3,
+      "aoMapIntensity": 0.99,
+      "lightMapIntensity": 1,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {}
+    },
+    {
+      "name": "塑料-亮黑 4",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#71737a",
+      "metalness": 0.82,
+      "roughness": 0.16,
+      "clearcoat": 1,
+      "clearcoatRoughness": 1,
+      "ior": 1.9411764705882355,
+      "reflectivity": 0.8000000000000002,
+      "specularIntensity": 12.81,
+      "specularColor": "#969798",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 2,
+      "aoMapIntensity": 0.95,
+      "lightMapIntensity": 0.8,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "aoMap": 4,
+        "lightMap": 5,
+        "specularColorMap": 5
+      }
+    },
+    {
+      "name": "车后视镜-黑色",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#404040",
+      "metalness": 0.89,
+      "roughness": 0.31,
+      "clearcoat": 0.3,
+      "clearcoatRoughness": 0,
+      "ior": 1.9411764705882355,
+      "reflectivity": 0.8000000000000002,
+      "specularIntensity": 1,
+      "specularColor": "#ffffff",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 1.5,
+      "aoMapIntensity": 1.35,
+      "lightMapIntensity": 1,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "aoMap": 13
+      }
+    },
+    {
+      "name": "轮辋 背部边缘",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#3c3f44",
+      "metalness": 0.52,
+      "roughness": 0.41,
+      "clearcoat": 1,
+      "clearcoatRoughness": 1,
+      "ior": 2.33,
+      "reflectivity": 0.9984984984984985,
+      "specularIntensity": 10,
+      "specularColor": "#5c5c65",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 0,
+      "aoMapIntensity": 0.99,
+      "lightMapIntensity": 0.8,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "lightMap": 14,
+        "specularColorMap": 14
+      }
+    },
+    {
+      "name": "轮辋装饰-21寸. 豪华多辐 ACAL25",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#d8dbe0",
+      "metalness": 0.67,
+      "roughness": 0.28,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0,
+      "ior": 1.6000000000000003,
+      "reflectivity": 0.5769230769230771,
+      "specularIntensity": 12.17,
+      "specularColor": "#f3f5fd",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 1,
+      "aoMapIntensity": 0.74,
+      "lightMapIntensity": 0.8,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "aoMap": 15,
+        "lightMap": 16,
+        "specularColorMap": 16
+      }
+    },
+    {
+      "name": "轮辋-21寸. 豪华多辐 ACAL25",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#44464b",
+      "metalness": 0.6,
+      "roughness": 0.38,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0,
+      "ior": 1.6000000000000003,
+      "reflectivity": 0.5769230769230771,
+      "specularIntensity": 0,
+      "specularColor": "#7c7988",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 1.8,
+      "aoMapIntensity": 0.99,
+      "lightMapIntensity": 0,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "aoMap": 15,
+        "lightMap": 6,
+        "specularColorMap": 6
+      }
+    },
+    {
+      "name": "轮毂螺丝 黑色",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#323232",
+      "metalness": 0.96,
+      "roughness": 0.31,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.65,
+      "ior": 1.6000000000000003,
+      "reflectivity": 0.5769230769230771,
+      "specularIntensity": 60,
+      "specularColor": "#848484",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 0,
+      "aoMapIntensity": 2,
+      "lightMapIntensity": 0,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "lightMap": 6,
+        "specularColorMap": 6
+      }
+    },
+    {
+      "name": "轮毂玻璃盖",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#262626",
+      "metalness": 0.3,
+      "roughness": 0.05,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0,
+      "ior": 1,
+      "reflectivity": 0,
+      "specularIntensity": 1,
+      "specularColor": "#000000",
+      "opacity": 0.5,
+      "transparent": true,
+      "alphaTest": 0,
+      "depthWrite": false,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 3.3,
+      "aoMapIntensity": 1,
+      "lightMapIntensity": 0.8,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 1.87,
+      "maps": {
+        "lightMap": 5,
+        "specularColorMap": 5
+      }
+    },
+    {
+      "name": "轮胎 前轮",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#403f44",
+      "metalness": 0.03,
+      "roughness": 0.72,
+      "clearcoat": 0,
+      "clearcoatRoughness": 1,
+      "ior": 1,
+      "reflectivity": 0,
+      "specularIntensity": 0,
+      "specularColor": "#535556",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 0.8,
+      "aoMapIntensity": 0.58,
+      "lightMapIntensity": 42.7,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "map": 17,
+        "aoMap": 18
+      }
+    },
+    {
+      "name": "轮胎 后轮",
+      "type": "MeshPhysicalMaterial",
+      "isPaint": false,
+      "color": "#403f44",
+      "metalness": 0.03,
+      "roughness": 0.72,
+      "clearcoat": 0,
+      "clearcoatRoughness": 1,
+      "ior": 1,
+      "reflectivity": 0,
+      "specularIntensity": 0,
+      "specularColor": "#535556",
+      "opacity": 1,
+      "transparent": false,
+      "alphaTest": 0,
+      "depthWrite": true,
+      "side": 0,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "envMapIntensity": 0.8,
+      "aoMapIntensity": 0.58,
+      "lightMapIntensity": 42.7,
+      "normalScale": [
+        1,
+        1
+      ],
+      "transmission": 0,
+      "thickness": 0,
+      "attenuationColor": "#ffffff",
+      "attenuationDistance": null,
+      "sheen": 0,
+      "sheenColor": "#000000",
+      "sheenRoughness": 1,
+      "iridescence": 0,
+      "iridescenceIOR": 1.3,
+      "anisotropy": 0,
+      "maps": {
+        "map": 17,
+        "aoMap": 18
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "车顶-黑色",
+      "material": 0,
+      "vertexCount": 1240,
+      "indexCount": 7416,
+      "triangleCount": 2472,
+      "sourceMeshes": 1,
+      "bounds": {
+        "min": [
+          -0.337685227394104,
+          1.6898010969161987,
+          -0.6599721312522888
+        ],
+        "max": [
+          1.7309678792953491,
+          1.796619176864624,
+          0.6599759459495544
+        ]
+      },
+      "packed": {
+        "vertexOffset": 0,
+        "indexOffset": 0,
+        "uvMin": [
+          0,
+          0.7906922101974487
+        ],
+        "uvMax": [
+          1,
+          1.000000238418579
+        ]
+      }
+    },
+    {
+      "name": "前-玻璃-深黑色 1",
+      "material": 1,
+      "vertexCount": 630,
+      "indexCount": 3768,
+      "triangleCount": 1256,
+      "sourceMeshes": 1,
+      "bounds": {
+        "min": [
+          -1.2631334066390991,
+          1.1496955156326294,
+          -0.8264923095703125
+        ],
+        "max": [
+          -0.43892377614974976,
+          1.6776618957519531,
+          0.8264923095703125
+        ]
+      },
+      "packed": {
+        "vertexOffset": 1240,
+        "indexOffset": 7416,
+        "uvMin": [
+          0,
+          0.28539925813674927
+        ],
+        "uvMax": [
+          1,
+          0.9999945163726807
+        ]
+      }
+    },
+    {
+      "name": "后侧面-玻璃-深黑色",
+      "material": 2,
+      "vertexCount": 1096,
+      "indexCount": 5712,
+      "triangleCount": 1904,
+      "sourceMeshes": 3,
+      "bounds": {
+        "min": [
+          0.27411335706710815,
+          1.2244940996170044,
+          -0.8641128540039062
+        ],
+        "max": [
+          1.6114119291305542,
+          1.6826903820037842,
+          0.8641112446784973
+        ]
+      },
+      "packed": {
+        "vertexOffset": 1870,
+        "indexOffset": 11184,
+        "uvMin": [
+          0,
+          0
+        ],
+        "uvMax": [
+          1,
+          1.0000016689300537
+        ]
+      }
+    },
+    {
+      "name": "车灯玻璃-前-浅黑色",
+      "material": 3,
+      "vertexCount": 508,
+      "indexCount": 2568,
+      "triangleCount": 856,
+      "sourceMeshes": 1,
+      "bounds": {
+        "min": [
+          -2.360541820526123,
+          0.8633302450180054,
+          -0.8924331665039062
+        ],
+        "max": [
+          -2.0097782611846924,
+          1.0442817211151123,
+          0.8924331665039062
+        ]
+      },
+      "packed": {
+        "vertexOffset": 2966,
+        "indexOffset": 16896,
+        "uvMin": [
+          0,
+          0.3251776695251465
+        ],
+        "uvMax": [
+          1,
+          0.9999926686286926
+        ]
+      }
+    },
+    {
+      "name": "车尾标-1-小米 亮白色",
+      "material": 4,
+      "vertexCount": 3576,
+      "indexCount": 19158,
+      "triangleCount": 6386,
+      "sourceMeshes": 3,
+      "bounds": {
+        "min": [
+          -2.42191481590271,
+          0.9264293313026428,
+          -0.29078492522239685
+        ],
+        "max": [
+          2.4860219955444336,
+          1.0475436449050903,
+          0.2907847464084625
+        ]
+      },
+      "packed": {
+        "vertexOffset": 3474,
+        "indexOffset": 19464,
+        "uvMin": [
+          0.020253118127584457,
+          0.13143140077590942
+        ],
+        "uvMax": [
+          0.8679395914077759,
+          0.9951171875
+        ]
+      }
+    },
+    {
+      "name": "前后车灯",
+      "material": 5,
+      "vertexCount": 6187,
+      "indexCount": 20925,
+      "triangleCount": 6975,
+      "sourceMeshes": 3,
+      "bounds": {
+        "min": [
+          -2.349003791809082,
+          0.39850914478302,
+          -0.8756099939346313
+        ],
+        "max": [
+          2.481151580810547,
+          1.6526587009429932,
+          0.8756107091903687
+        ]
+      },
+      "packed": {
+        "vertexOffset": 7050,
+        "indexOffset": 38622,
+        "uvMin": [
+          0.0022931694984436035,
+          0.4633519649505615
+        ],
+        "uvMax": [
+          0.9854463338851929,
+          0.9866331815719604
+        ]
+      }
+    },
+    {
+      "name": "车灯塑料-磨砂黑",
+      "material": 6,
+      "vertexCount": 10076,
+      "indexCount": 35346,
+      "triangleCount": 11782,
+      "sourceMeshes": 2,
+      "bounds": {
+        "min": [
+          -2.358181953430176,
+          0.8480657935142517,
+          -0.8959652185440063
+        ],
+        "max": [
+          2.364438772201538,
+          1.183085560798645,
+          0.8959659337997437
+        ]
+      },
+      "packed": {
+        "vertexOffset": 13237,
+        "indexOffset": 59547,
+        "uvMin": [
+          0.0048828125,
+          0.0048828125
+        ],
+        "uvMax": [
+          0.9943163990974426,
+          0.9951171875
+        ]
+      }
+    },
+    {
+      "name": "车灯塑料-镀铬-1",
+      "material": 7,
+      "vertexCount": 1186,
+      "indexCount": 3876,
+      "triangleCount": 1292,
+      "sourceMeshes": 2,
+      "bounds": {
+        "min": [
+          -2.3492631912231445,
+          0.8797429800033569,
+          -0.8781048059463501
+        ],
+        "max": [
+          2.483220338821411,
+          1.0353057384490967,
+          0.8781055212020874
+        ]
+      },
+      "packed": {
+        "vertexOffset": 23313,
+        "indexOffset": 94893,
+        "uvMin": [
+          0.0651044026017189,
+          0.018520712852478027
+        ],
+        "uvMax": [
+          0.9865489602088928,
+          0.9951171875
+        ]
+      }
+    },
+    {
+      "name": "塑料-亮黑 2",
+      "material": 8,
+      "vertexCount": 5210,
+      "indexCount": 22644,
+      "triangleCount": 7548,
+      "sourceMeshes": 4,
+      "bounds": {
+        "min": [
+          -1.3477853536605835,
+          1.0847581624984741,
+          -0.8672561645507812
+        ],
+        "max": [
+          1.7300046682357788,
+          1.7953853607177734,
+          0.8672571778297424
+        ]
+      },
+      "packed": {
+        "vertexOffset": 24499,
+        "indexOffset": 98769,
+        "uvMin": [
+          0.014533445239067078,
+          0.010336577892303467
+        ],
+        "uvMax": [
+          0.8749682307243347,
+          0.8285394906997681
+        ]
+      }
+    },
+    {
+      "name": "车灯塑料-镀铬-2",
+      "material": 9,
+      "vertexCount": 572,
+      "indexCount": 2304,
+      "triangleCount": 768,
+      "sourceMeshes": 1,
+      "bounds": {
+        "min": [
+          2.329838275909424,
+          0.9272528886795044,
+          -0.7557449340820312
+        ],
+        "max": [
+          2.3543782234191895,
+          1.1201359033584595,
+          0.7557449340820312
+        ]
+      },
+      "packed": {
+        "vertexOffset": 29709,
+        "indexOffset": 121413,
+        "uvMin": [
+          0.3059907555580139,
+          0.046409428119659424
+        ],
+        "uvMax": [
+          0.9946019053459167,
+          0.9951171875
+        ]
+      }
+    },
+    {
+      "name": "车灯玻璃-后-浅黑色",
+      "material": 10,
+      "vertexCount": 1524,
+      "indexCount": 8253,
+      "triangleCount": 2751,
+      "sourceMeshes": 2,
+      "bounds": {
+        "min": [
+          2.2996411323547363,
+          0.8783942461013794,
+          -0.8154678344726562
+        ],
+        "max": [
+          2.493849277496338,
+          1.1733092069625854,
+          0.815460205078125
+        ]
+      },
+      "packed": {
+        "vertexOffset": 30281,
+        "indexOffset": 123717,
+        "uvMin": [
+          0,
+          0
+        ],
+        "uvMax": [
+          0.4316472113132477,
+          1
+        ]
+      }
+    },
+    {
+      "name": "锁扣-银色",
+      "material": 11,
+      "vertexCount": 2560,
+      "indexCount": 14808,
+      "triangleCount": 4936,
+      "sourceMeshes": 1,
+      "bounds": {
+        "min": [
+          0.06403028964996338,
+          0.8721152544021606,
+          -0.8760223388671875
+        ],
+        "max": [
+          1.186370849609375,
+          1.006616473197937,
+          0.8760223388671875
+        ]
+      },
+      "packed": {
+        "vertexOffset": 31805,
+        "indexOffset": 131970,
+        "uvMin": [
+          0,
+          0
+        ],
+        "uvMax": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "刹车盘",
+      "material": 12,
+      "vertexCount": 2308,
+      "indexCount": 6888,
+      "triangleCount": 2296,
+      "sourceMeshes": 2,
+      "bounds": {
+        "min": [
+          -1.7155627012252808,
+          0.20343922078609467,
+          -0.9034786224365234
+        ],
+        "max": [
+          1.6005488634109497,
+          0.5725545287132263,
+          0.9034786224365234
+        ]
+      },
+      "packed": {
+        "vertexOffset": 34365,
+        "indexOffset": 146778,
+        "uvMin": [
+          0.005741218104958534,
+          0.009505510330200195
+        ],
+        "uvMax": [
+          0.9908568859100342,
+          0.9881423711776733
+        ]
+      }
+    },
+    {
+      "name": "刹车配件",
+      "material": 13,
+      "vertexCount": 1980,
+      "indexCount": 10248,
+      "triangleCount": 3416,
+      "sourceMeshes": 2,
+      "bounds": {
+        "min": [
+          -1.687013864517212,
+          0.1929335594177246,
+          -0.8742828369140625
+        ],
+        "max": [
+          1.598997712135315,
+          0.5882672071456909,
+          0.8742828369140625
+        ]
+      },
+      "packed": {
+        "vertexOffset": 36673,
+        "indexOffset": 153666,
+        "uvMin": [
+          0.8599655032157898,
+          0.07594770193099976
+        ],
+        "uvMax": [
+          0.943732500076294,
+          0.10948773473501205
+        ]
+      }
+    },
+    {
+      "name": "卡钳-白色",
+      "material": 14,
+      "vertexCount": 28484,
+      "indexCount": 100848,
+      "triangleCount": 33616,
+      "sourceMeshes": 2,
+      "bounds": {
+        "min": [
+          -1.7495530843734741,
+          0.3045344352722168,
+          -0.9388046264648438
+        ],
+        "max": [
+          1.6344250440597534,
+          0.5476753115653992,
+          0.9388046264648438
+        ]
+      },
+      "packed": {
+        "vertexOffset": 38653,
+        "indexOffset": 163914,
+        "uvMin": [
+          0.0019456492736935616,
+          0.0051323771476745605
+        ],
+        "uvMax": [
+          0.9959503412246704,
+          0.994543194770813
+        ]
+      }
+    },
+    {
+      "name": "塑料-磨砂黑 2",
+      "material": 15,
+      "vertexCount": 3095,
+      "indexCount": 15798,
+      "triangleCount": 5266,
+      "sourceMeshes": 9,
+      "bounds": {
+        "min": [
+          -2.493116855621338,
+          0.303463339805603,
+          -0.9644241333007812
+        ],
+        "max": [
+          -1.916301965713501,
+          0.7196954488754272,
+          0.9644241333007812
+        ]
+      },
+      "packed": {
+        "vertexOffset": 67137,
+        "indexOffset": 264762,
+        "uvMin": [
+          0.012493455782532692,
+          0.1110430359840393
+        ],
+        "uvMax": [
+          0.8560381531715393,
+          0.9839442372322083
+        ]
+      }
+    },
+    {
+      "name": "车牌",
+      "material": 16,
+      "vertexCount": 844,
+      "indexCount": 1914,
+      "triangleCount": 638,
+      "sourceMeshes": 5,
+      "bounds": {
+        "min": [
+          -2.49238920211792,
+          0.5235974192619324,
+          -1.0776138305664062
+        ],
+        "max": [
+          2.4426941871643066,
+          1.3744261264801025,
+          1.1095235347747803
+        ]
+      },
+      "packed": {
+        "vertexOffset": 70232,
+        "indexOffset": 280560,
+        "uvMin": [
+          0.01139109954237938,
+          0.14981937408447266
+        ],
+        "uvMax": [
+          0.4914165437221527,
+          0.5660645961761475
+        ]
+      }
+    },
+    {
+      "name": "Logo底板-银色",
+      "material": 17,
+      "vertexCount": 1380,
+      "indexCount": 7383,
+      "triangleCount": 2461,
+      "sourceMeshes": 5,
+      "bounds": {
+        "min": [
+          -2.290217876434326,
+          0.36899805068969727,
+          -0.9636991024017334
+        ],
+        "max": [
+          1.4350286722183228,
+          1.133086085319519,
+          0.9636991024017334
+        ]
+      },
+      "packed": {
+        "vertexOffset": 71076,
+        "indexOffset": 282474,
+        "uvMin": [
+          0.0048828125,
+          0.11845612525939941
+        ],
+        "uvMax": [
+          0.933664083480835,
+          0.9951173663139343
+        ]
+      }
+    },
+    {
+      "name": "塑料-磨砂黑 1",
+      "material": 18,
+      "vertexCount": 10210,
+      "indexCount": 51888,
+      "triangleCount": 17296,
+      "sourceMeshes": 8,
+      "bounds": {
+        "min": [
+          -2.0228846073150635,
+          0.2099355161190033,
+          -0.99609375
+        ],
+        "max": [
+          2.387705087661743,
+          1.7907910346984863,
+          0.99609375
+        ]
+      },
+      "packed": {
+        "vertexOffset": 72456,
+        "indexOffset": 289857,
+        "uvMin": [
+          0.0024346113204956055,
+          0.03979909420013428
+        ],
+        "uvMax": [
+          0.9572758674621582,
+          0.9900361895561218
+        ]
+      }
+    },
+    {
+      "name": "Logo-字体-黑色",
+      "material": 19,
+      "vertexCount": 548,
+      "indexCount": 1878,
+      "triangleCount": 626,
+      "sourceMeshes": 5,
+      "bounds": {
+        "min": [
+          -2.269115686416626,
+          0.3806138038635254,
+          -0.9638810753822327
+        ],
+        "max": [
+          1.4275556802749634,
+          1.1275107860565186,
+          0.9638810753822327
+        ]
+      },
+      "packed": {
+        "vertexOffset": 82666,
+        "indexOffset": 341745,
+        "uvMin": [
+          0.07404918968677521,
+          0.006190776824951172
+        ],
+        "uvMax": [
+          0.9951156377792358,
+          0.9951171875
+        ]
+      }
+    },
+    {
+      "name": "塑料-磨砂灰 1",
+      "material": 20,
+      "vertexCount": 1623,
+      "indexCount": 8790,
+      "triangleCount": 2930,
+      "sourceMeshes": 1,
+      "bounds": {
+        "min": [
+          -2.4958534240722656,
+          0.2845723032951355,
+          -0.7082321047782898
+        ],
+        "max": [
+          2.4954781532287598,
+          0.535071849822998,
+          0.7082443833351135
+        ]
+      },
+      "packed": {
+        "vertexOffset": 83214,
+        "indexOffset": 343623,
+        "uvMin": [
+          0.004348814487457275,
+          0.17290043830871582
+        ],
+        "uvMax": [
+          0.7460295557975769,
+          0.9884791970252991
+        ]
+      }
+    },
+    {
+      "name": "车窗饰条-银色",
+      "material": 21,
+      "vertexCount": 2269,
+      "indexCount": 12342,
+      "triangleCount": 4114,
+      "sourceMeshes": 5,
+      "bounds": {
+        "min": [
+          -0.9291794896125793,
+          1.200125813484192,
+          -0.8881072998046875
+        ],
+        "max": [
+          1.7320467233657837,
+          1.6953136920928955,
+          0.8881123065948486
+        ]
+      },
+      "packed": {
+        "vertexOffset": 84837,
+        "indexOffset": 352413,
+        "uvMin": [
+          0.007472403347492218,
+          0.5622997283935547
+        ],
+        "uvMax": [
+          0.7922335863113403,
+          0.803034782409668
+        ]
+      }
+    },
+    {
+      "name": "塑料-亮黑 1",
+      "material": 22,
+      "vertexCount": 13692,
+      "indexCount": 70614,
+      "triangleCount": 23538,
+      "sourceMeshes": 9,
+      "bounds": {
+        "min": [
+          -2.4892172813415527,
+          0.19596010446548462,
+          -0.9965134263038635
+        ],
+        "max": [
+          2.4958534240722656,
+          1.6536933183670044,
+          0.9965153336524963
+        ]
+      },
+      "packed": {
+        "vertexOffset": 87106,
+        "indexOffset": 364755,
+        "uvMin": [
+          0.0060083866119384766,
+          0.009519457817077637
+        ],
+        "uvMax": [
+          0.9891567230224609,
+          0.9958885908126831
+        ]
+      }
+    },
+    {
+      "name": "翼子板侧摄像头盖板-银色",
+      "material": 23,
+      "vertexCount": 796,
+      "indexCount": 4170,
+      "triangleCount": 1390,
+      "sourceMeshes": 3,
+      "bounds": {
+        "min": [
+          -1.1348525285720825,
+          0.9927436113357544,
+          -0.9963150024414062
+        ],
+        "max": [
+          -0.7618210911750793,
+          1.070006251335144,
+          0.9963150024414062
+        ]
+      },
+      "packed": {
+        "vertexOffset": 100798,
+        "indexOffset": 435369,
+        "uvMin": [
+          0.012599311769008636,
+          0.6392122507095337
+        ],
+        "uvMax": [
+          0.9855421185493469,
+          0.7260427474975586
+        ]
+      }
+    },
+    {
+      "name": "车身色",
+      "material": 24,
+      "vertexCount": 53309,
+      "indexCount": 268299,
+      "triangleCount": 89433,
+      "sourceMeshes": 11,
+      "bounds": {
+        "min": [
+          -2.485236406326294,
+          0.283968985080719,
+          -0.998710572719574
+        ],
+        "max": [
+          2.480422019958496,
+          1.7602691650390625,
+          0.9987110495567322
+        ]
+      },
+      "packed": {
+        "vertexOffset": 101594,
+        "indexOffset": 439539,
+        "uvMin": [
+          0.004893572069704533,
+          0.005585372447967529
+        ],
+        "uvMax": [
+          0.9951135516166687,
+          0.9987762570381165
+        ]
+      }
+    },
+    {
+      "name": "车身色",
+      "material": 25,
+      "vertexCount": 1812,
+      "indexCount": 10074,
+      "triangleCount": 3358,
+      "sourceMeshes": 3,
+      "bounds": {
+        "min": [
+          -2.44777250289917,
+          0.845035195350647,
+          -1.1152801513671875
+        ],
+        "max": [
+          -0.6193196773529053,
+          1.3774334192276,
+          1.1152801513671875
+        ]
+      },
+      "packed": {
+        "vertexOffset": 154903,
+        "indexOffset": 707838,
+        "uvMin": [
+          0.07722186297178268,
+          0.23102319240570068
+        ],
+        "uvMax": [
+          0.9209194779396057,
+          0.4533407986164093
+        ]
+      }
+    },
+    {
+      "name": "塑料-磨砂黑 3",
+      "material": 26,
+      "vertexCount": 106,
+      "indexCount": 504,
+      "triangleCount": 168,
+      "sourceMeshes": 3,
+      "bounds": {
+        "min": [
+          -0.6813910007476807,
+          1.5677870512008667,
+          -0.09519331157207489
+        ],
+        "max": [
+          -0.63121098279953,
+          1.5999031066894531,
+          0.09519331157207489
+        ]
+      },
+      "packed": {
+        "vertexOffset": 156715,
+        "indexOffset": 717912,
+        "uvMin": [
+          0.4839698374271393,
+          0.8007060289382935
+        ],
+        "uvMax": [
+          0.6409733891487122,
+          0.8218938112258911
+        ]
+      }
+    },
+    {
+      "name": "车灯塑料-亮黑",
+      "material": 27,
+      "vertexCount": 1313,
+      "indexCount": 5496,
+      "triangleCount": 1832,
+      "sourceMeshes": 1,
+      "bounds": {
+        "min": [
+          2.3486549854278564,
+          0.8561105132102966,
+          -0.7243055701255798
+        ],
+        "max": [
+          2.4764404296875,
+          1.1844933032989502,
+          0.7243055701255798
+        ]
+      },
+      "packed": {
+        "vertexOffset": 156821,
+        "indexOffset": 718416,
+        "uvMin": [
+          0.0048828125,
+          0.1605590581893921
+        ],
+        "uvMax": [
+          0.9555150866508484,
+          0.9951165318489075
+        ]
+      }
+    },
+    {
+      "name": "后-加热丝",
+      "material": 28,
+      "vertexCount": 672,
+      "indexCount": 1764,
+      "triangleCount": 588,
+      "sourceMeshes": 1,
+      "bounds": {
+        "min": [
+          1.957671880722046,
+          1.2880311012268066,
+          -0.5849668979644775
+        ],
+        "max": [
+          2.380801200866699,
+          1.6163480281829834,
+          0.5849668979644775
+        ]
+      },
+      "packed": {
+        "vertexOffset": 158134,
+        "indexOffset": 723912,
+        "uvMin": [
+          0.02455477975308895,
+          0.1495593786239624
+        ],
+        "uvMax": [
+          0.7843415141105652,
+          0.9931732416152954
+        ]
+      }
+    },
+    {
+      "name": "后-玻璃",
+      "material": 29,
+      "vertexCount": 836,
+      "indexCount": 4560,
+      "triangleCount": 1520,
+      "sourceMeshes": 1,
+      "bounds": {
+        "min": [
+          1.908818006515503,
+          1.258353352546692,
+          -0.7122039794921875
+        ],
+        "max": [
+          2.4144983291625977,
+          1.6476757526397705,
+          0.7120590209960938
+        ]
+      },
+      "packed": {
+        "vertexOffset": 158806,
+        "indexOffset": 725676,
+        "uvMin": [
+          0,
+          0
+        ],
+        "uvMax": [
+          0.8571450114250183,
+          1
+        ]
+      }
+    },
+    {
+      "name": "车尾标-2-小米 红色",
+      "material": 30,
+      "vertexCount": 557,
+      "indexCount": 2832,
+      "triangleCount": 944,
+      "sourceMeshes": 1,
+      "bounds": {
+        "min": [
+          2.371150493621826,
+          0.7514452934265137,
+          -0.689666748046875
+        ],
+        "max": [
+          2.3965580463409424,
+          0.7718569040298462,
+          -0.6319536566734314
+        ]
+      },
+      "packed": {
+        "vertexOffset": 159642,
+        "indexOffset": 730236,
+        "uvMin": [
+          0.0048828125,
+          0.09220284223556519
+        ],
+        "uvMax": [
+          0.39853042364120483,
+          0.6691389083862305
+        ]
+      }
+    },
+    {
+      "name": "车尾标-3-小米 磨砂白色",
+      "material": 31,
+      "vertexCount": 1860,
+      "indexCount": 8295,
+      "triangleCount": 2765,
+      "sourceMeshes": 5,
+      "bounds": {
+        "min": [
+          -0.8770744800567627,
+          0.7519946098327637,
+          -0.9776651859283447
+        ],
+        "max": [
+          2.417556047439575,
+          1.0416046380996704,
+          0.9775846600532532
+        ]
+      },
+      "packed": {
+        "vertexOffset": 160199,
+        "indexOffset": 733068,
+        "uvMin": [
+          0.0048828125,
+          0.008083879947662354
+        ],
+        "uvMax": [
+          0.9924730658531189,
+          0.9951176047325134
+        ]
+      }
+    },
+    {
+      "name": "塑料-亮黑 3",
+      "material": 32,
+      "vertexCount": 4293,
+      "indexCount": 22494,
+      "triangleCount": 7498,
+      "sourceMeshes": 1,
+      "bounds": {
+        "min": [
+          1.8307933807373047,
+          0.8363181352615356,
+          -0.7401279807090759
+        ],
+        "max": [
+          2.4893927574157715,
+          1.673785924911499,
+          0.7401279807090759
+        ]
+      },
+      "packed": {
+        "vertexOffset": 162059,
+        "indexOffset": 741363,
+        "uvMin": [
+          0.24912872910499573,
+          0.008694231510162354
+        ],
+        "uvMax": [
+          0.988074779510498,
+          0.6854103207588196
+        ]
+      }
+    },
+    {
+      "name": "前侧面-玻璃-深黑色 1",
+      "material": 33,
+      "vertexCount": 1279,
+      "indexCount": 6462,
+      "triangleCount": 2154,
+      "sourceMeshes": 6,
+      "bounds": {
+        "min": [
+          -0.7648575901985168,
+          1.2133551836013794,
+          -0.8696363568305969
+        ],
+        "max": [
+          1.2749285697937012,
+          1.689132571220398,
+          0.8696330785751343
+        ]
+      },
+      "packed": {
+        "vertexOffset": 166352,
+        "indexOffset": 763857,
+        "uvMin": [
+          0,
+          0.24622124433517456
+        ],
+        "uvMax": [
+          1,
+          1.0000004768371582
+        ]
+      }
+    },
+    {
+      "name": "后视镜",
+      "material": 34,
+      "vertexCount": 244,
+      "indexCount": 1194,
+      "triangleCount": 398,
+      "sourceMeshes": 2,
+      "bounds": {
+        "min": [
+          -0.6771157383918762,
+          1.2258027791976929,
+          -1.1090011596679688
+        ],
+        "max": [
+          -0.6131972074508667,
+          1.3744242191314697,
+          1.1090011596679688
+        ]
+      },
+      "packed": {
+        "vertexOffset": 167631,
+        "indexOffset": 770319,
+        "uvMin": [
+          0.6301516890525818,
+          0.2326953411102295
+        ],
+        "uvMax": [
+          0.757086992263794,
+          0.2780155837535858
+        ]
+      }
+    },
+    {
+      "name": "塑料-亮黑 4",
+      "material": 35,
+      "vertexCount": 3384,
+      "indexCount": 17886,
+      "triangleCount": 5962,
+      "sourceMeshes": 4,
+      "bounds": {
+        "min": [
+          -0.8389542698860168,
+          1.143424153327942,
+          -1.1218948364257812
+        ],
+        "max": [
+          -0.6116909384727478,
+          1.37628972530365,
+          1.1218948364257812
+        ]
+      },
+      "packed": {
+        "vertexOffset": 167875,
+        "indexOffset": 771513,
+        "uvMin": [
+          0.44227826595306396,
+          0.18138694763183594
+        ],
+        "uvMax": [
+          0.8377283811569214,
+          0.7585078477859497
+        ]
+      }
+    },
+    {
+      "name": "车后视镜-黑色",
+      "material": 36,
+      "vertexCount": 514,
+      "indexCount": 2826,
+      "triangleCount": 942,
+      "sourceMeshes": 2,
+      "bounds": {
+        "min": [
+          -0.7930863499641418,
+          1.221732258796692,
+          -1.1120681762695312
+        ],
+        "max": [
+          -0.6211811304092407,
+          1.2544790506362915,
+          1.1120681762695312
+        ]
+      },
+      "packed": {
+        "vertexOffset": 171259,
+        "indexOffset": 789399,
+        "uvMin": [
+          0.039060018956661224,
+          0.4307350516319275
+        ],
+        "uvMax": [
+          0.9590811729431152,
+          0.4630037546157837
+        ]
+      }
+    },
+    {
+      "name": "轮辋 背部边缘",
+      "material": 37,
+      "vertexCount": 1152,
+      "indexCount": 3360,
+      "triangleCount": 1120,
+      "sourceMeshes": 4,
+      "bounds": {
+        "min": [
+          -1.816910743713379,
+          0.10191716253757477,
+          -0.7547621726989746
+        ],
+        "max": [
+          1.7019107341766357,
+          0.673712432384491,
+          0.7547621726989746
+        ]
+      },
+      "packed": {
+        "vertexOffset": 171773,
+        "indexOffset": 792225,
+        "uvMin": [
+          0.009257489815354347,
+          0.0051937103271484375
+        ],
+        "uvMax": [
+          0.6474549770355225,
+          0.25074416399002075
+        ]
+      }
+    },
+    {
+      "name": "轮辋装饰-21寸. 豪华多辐 ACAL25",
+      "material": 38,
+      "vertexCount": 4936,
+      "indexCount": 17568,
+      "triangleCount": 5856,
+      "sourceMeshes": 4,
+      "bounds": {
+        "min": [
+          -1.8180904388427734,
+          0.1006769984960556,
+          -0.9903117418289185
+        ],
+        "max": [
+          1.7030904293060303,
+          0.6749453544616699,
+          0.9903117418289185
+        ]
+      },
+      "packed": {
+        "vertexOffset": 172925,
+        "indexOffset": 795585,
+        "uvMin": [
+          0.656259298324585,
+          0.007299363613128662
+        ],
+        "uvMax": [
+          0.995423436164856,
+          0.6969828605651855
+        ]
+      }
+    },
+    {
+      "name": "轮辋-21寸. 豪华多辐 ACAL25",
+      "material": 39,
+      "vertexCount": 35516,
+      "indexCount": 185268,
+      "triangleCount": 61756,
+      "sourceMeshes": 12,
+      "bounds": {
+        "min": [
+          -1.8100680112838745,
+          0.1088099330663681,
+          -0.9903149008750916
+        ],
+        "max": [
+          1.6950680017471313,
+          0.6668522357940674,
+          0.9903149008750916
+        ]
+      },
+      "packed": {
+        "vertexOffset": 177861,
+        "indexOffset": 813153,
+        "uvMin": [
+          0.009257489815354347,
+          0.03364419937133789
+        ],
+        "uvMax": [
+          0.9159126281738281,
+          0.9893277883529663
+        ]
+      }
+    },
+    {
+      "name": "轮毂螺丝 黑色",
+      "material": 40,
+      "vertexCount": 2564,
+      "indexCount": 7680,
+      "triangleCount": 2560,
+      "sourceMeshes": 4,
+      "bounds": {
+        "min": [
+          -1.5377197265625,
+          0.12683819234371185,
+          -0.9880443215370178
+        ],
+        "max": [
+          1.4227198362350464,
+          0.1477733701467514,
+          0.9880443215370178
+        ]
+      },
+      "packed": {
+        "vertexOffset": 213377,
+        "indexOffset": 998421,
+        "uvMin": [
+          0.16242843866348267,
+          0.08071613311767578
+        ],
+        "uvMax": [
+          0.990991473197937,
+          0.9951171875
+        ]
+      }
+    },
+    {
+      "name": "轮毂玻璃盖",
+      "material": 41,
+      "vertexCount": 516,
+      "indexCount": 2688,
+      "triangleCount": 896,
+      "sourceMeshes": 4,
+      "bounds": {
+        "min": [
+          -1.5608452558517456,
+          0.3580360412597656,
+          -0.966352105140686
+        ],
+        "max": [
+          1.4458452463150024,
+          0.41770505905151367,
+          0.966352105140686
+        ]
+      },
+      "packed": {
+        "vertexOffset": 215941,
+        "indexOffset": 1006101,
+        "uvMin": [
+          0.5113136172294617,
+          0.9321184158325195
+        ],
+        "uvMax": [
+          0.5605812668800354,
+          0.9813995957374573
+        ]
+      }
+    },
+    {
+      "name": "轮胎 前轮",
+      "material": 42,
+      "vertexCount": 2180,
+      "indexCount": 10800,
+      "triangleCount": 3600,
+      "sourceMeshes": 2,
+      "bounds": {
+        "min": [
+          -1.913751482963562,
+          0.005291450303047895,
+          -0.9951692223548889
+        ],
+        "max": [
+          -1.148248553276062,
+          0.7706983089447021,
+          0.9951692223548889
+        ]
+      },
+      "packed": {
+        "vertexOffset": 216457,
+        "indexOffset": 1008789,
+        "uvMin": [
+          0.004420700948685408,
+          0.004438459873199463
+        ],
+        "uvMax": [
+          0.9955496191978455,
+          0.9955673813819885
+        ]
+      }
+    },
+    {
+      "name": "轮胎 后轮",
+      "material": 43,
+      "vertexCount": 2180,
+      "indexCount": 10800,
+      "triangleCount": 3600,
+      "sourceMeshes": 2,
+      "bounds": {
+        "min": [
+          1.0332485437393188,
+          0.005291450303047895,
+          -0.9951692223548889
+        ],
+        "max": [
+          1.7987514734268188,
+          0.7706983089447021,
+          0.9951692223548889
+        ]
+      },
+      "packed": {
+        "vertexOffset": 218637,
+        "indexOffset": 1019589,
+        "uvMin": [
+          0.004420700948685408,
+          0.004438459873199463
+        ],
+        "uvMax": [
+          0.9955496191978455,
+          0.9955673813819885
+        ]
+      }
+    }
+  ],
+  "textures": [
+    {
+      "id": 0,
+      "image": 0,
+      "channel": 0,
+      "wrapS": 1001,
+      "wrapT": 1001,
+      "repeat": [
+        1,
+        1
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "colorSpace": "srgb",
+      "flipY": false
+    },
+    {
+      "id": 1,
+      "image": 1,
+      "channel": 0,
+      "wrapS": 1000,
+      "wrapT": 1000,
+      "repeat": [
+        30,
+        30
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "colorSpace": "srgb",
+      "flipY": false
+    },
+    {
+      "id": 2,
+      "image": 2,
+      "channel": 0,
+      "wrapS": 1000,
+      "wrapT": 1000,
+      "repeat": [
+        1,
+        1
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "colorSpace": "srgb",
+      "flipY": false
+    },
+    {
+      "id": 3,
+      "image": 3,
+      "channel": 0,
+      "wrapS": 1001,
+      "wrapT": 1001,
+      "repeat": [
+        1,
+        1
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "colorSpace": "srgb",
+      "flipY": false
+    },
+    {
+      "id": 4,
+      "image": 4,
+      "channel": 0,
+      "wrapS": 1001,
+      "wrapT": 1001,
+      "repeat": [
+        1,
+        1
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "colorSpace": "srgb",
+      "flipY": false
+    },
+    {
+      "id": 5,
+      "image": 1,
+      "channel": 0,
+      "wrapS": 1000,
+      "wrapT": 1000,
+      "repeat": [
+        100,
+        100
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "colorSpace": "srgb",
+      "flipY": false
+    },
+    {
+      "id": 6,
+      "image": 1,
+      "channel": 0,
+      "wrapS": 1000,
+      "wrapT": 1000,
+      "repeat": [
+        60,
+        60
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "colorSpace": "srgb",
+      "flipY": false
+    },
+    {
+      "id": 7,
+      "image": 5,
+      "channel": 0,
+      "wrapS": 1001,
+      "wrapT": 1001,
+      "repeat": [
+        1,
+        1
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "colorSpace": "srgb",
+      "flipY": false
+    },
+    {
+      "id": 8,
+      "image": 6,
+      "channel": 0,
+      "wrapS": 1001,
+      "wrapT": 1001,
+      "repeat": [
+        1,
+        1
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "colorSpace": "srgb",
+      "flipY": false
+    },
+    {
+      "id": 9,
+      "image": 7,
+      "channel": 0,
+      "wrapS": 1001,
+      "wrapT": 1001,
+      "repeat": [
+        1,
+        1
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "colorSpace": "srgb",
+      "flipY": false
+    },
+    {
+      "id": 10,
+      "image": 8,
+      "channel": 0,
+      "wrapS": 1001,
+      "wrapT": 1001,
+      "repeat": [
+        1,
+        1
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "colorSpace": "srgb",
+      "flipY": false
+    },
+    {
+      "id": 11,
+      "image": 1,
+      "channel": 0,
+      "wrapS": 1000,
+      "wrapT": 1000,
+      "repeat": [
+        15,
+        15
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "colorSpace": "srgb",
+      "flipY": false
+    },
+    {
+      "id": 12,
+      "image": 1,
+      "channel": 0,
+      "wrapS": 1000,
+      "wrapT": 1000,
+      "repeat": [
+        70,
+        70
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "colorSpace": "srgb",
+      "flipY": false
+    },
+    {
+      "id": 13,
+      "image": 9,
+      "channel": 0,
+      "wrapS": 1000,
+      "wrapT": 1000,
+      "repeat": [
+        1,
+        1
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "colorSpace": "srgb",
+      "flipY": false
+    },
+    {
+      "id": 14,
+      "image": 1,
+      "channel": 0,
+      "wrapS": 1000,
+      "wrapT": 1000,
+      "repeat": [
+        20,
+        20
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "colorSpace": "srgb",
+      "flipY": false
+    },
+    {
+      "id": 15,
+      "image": 10,
+      "channel": 0,
+      "wrapS": 1001,
+      "wrapT": 1001,
+      "repeat": [
+        1,
+        1
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "colorSpace": "srgb",
+      "flipY": false
+    },
+    {
+      "id": 16,
+      "image": 1,
+      "channel": 0,
+      "wrapS": 1000,
+      "wrapT": 1000,
+      "repeat": [
+        35,
+        35
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "colorSpace": "srgb",
+      "flipY": false
+    },
+    {
+      "id": 17,
+      "image": 11,
+      "channel": 0,
+      "wrapS": 1001,
+      "wrapT": 1001,
+      "repeat": [
+        1,
+        1
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "colorSpace": "srgb",
+      "flipY": false
+    },
+    {
+      "id": 18,
+      "image": 12,
+      "channel": 0,
+      "wrapS": 1001,
+      "wrapT": 1001,
+      "repeat": [
+        1,
+        1
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "colorSpace": "srgb",
+      "flipY": false
+    }
+  ],
+  "images": [
+    {
+      "file": "skynomad/badges.webp",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "file": "skynomad/flake.webp",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "skynomad/n70-lamps.webp",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "file": "skynomad/light.webp",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "file": "skynomad/n70-gloss.webp",
+      "width": 768,
+      "height": 768
+    },
+    {
+      "file": "skynomad/disc.webp",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "file": "skynomad/n70-brake.webp",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "file": "skynomad/n70-caliper.webp",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "file": "skynomad/n70-trim.webp",
+      "width": 768,
+      "height": 768
+    },
+    {
+      "file": "skynomad/n70-body.webp",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "file": "skynomad/n70-rim.webp",
+      "width": 768,
+      "height": 768
+    },
+    {
+      "file": "skynomad/tyre.webp",
+      "width": 768,
+      "height": 768
+    },
+    {
+      "file": "skynomad/rubber.webp",
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "stats": {
+    "visibleMeshes": 153,
+    "hiddenMeshes": 88,
+    "buckets": 44,
+    "materials": 44,
+    "images": 13,
+    "textureRefs": 19,
+    "skippedFarTriangles": 6235,
+    "triangleCount": 343463,
+    "vertexCount": 220817
+  },
+  "bufferBytes": 4931399,
+  "geometryEncoding": "quantized-gzip-v2",
+  "geometryFile": "n70-geometry.binz",
+  "geometryLayout": {
+    "positionsLow": 0,
+    "positionsHigh": 662451,
+    "normals": 1324902,
+    "uvsLow": 1987353,
+    "uvsHigh": 2428987,
+    "indicesLow": 2870621,
+    "indicesHigh": 3901010
+  },
+  "sourceBufferBytes": 12954236
+}

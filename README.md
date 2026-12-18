@@ -1,4 +1,4 @@
-# 小米 YU7 / SU7 · 圣诞星愿夜
+# 小米 YU7 / SU7 / 澎程 N70 Max / N90 Max · 圣诞星愿夜
 
 [在线体验](https://hmx155.github.io/Xiaomi-Car-Christmas/) · [查看部署记录](https://github.com/HMX155/Xiaomi-Car-Christmas/actions/workflows/deploy.yml)
 
@@ -12,7 +12,7 @@
 
 - **零填写也能开始**。首次打开默认是 YU7 钛金属色，直接点击「开启圣诞之旅」即可。昵称和提车年月收进可展开的「昵称与提车年月」，只在车主愿意时填写。
 - **随机祝福语**。24 组祝福在一轮内不会重复。点「再读一封」会更新问候和纪念卡，树上的粒子始终写着「圣诞快乐」。如果填了昵称，它会出现在祝福上方。
-- **让车灯先回应你**。雪夜里的 YU7 或 SU7 前灯可点击，车灯会亮起并响起两声轻铃。点车身仍然可以让爱车变成粒子圣诞树。
+- **让车灯先回应你**。四款车的前灯都可点击，车灯会亮起并响起两声轻铃。点车身仍然可以让爱车变成粒子圣诞树。
 - **给每一位车主一张纪念卡**。右下角打开来信后，可以重新抽一封祝福，也可以在本机保存 1200 × 1600 的 PNG 纪念卡。卡片会带上车型、车漆、祝福语和提车纪念信息。
 - **随机的小惊喜**。第三次手动放烟花会出现玫瑰金爱心，树完成和关闭来信时也会触发心形烟花。自动巡游会在车辆停稳后轻轻环绕，拖动、点击、缩放和按钮操作都能立即接管。
 - **资料只留在本机**。没有账号，没有上传，旧版资料也可以继续使用。没有提车年月时，纪念卡会保持完整，只是不虚构周年数字。
@@ -31,6 +31,10 @@
 | --- | --- | --- | --- |
 | 小米 YU7 | 钛金属色 | 2025 年 6 月 | 项目原有的 YU7 GT 展车 |
 | 小米 SU7 | 海湾蓝 | 2024 年 3 月 | s1657270997 制作的首代 SU7 外观模型 |
+| 小米澎程 N70 Max | 蝴蝶谷蓝 | 2026 年 9 月 | 五座四驱，21 英寸光辐轮毂 |
+| 小米澎程 N90 Max | 远山青 | 2026 年 9 月 | 2+2+3 七座，常规车顶，21 英寸棱镜轮毂 |
+
+澎程系列新增 13 种车型与车漆组合。可查看 [N70 Max 六色对照](docs/screenshots/n70-paints.jpg) 和 [N90 Max 七色对照](docs/screenshots/n90-paints.jpg)。
 
 首次打开默认选中 YU7。在车漆上方选择车型，两个色板会同时更新。来回切换时，页面会记住各自选过的颜色。购车年月属于可选资料，填写时会按照所选车型的上市时间校验。
 
@@ -251,7 +255,7 @@ npm run build
 npm run preview      # http://127.0.0.1:4173
 ```
 
-> 网页版在大厅预载当前车型，切换时取消旧请求。单 HTML 内含两套资源，只解码选中的车模。模型、字体和音效均可离线使用。
+> 网页版在大厅预载当前车型，切换时取消旧请求。单 HTML 内含四套资源，只解码选中的车模。模型、字体和音效均可离线使用。
 
 ### GitHub Pages 自动部署
 
@@ -263,12 +267,12 @@ npm run preview      # http://127.0.0.1:4173
 
 ```bash
 npm run build:zip
-# 生成 yu7-christmas-website.zip（当前约 8.59 MiB）
+# 生成 yu7-christmas-website.zip（当前约 14.78 MiB）
 ```
 
 ZIP 根目录只有 `index.html` 与 `assets/`；JS、CSS、字体、车模与 favicon 都在 `assets/` 内。所有引用都使用相对路径，所以可以部署在域名根目录，也可以直接放进任意子目录。
 
-- **更小的车模**：26.11 MB 的几何先去掉未使用的 uv1，再量化为 int16 位置 / UV、int8 法线、uint16 索引，按 mesh/轴 delta 编码并拆成字节平面，最后 gzip 成约 3.81 MB 的 `assets/model/yu7-geometry.binz`；浏览器加载时解压回普通 Float32 顶点属性。构建时还会剔除未引用的贴图，整包当前约 8.59 MiB（解压后约 9.24 MiB），其中包含 18 张按车型与车漆匹配的本地祝福卡预渲染图。
+- **车模按需加载**。四款车各有独立的量化几何文件。浏览器只请求当前车型的网格与贴图。压缩包另含 31 张祝福卡预渲染图，按车型与车漆匹配。
 - **浏览器要求**：WebGL + `DecompressionStream`（Chrome 80+、Safari 16.4+、Firefox 113+）。
 - **回归**：`npm run test:zip` 会解压 ZIP，在 HTTP 子路径 `/yu7-test/` 下用 Chrome 验证桌面、手机、字体、压缩车模与交互（含「变成树 / 变成车」）。
 - 原始高精度 `public/model/yu7-geometry.bin` 与普通 `dist/` 构建仍然保留；ZIP 构建只把压缩版写进临时输出。
@@ -277,10 +281,10 @@ ZIP 根目录只有 `index.html` 与 `assets/`；JS、CSS、字体、车模与 f
 
 ```bash
 npm run build:single
-# 生成 yu7-christmas.html（当前约 12.00 MiB）
+# 生成 yu7-christmas.html（当前约 15.52 MiB）
 ```
 
-单 HTML 现在也复用同一套量化 + gzip 车模：最大内联脚本约 5.08 MB（低于 16 MiB），整个文件当前约 12.00 MiB；JS、CSS、9 个字体、22 张贴图、18 张祝福卡预览、9 段烟花音频、favicon 与车模全部内嵌。可以直接双击打开，也可以单独上传。`npm run test:single` 会在断网 `file://` 下验证桌面、手机完整流程，并断言所有 `<script>` / `<style>` 标签都低于 16 MiB。
+单 HTML 内嵌四款车模、31 张预览图、字体和音效，可以直接双击打开。为把整页控制在 16 MiB 内，构建时省略舞台从不显示的 YU7 内饰和专用贴图，并用 `sharp` 再压缩预览图，保留 1200 × 780 分辨率和所有可见网格。`npm run test:single` 会在断网 `file://` 下验证桌面和手机流程，并检查整页体积与每个内联标签的体积。
 
 ---
 
@@ -290,7 +294,7 @@ npm run build:single
 
 - 在支持网页全屏的浏览器中，入场页右上角的倒计时旁会显示[全屏按钮](docs/screenshots/30-lobby-fullscreen.jpg)。填写昵称前后都能切换全屏，进入雪夜后会保持当前状态。
 - **昵称**选填，最多 16 字。留空时由雪夜使用温柔的默认称呼。
-- **车型与车漆**可从两辆车各自的 9 款配色中选择，默认已经选好 YU7 钛金属色。
+- **车型与车漆**。YU7 和 SU7 各 9 色，N70 Max 6 色，N90 Max 7 色，默认选中 YU7 钛金属色。
 - **购车年月**选填，从车型上市月起可选，截止当前月份。只有填写完整时才显示周年数字。
 - 资料只保存在本机 `localStorage`，没有账号，也没有上传。
 - **回访**会显示简化后的入场券，保留上次的车型、车漆、昵称和日期。没有资料时也能重新从默认状态一键开始。
@@ -352,7 +356,7 @@ npm run build:single
 
 ## 日期规则
 
-- YU7 从 2025 年 6 月起可选，SU7 从 2024 年 3 月起可选。年份滚轮从当前年倒排到上市年，月份滚轮排除上市前和未来的月份。
+- YU7 从 2025 年 6 月起可选，SU7 从 2024 年 3 月起可选，两款澎程从 2026 年 9 月起可选。年份滚轮从当前年倒排到上市年，月份滚轮排除上市前和未来的月份。
 - **N = 当前年份 − 购车年份 + 1**（购车当年算第 1 个圣诞节，最少为 1）。
   - 2025 年 6 月购车，2026 年 → 第 2 个；
   - 2025 年 12 月购车，2026 年 → 第 2 个；
@@ -363,6 +367,12 @@ npm run build:single
 ---
 
 ## 官方车漆
+
+### 小米澎程
+
+N70 Max 和七座 N90 Max 都保留蝴蝶谷蓝、远山青、火山灰、冷卡其、珍珠白和曜石黑。N90 Max 另有专属酒红。2026 年 12 月 18 日核对时，N90 Max 的官网选配页已不列蝴蝶谷蓝，入场券和雪夜色板仍可选择，并在选中后标注「发布配色」。武士黑套装和银色拉丝饰板属于外饰选项，不重复计算为新漆色。
+
+色卡取样、发布资料和模型来源见 [CREDITS](docs/CREDITS.md)。两款车均按雪夜照明调色，屏幕效果会随光照和显示设备变化。
 
 ### SU7 首代上市配色
 
@@ -390,6 +400,10 @@ npm run build:single
 ---
 
 ## 3D 车模与性能
+
+### 小米澎程
+
+两个独立的 3D 外观网格来自小米汽车公开配置器。N70 Max 包含 343,463 个三角形，七座 N90 Max 包含 365,310 个三角形。保留各自的原始车顶、灯组、轮圈、车牌和尾标。轮轴取自实际轮胎网格，灯光响应点按两车各自的前灯位置设置。可在启动本地 Vite 后执行 `node tools/render-postcards.mjs n70 n90`，只更新这两款车的入口和纪念卡预览图。
 
 ### SU7
 
@@ -424,9 +438,9 @@ SU7 使用独立的车漆材质参数。源车模中的遮蔽贴图与车身网�
 │   ├── main.js                状态机、入场券、加载序列、转场、声音授权
 │   ├── ritual.js              雪夜仪式：逐字墨迹、星盘、FLIP 收束与跳过
 │   ├── styles.css             设计系统、极简大厅、加载器、响应式
-│   ├── palette.js             车型、上市月份与两套车漆
+│   ├── palette.js             车型、上市月份与四套车漆
 │   ├── logic.js               校验、N 计算、倒计时、本地存储
-│   ├── model.js               双车型通用加载器
+│   ├── model.js               四款车型通用加载器
 │   ├── environment.js         程序化 HDR 影棚
 │   ├── audio.js               Web Audio 三首歌合成器与烟花采样音效
 │   ├── audio/                 christmas-tracks.js / firework-samples.js / fireworks/*.mp3
@@ -450,7 +464,8 @@ SU7 使用独立的车漆材质参数。源车模中的遮蔽贴图与车身网�
 │   ├── test-zip.mjs           ZIP 的 HTTP 子路径部署回归
 │   ├── build-single.mjs       单 HTML 构建（内联 JS/CSS/字体/车模）
 │   └── test-single.mjs        单 HTML 的离线 file:// 回归测试
-├── tests/vehicles.mjs         双车型切换、入场、换漆、变形与回访测试
+├── tests/vehicles.mjs         YU7 与 SU7 切换、入场、换漆、变形与回访测试
+├── tests/skynomad.mjs         澎程车型、车漆、灯光、轮组、纪念卡与回访测试
 ├── tests/smoke.mjs            自包含冒烟测试
 ├── tests/mi-shape.mjs         MI 点阵单元测试
 ├── yu7-christmas-website.zip  npm run build:zip 生成的发布包
@@ -464,7 +479,9 @@ SU7 使用独立的车漆材质参数。源车模中的遮蔽贴图与车身网�
 
 ```bash
 npm test
-npm run test:vehicles      # 网页版双车型回归
+npm run test:vehicles      # YU7 与 SU7 回归
+npm run test:skynomad      # N70 Max 与 N90 Max 回归
+npm run test:skynomad -- --single  # 先运行 npm run build:single
 npm run test:vehicles -- --single  # 先运行 npm run build:single
 npm run test:zip           # ZIP：HTTP 子路径部署 → 桌面 + 手机 + 压缩车模 + morph
 npm run test:single        # 单 HTML：断网 file:// + 16 MiB 标签检查 + 压缩车模 + 手机流程
@@ -507,6 +524,6 @@ npm run capture           # 重新生成 docs/screenshots
 ## 说明与版权
 
 - 本仓库是**非官方粉丝概念**，与小米公司没有关联，也没有获得其背书。
-- SU7 模型改编自 s1657270997 的作品，请保留页脚的署名与许可链接。车辆设计、小米商标和 YU7 官方模型的权利归相应权利人所有。本仓库仅作个人学习与非商业展示。若要公开部署或商用，请先获得授权，或替换为你有权使用的车模与命名。
+- SU7 模型改编自 s1657270997 的作品，请保留页脚的署名与许可链接。车辆设计、小米商标、YU7 和澎程官方模型的权利归相应权利人所有。本仓库仅作个人学习与非商业展示。若要公开部署或商用，请先获得授权，或替换为你有权使用的车模与命名。
 - 字体 Italiana、Noto Serif SC、Manrope、Cormorant Garamond、Ma Shan Zheng 均按 SIL Open Font License 1.1 使用，许可文件在 [`public/fonts/licenses/`](public/fonts/licenses/)。
 - 更完整的来源记录见 [`docs/CREDITS.md`](docs/CREDITS.md)。

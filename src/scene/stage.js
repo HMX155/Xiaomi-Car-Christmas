@@ -238,6 +238,13 @@ export class ChristmasStage {
     } else {
       this.hero = { az: 0.78, el: 0.16, radius: 10.12, fov: 27, targetY: 1.16, targetZ: 0 };
     }
+    // Leave room for the tall cabin and the full side profile on narrow phones.
+    if (this.model?.isSkyNomad) {
+      this.hero.targetY += .17;
+      const span = this.model.bounds.size[0] + .6;
+      const halfFov = THREE.MathUtils.degToRad(this.hero.fov / 2);
+      this.hero.radius = Math.max(this.hero.radius, span / (2 * aspect * Math.tan(halfFov)));
+    }
     this.intro = this._makeIntro(this.hero);
     this.camera.fov = this.hero.fov;
     this.camera.updateProjectionMatrix();
@@ -298,7 +305,8 @@ export class ChristmasStage {
 
   setModel(model) {
     this.model = model;
-    if (model.modelId === 'su7') {
+    if (model.isSkyNomad) this._refreshSize();
+    if (model.modelId !== 'yu7') {
       // Reduce the warm/cool split across the doors and hood without changing
       // the colour of the forest, ground or the HDR reflection panels.
       const neutral = new THREE.Color(0.7, 0.7, 0.7);
@@ -335,8 +343,20 @@ export class ChristmasStage {
     }
     this.carShadow = createCarShadow(this.carRig);
     this._addCarGlow();
-    enhanceTireMaterials(model.materials);
+    // SkyNomad tyres carry their own sidewall lettering and tread atlas.
+    if (model.modelId === 'yu7') enhanceTireMaterials(model.materials);
     this._setupWheels(model);
+    if (model.isSkyNomad) {
+      this.carShadow.scale.set(1.12, 1.24, 1);
+      this.carShadow.material.opacity = .98;
+      for (const pivot of this.wheelPivots) {
+        const contact = this.carShadow.clone();
+        contact.position.copy(pivot.position).add(model.group.position);
+        contact.position.y = .006;
+        contact.scale.set(.14, .24, 1);
+        this.carRig.add(contact);
+      }
+    }
     this._initMorph();
     this.carRig.visible = false;
   }
@@ -348,7 +368,7 @@ export class ChristmasStage {
    * roll those pivots around their local Z axle.
    */
   _setupWheels(model) {
-    const sources = model.meshes.filter((m) => /轮胎|轮辋|刹车盘/.test(m.name));
+    const sources = model.meshes.filter((m) => /轮胎|轮辋|轮毂螺丝|刹车盘/.test(m.name));
     if (!sources.length) return;
     const keys = ['F-', 'F+', 'R-', 'R+'];
     const subsets = new Map(keys.map((k) => [k, new Map()]));
@@ -499,7 +519,7 @@ export class ChristmasStage {
   setDedication(nickname) {
     this.textMorph.setNickname(nickname);
     // Align the halo with the visible near and far lamp, not the nose tip.
-    const [x, y, z] = this.model.modelId === 'su7' ? [-2.28, .66, .68] : [-2.21, .78, .65];
+    const [x, y, z] = this.model.modelId === 'su7' ? [-2.28, .66, .68] : this.model.meta.lights?.front ?? [-2.21, .78, .65];
     this.headSprites.forEach((sprite, i) => sprite.position.set(x, y, i ? -z : z));
     this.welcome = new WelcomeLights(this);
   }

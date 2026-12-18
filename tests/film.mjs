@@ -31,14 +31,22 @@ test('单人定制和车型别名', () => {
   assert.equal(order(['su7', '寒武岩灰', '山月', '2024-03'], now).title, '我们的第三个圣诞节');
   assert.equal(safeName('木/木:木'), '木_木_木');
 });
-test('两套车型的全部配色均能准确匹配', () => {
+test('四款车型的全部配色均能准确匹配', () => {
   for (const car of Object.values(VEHICLES))
     for (const paint of car.paints) {
-      const data = order([car.name, paint.name, '车主', '2025.11'], now);
+      const data = order([car.name, paint.name, '车主', `${car.year}.${car.month}`], now);
       assert.equal(data.paintId, paint.id);
       assert.equal(data.modelId, car.id);
-      assert.equal(data.title, '我们的第二个圣诞节');
+      assert.equal(data.count, 2026 - car.year + 1);
     }
+});
+test('澎程支持简写、Max 和批量名单，校验款型及发布月份', () => {
+  const { list, errors } = orders('N70 Max 蝴蝶谷蓝 小满 2026.09\n小米澎程 N90 Max | 酒红 | 雪 | 2026.10\nN90 蝴蝶谷蓝 冬 2026.11', now);
+  assert.deepEqual(errors, []);
+  assert.deepEqual(list.map(p => [p.model, p.paintName]), [['N70 Max', '蝴蝶谷蓝'], ['N90 Max', '酒红'], ['N90 Max', '蝴蝶谷蓝']]);
+  assert.throws(() => order(['N70', '酒红', '小满', '2026.09'], now));
+  assert.throws(() => order(['N90 Max 探索版', '远山青', '小满', '2026.10'], now));
+  assert.throws(() => order(['N90', '蝴蝶谷蓝', '冬', '2026.08'], now));
 });
 test('错误资料不替换为默认车型或配色', () => {
   for (const row of [

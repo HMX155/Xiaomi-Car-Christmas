@@ -72,7 +72,7 @@ function cacheElements() {
   const ids = [
     'app', 'lobby', 'lobbySnow', 'countdownText', 'lobbyCopy', 'lobbyMain', 'lobbyStage', 'passCard',
     'onboardingPanel', 'welcomeBack', 'onboardingForm', 'nickname', 'paintGrid',
-    'vehiclePicker', 'purchaseRange', 'paintCaptionName', 'yearSelect', 'monthSelect',
+    'vehiclePicker', 'vehicleDetail', 'purchaseRange', 'paintCaptionName', 'paintNote', 'yearSelect', 'monthSelect',
     'dateHint', 'ctaSlot', 'launchBtn', 'formError', 'preloadStatus', 'preloadText',
     'wbName', 'wbPaint', 'wbPurchase', 'wbCount', 'resumeBtn', 'editVehicleBtn', 'clearProfileBtn',
     'journey', 'stageCanvas', 'journeyUI', 'greeting', 'greetingYear', 'journeyTitle', 'greetName',
@@ -154,7 +154,7 @@ function init() {
 
 function paintOptionMarkup(p) {
   return `
-    <button type="button" class="paint-option" data-paint="${p.id}" aria-pressed="false" aria-label="${p.name}，官方可选车漆">
+    <button type="button" class="paint-option" data-paint="${p.id}" aria-pressed="false" aria-label="${p.name}，${p.launchOnly ? '发布配色' : '车漆'}">
       <span class="paint-orb" style="--sw:${p.swatch};--hi:${p.highlight};--lo:${p.low}"></span>
       <span class="paint-option-name">${p.name}</span>
       <span class="paint-check" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
@@ -169,6 +169,7 @@ function selectVehicle(id, paintId) {
   state.modelId = vehicle.id;
   el.app.dataset.model = vehicle.id;
   el.onboardingForm.elements.modelId.value = vehicle.id;
+  el.vehicleDetail.textContent = vehicle.detail || '';
   for (const label of $$('[data-model-name]')) label.textContent = vehicle.name;
   document.title = `${vehicle.name} · 圣诞星愿夜｜把今年最后一程，开进星光里`;
   el.purchaseRange.textContent = `选填 · ${purchaseLabel(vehicle.year, vehicle.month, 'dot')} 起`;
@@ -224,6 +225,7 @@ function selectPaint(id, { fromPalette = false } = {}) {
   el.carPreview.alt = `雪夜里的${p.name}小米 ${model}`;
   el.previewModel.textContent = `XIAOMI ${model}  ·  ${p.name}`;
   el.paintCaptionName.textContent = p.name;
+  el.paintNote.textContent = p.launchOnly ? '发布配色' : '';
   el.popoverPaintName.textContent = p.name;
   el.popoverPaintCopy.textContent = p.copy;
   setSwatchStyle(el.paintBtnDot, p);

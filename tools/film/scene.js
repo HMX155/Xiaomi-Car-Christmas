@@ -24,7 +24,7 @@ const fireworks = [
   [26.28, 0.69, 0.18, 'willow', 4, 0.63],
 ];
 function customize() {
-  // Both models ship with vehicle-specific plate textures. Never draw a name on them.
+  // Keep each model's own plate texture.
   const yu7 = s.model.modelId === 'yu7';
 
   if (yu7)
@@ -291,6 +291,13 @@ function camera(t) {
     dim = 0.37 - 0.19 * p + 0.21 * q;
     blur = 4.5 - 2 * p + 1.6 * q;
   }
+  if (s.model.isSkyNomad) {
+    if (t >= 5 && t < 8) {
+      y = t < 6.5 ? s.model.meta.lights.rear[1] : s.model.meta.lights.front[1];
+    } else {
+      dist += .55 * (1 - p + q);
+    }
+  }
   const cam = s.camera;
   cam.position.set(tx + dist * cos(el) * sin(az), y + dist * sin(el), tz + dist * cos(el) * cos(az));
   cam.lookAt(tx, y, tz);
@@ -408,8 +415,8 @@ export async function setup() {
         Math.exp(-(((t - 7.09) / 0.21) ** 2)) +
         0.62 * Math.exp(-(((t - 3.14) / 0.23) ** 2)) +
         0.68 * Math.exp(-(((t - 24.97) / 0.28) ** 2));
-      if (s.model.modelId === 'su7') flash.set(-2.35, 0.68, -0.67);
-      else flash.set(-2.132, 0.757, -0.648);
+      const [x, y, z] = s.model.meta.lights?.front ?? [-2.132, 0.757, 0.648];
+      flash.set(x, y, -z);
       s.model.group.localToWorld(flash);
       flash.project(s.camera);
       c.save();
