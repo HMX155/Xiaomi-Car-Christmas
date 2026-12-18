@@ -15,6 +15,7 @@ const TAU = Math.PI * 2;
  */
 const TREE_HEIGHT = 5.4;
 const TREE_RADIUS = 1.8;
+const TREE_GREETING = '圣诞快乐';
 
 // V9 · warm champagne starlight. The old emerald mist drowned the tree in
 // mint; the reference is mostly honey gold / ivory with only a breath of
@@ -475,7 +476,7 @@ export class CarTreeMorph {
     ctx.font = '400 250px "Ma Shan Zheng", "Noto Serif SC", "Songti SC", serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillStyle = '#ffffff';
-    ctx.fillText('圣诞快乐', canvas.width / 2, canvas.height / 2);
+    ctx.fillText(TREE_GREETING, canvas.width / 2, canvas.height / 2);
     const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
     const xs = []; const ys = [];
     let minX = canvas.width, minY = canvas.height, maxX = 0, maxY = 0;
@@ -688,6 +689,7 @@ export class CarTreeMorph {
  */
 export class TextMorph {
   constructor(scene, { count = 9000 } = {}) {
+    this.wish = TREE_GREETING;
     this.count = count;
     this.group = new THREE.Group();
     this.group.name = 'christmas-wish-text';
@@ -783,9 +785,8 @@ export class TextMorph {
     this.points.visible = false;
   }
 
-  setMessage(nickname, wish) {
+  setNickname(nickname) {
     this.nickname = nickname;
-    this.wish = wish;
     this._glyphCache = null;
   }
 
@@ -798,10 +799,9 @@ export class TextMorph {
     ctx.font = '400 250px "Ma Shan Zheng", "Noto Serif SC", "Songti SC", serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillStyle = '#ffffff';
-    // Keep long names within the four-character dedication.
-    const title = this.wish || '圣诞快乐';
-    ctx.fillText(title, canvas.width / 2, this.nickname ? 334 : 260);
+    ctx.fillText(this.wish, canvas.width / 2, this.nickname ? 334 : 260);
     if (this.nickname) {
+      // Keep long names within the four-character dedication.
       ctx.font = '600 132px "Noto Serif SC", "PingFang SC", sans-serif';
       ctx.fillText(this.nickname, canvas.width / 2, 94, 820);
     }

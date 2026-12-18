@@ -887,7 +887,6 @@ function bindEvents() {
   });
   el.anotherLetter.addEventListener('click', () => {
     state.wish = nextWish();
-    // The next constellation and the corner greeting follow this letter.
     const wish = state.wish;
     if (state.profile.year) el.greetingNote.textContent = wish.opening + wish.closing;
     else {
@@ -895,7 +894,6 @@ function bindEvents() {
       el.wishClosing.textContent = wish.closing;
       el.journeyTitle.setAttribute('aria-label', `亲爱的${displayName(state.profile)}，${wish.opening}${wish.closing}`);
     }
-    state.stage.changeWish(wish.stars);
     renderLetter();
   });
   el.paintBtn.addEventListener('click', (event) => {
@@ -1327,7 +1325,7 @@ async function prepareStage(profile) {
       callbacks: makeStageCallbacks(),
     });
     state.stage.setModel(state.model);
-    state.stage.setDedication(profile.nickname, state.wish.stars);
+    state.stage.setDedication(profile.nickname);
     // Compile shaders + upload PBR textures while the loader still covers the
     // stage. Otherwise the first render freezes the rite's FLIP for seconds.
     await state.stage.warmUp(getPaint(profile.paintId, profile.modelId));

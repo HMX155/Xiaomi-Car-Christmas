@@ -73,13 +73,21 @@ try {
     assert.equal(await p.evaluate(() => window.__yu7.getStage().firework.stats.lastUserPattern), 'heart');
     await p.click('#morphToggle');
     await p.waitForFunction(() => window.__yu7.getStage().morphState === 'text');
-    assert.equal(await p.evaluate(() => window.__yu7.getStage().textMorph.wish), second.stars);
+    assert.equal(await p.evaluate(() => window.__yu7.getStage().textMorph.wish), '圣诞快乐');
+    await p.tap('#letterBtn');
+    await p.tap('#anotherLetter');
+    await p.waitForSelector('#saveLetter[href]');
+    const third = await p.evaluate(() => window.__yu7.state.wish);
+    assert.notEqual(third.stars, second.stars);
+    assert.ok((await p.textContent('#letterText')).includes(third.stars));
+    await p.tap('#letterClose');
+    assert.equal(await p.evaluate(() => window.__yu7.getStage().textMorph.wish), '圣诞快乐');
     await p.reload();
     await p.waitForSelector('#welcomeBack');
     assert.ok(await p.isHidden('#wbMemory'));
     await p.click('#resumeBtn');
     await p.waitForFunction(() => window.__yu7.state.wish);
-    assert.ok(![got.wish.index,second.index].includes(await p.evaluate(() => window.__yu7.state.wish.index)));
+    assert.ok(![got.wish.index,second.index,third.index].includes(await p.evaluate(() => window.__yu7.state.wish.index)));
     await p.close();
     console.log('✓', id, 'one tap, lamp greeting, manual control, letter, PNG, heart, wish & return visit');
   }

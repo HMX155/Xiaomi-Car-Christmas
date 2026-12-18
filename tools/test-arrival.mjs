@@ -67,6 +67,10 @@ try {
 
   await waitFor(page, () => window.__yu7.getStage().morphState === 'text', 14000, 50);
   await waitFor(page, () => window.__yu7.getStage().textMorph.active === false, 6000, 50);
+  assert.deepEqual(await page.evaluate(() => {
+    const { nickname, wish } = window.__yu7.getStage().textMorph;
+    return [nickname, wish];
+  }), ['小满', '圣诞快乐']);
   const toggle = page.locator('#morphToggle');
   assert.equal(await toggle.isDisabled(), false, 'return-to-car button is enabled after the automatic text state');
   await toggle.click();

@@ -496,25 +496,12 @@ export class ChristmasStage {
   }
 
   // Web-only dedication. The film renderer retains its original animation.
-  setDedication(nickname, wish) {
-    this.textMorph.setMessage(nickname, wish);
+  setDedication(nickname) {
+    this.textMorph.setNickname(nickname);
     // Align the halo with the visible near and far lamp, not the nose tip.
     const [x, y, z] = this.model.modelId === 'su7' ? [-2.28, .66, .68] : [-2.21, .78, .65];
     this.headSprites.forEach((sprite, i) => sprite.position.set(x, y, i ? -z : z));
     this.welcome = new WelcomeLights(this);
-  }
-
-  changeWish(wish) {
-    this.textMorph.setMessage(this.textMorph.nickname, wish);
-    if (this.morphState === 'text' || this.morphState === 'toText') {
-      this.textMorph.startFromTree({ camera: this.camera, tree: this.morph.tree,
-        treeCol: this.morph.treeCol, originY: this.morph.originY, duration: .01, burst: 0 });
-      this.textMorph.update(.02, this.time);
-      if (this.morphState === 'toText') {
-        this.morphState = 'text';
-        this.callbacks.onMorphState?.('text');
-      }
-    }
   }
 
   takeControl() {

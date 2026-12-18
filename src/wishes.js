@@ -1,7 +1,7 @@
 import { safeStorageGet, safeStorageSet, christmasCount, purchaseLabel } from './logic.js';
 import { getVehicle, getPaint } from './palette.js';
 
-// Keep the opening, the letter and the four-character constellation together.
+// Keep the opening, the letter and its four-character postcard title together.
 // No invented mileage, trips, telemetry or dates, even on the one-tap path.
 export const WISHES = [
   ['今晚不赶路，', '陪你看场雪。', '岁岁安好', '导航先歇一会儿吧。你看，雪落在我的引擎盖上，刚好够写下你的名字。', '等你看够了，我们再慢慢回家。'],
